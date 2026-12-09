@@ -58,11 +58,17 @@ CodePipeline là thành phần dự kiến để tự khởi chạy khi có comm
 - Có kết luận ghi bằng văn bản về quyền dùng CodePipeline và ALB. Nếu chưa được phép, không tự tạo hai service này.
 - Worklog tuần 1 ghi rõ công việc và giờ thực tế của Nguyễn Quang Vinh (tối thiểu 8 giờ trong tuần).
 
-## Worklog tuần 1
+## Worklog Tuần 1
 
-| Ngày | Sinh viên | Công việc đã làm | Giờ thực tế | Bằng chứng/commit |
-|---|---|---|---:|---|
-|  | Nguyễn Quang Vinh |  |  |  |
+| Buổi | Công việc | Thời lượng thực hiện |
+|---|---|---:|
+| 1 | Đọc đề, chia các đầu việc trong `work/Tuan-1.md`, rồi đọc `guide/Tuan-1.md` và tìm hiểu để nắm thứ tự làm trên AWS. | 1 giờ 45 phút |
+| 2 | Tạo repo CodeCommit, tạo nhánh `main`, thêm README và tạo bucket S3 để lưu artifact. | 2 giờ |
+| 3 | Tạo các máy EC2, gắn tag theo môi trường, cài và kiểm tra CodeDeploy agent. | 2 giờ 45 phút |
+| 4 | Vẽ sơ đồ trên Draw.io, lưu ảnh bằng chứng, ghi lại ID tài nguyên và ước tính chi phí. Kiểm tra các máy EC2 đã dừng. | 2 giờ |
+| **Tổng** | | **8 giờ 30 phút** |
+
+Bằng chứng theo buổi gồm [hướng dẫn](../guide/Tuan-1.md) cho buổi 1, [CodeCommit và S3](../docs/bang-chung/codecommit-s3.jpg) cho buổi 2, [EC2 và EBS](../docs/bang-chung/ec2-ebs.jpg) cùng [kết quả kiểm tra agent](../docs/bang-chung/agent-ec2-stopped.jpg) cho buổi 3, và [sơ đồ](../docs/kien-truc-tuan-1.png) cùng [baseline và trạng thái cuối buổi](../docs/baseline-tuan-1.md) cho buổi 4.
 
 ## Tài liệu AWS chính thức
 

@@ -14,7 +14,7 @@ Làm theo thứ tự dưới đây để có sơ đồ kiến trúc, CodeCommit 
    date -Iseconds
    aws sts get-caller-identity --region "$LAB_REGION" --query Account --output text
    aws codecommit list-repositories --region "$LAB_REGION"
-   aws codedeploy list-applications --region "$LAB_REGION"
+   aws deploy list-applications --region "$LAB_REGION"
    aws codepipeline list-pipelines --region "$LAB_REGION"
    aws elbv2 describe-load-balancers --region "$LAB_REGION"
    aws elbv2 describe-target-groups --region "$LAB_REGION"
@@ -139,9 +139,8 @@ sudo systemctl status codedeploy-agent --no-pager
 
 ## Checklist hoàn thành Tuần 1
 
-- [ ] Có sơ đồ commit → artifact → deploy, các gate, hai target group, giám sát và hướng rollback.
-- [ ] CodeCommit có `main`, README và commit ID hoặc đã lưu lỗi quyền để báo GVHD.
-- [ ] S3 cùng region, chặn truy cập công khai, có mã hóa mặc định và tag.
-- [ ] Có danh sách EC2/EBS, tag theo môi trường, `LabInstanceProfile` và xác nhận agent đang chạy trên từng máy đã tạo.
-- [ ] Có kết luận bằng văn bản về quyền CodePipeline và ALB, ghi rõ thao tác nào đã xác minh.
-- [ ] Có baseline, ảnh thật, ước tính chi phí, worklog và trạng thái tài nguyên cuối buổi.
+- [x] Có [sơ đồ commit → artifact → deploy](../docs/kien-truc.md), các gate, hai target group, giám sát và hướng rollback.
+- [x] CodeCommit có `main`, README và commit ID. S3 cùng region, bật Block Public Access và SSE-S3, có tag dự án. [Bằng chứng CodeCommit và S3](../docs/bang-chung/codecommit-s3.jpg)
+- [x] Có danh sách EC2/EBS, tag theo môi trường và `LabInstanceProfile`. CodeDeploy agent trả `active` trên cả 5 máy. [Bằng chứng EC2/EBS](../docs/bang-chung/ec2-ebs.jpg) · [Bằng chứng agent](../docs/bang-chung/agent-ec2-stopped.jpg)
+- [x] Có [kết luận về quyền CodePipeline và ALB](../docs/baseline-tuan-1.md#kiểm-tra-quyền-lab), ghi rõ quyền đọc đã xác minh và các quyền tạo cần xác nhận.
+- [x] Có [baseline và dự toán](../docs/baseline-tuan-1.md), [worklog 8 giờ 30 phút](../work/Tuan-1.md#worklog-tuần-1) và bằng chứng cả 5 EC2 đã dừng cuối buổi.
