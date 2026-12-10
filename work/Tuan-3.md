@@ -4,6 +4,8 @@
 
 Chỉ cho phép promote sau khi Staging thành công; triển khai vào deployment group Canary riêng và quan sát chuyển traffic bằng ALB weighted rule; cấu hình CloudWatch/SNS cho lỗi deploy và lỗi instance, cùng dashboard.
 
+**Trạng thái:** kế hoạch, chưa thực hiện. Chỉ cập nhật worklog và kết quả khi có công việc thực tế.
+
 ## Công việc và cách thực hiện
 
 1. **Thêm gate Staging → Production trong pipeline**
@@ -46,6 +48,8 @@ Chỉ cho phép promote sau khi Staging thành công; triển khai vào deployme
 - Worklog tuần 3 của Nguyễn Quang Vinh (tối thiểu 8 giờ trong tuần) và bằng chứng được lưu.
 
 ## Worklog tuần 3
+
+Tiếp tục yêu cầu áp dụng từ Tuần 2 theo phản hồi GVHD: mỗi ngày làm việc có ít nhất một commit chứa thay đổi thực tế và thông điệp nêu việc đã làm. Ghi SHA/link commit cùng ngày UTC+7 và giờ thực tế trong worklog; không sửa ngày commit để khớp nhật ký.
 
 | Ngày | Sinh viên | Công việc đã làm | Giờ thực tế | Bằng chứng/commit |
 |---|---|---|---:|---|

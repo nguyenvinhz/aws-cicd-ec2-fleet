@@ -4,6 +4,8 @@
 
 Chạy demo đầu-cuối có thể lặp lại, thu evidence thật, hoàn thành report/video tối đa 10 phút, tính cost và dọn tài nguyên theo yêu cầu Learner Lab.
 
+**Trạng thái:** kế hoạch, chưa thực hiện. Chỉ cập nhật worklog và kết quả khi có công việc thực tế.
+
 ## Kịch bản kiểm tra tổng thể
 
 Thực hiện trong một buổi có ghi thời gian, region và Account ID. Giữ lại deployment IDs, pipeline execution IDs, commit IDs và ảnh thật.
@@ -46,6 +48,8 @@ Nếu một bước chưa chạy được vì quyền hoặc giới hạn Learne
 - [ ] Cost cuối round và xác nhận cleanup.
 
 ## Worklog tuần 4
+
+Tiếp tục yêu cầu áp dụng từ Tuần 2 theo phản hồi GVHD: mỗi ngày làm việc có ít nhất một commit chứa thay đổi thực tế và thông điệp nêu việc đã làm. Ghi SHA/link commit cùng ngày UTC+7 và giờ thực tế trong worklog; không sửa ngày commit để khớp nhật ký.
 
 | Ngày | Sinh viên | Công việc đã làm | Giờ thực tế | Bằng chứng/commit |
 |---|---|---|---:|---|

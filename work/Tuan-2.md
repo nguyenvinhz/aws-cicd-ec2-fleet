@@ -2,7 +2,11 @@
 
 ## Mục tiêu
 
-Đưa được cùng một revision từ CodeCommit qua staging bằng CodeDeploy in-place; có `appspec.yml`, lifecycle hooks, kiểm tra trước cài đặt, rollback và bằng chứng deployment thành công lẫn deployment bị chặn do test lỗi.
+Đưa được cùng một revision từ CodeCommit qua Staging bằng CodeDeploy in-place; có app demo, `appspec.yml`, lifecycle hooks, kiểm tra trước cài đặt và automatic rollback.
+
+Theo phản hồi GVHD do Nguyễn Quang Vinh cung cấp, Tuần 1/4 đã được duyệt. Tuần 2 phải có **commit mới, deployment ID và log thực tế cho đủ ba trường hợp trên Staging: thành công, pre-install lỗi, rollback**. Thiếu deployment ID thì ghi **chưa chạy**, kể cả khi đã có code hoặc kiểm tra cục bộ.
+
+**Trạng thái:** các mục dưới đây là kế hoạch đã điều chỉnh, chưa phải công việc đã hoàn thành. Chưa triển khai Tuần 2; chỉ cập nhật worklog và bằng chứng khi có kết quả thực tế.
 
 ## Công việc và cách thực hiện
 
@@ -38,28 +42,32 @@
    - Bật automatic rollback khi deployment thất bại. Chỉ dùng deployment group Staging cho thử nghiệm lỗi.
 
 4. **Tự động hóa push → deploy**
-   - Nếu quyền Lab cho phép, tạo CodePipeline: Source = CodeCommit `main`; deploy action = CodeDeploy/Staging; artifact store = bucket S3 riêng tư cùng region.
+   - Chỉ tạo CodePipeline khi Lab cho phép và phương án service role đã được xác nhận với GVHD theo [baseline Tuần 1](../docs/baseline-tuan-1.md#kiểm-tra-quyền-lab): Source = CodeCommit `main`; deploy action = CodeDeploy/Staging; artifact store = bucket S3 riêng tư cùng region.
    - Không tạo IAM role/service role mới nếu quy định Lab cấm. Dùng role Lab có sẵn nếu được phép; nếu CodePipeline không thể assume LabRole, ghi lại lỗi và báo GVHD thay vì tự mở rộng quyền.
    - Ở tuần này chỉ nối pipeline tới Staging. Thêm manual approval và Production sau khi staging đã kiểm chứng ở tuần 3.
-   - Mỗi bản phát hành lưu commit ID, pipeline execution ID, S3 artifact key/version (nếu có) và CodeDeploy deployment ID để chứng minh đã thử đúng revision.
+   - Mỗi bản phát hành lưu commit ID của source trong CodeCommit, S3 artifact key/version (nếu có), CodeDeploy deployment ID và log để chứng minh đã thử đúng revision. Khi có pipeline, ghi thêm pipeline execution ID.
+   - Khi chưa xác nhận được quyền CodePipeline, dừng riêng phần pipeline và báo GVHD; ghi nhận các lần deploy Staging bằng CodeDeploy theo quyền Lab thực tế. Không ghi đã tự động hóa push → deploy khi mới triển khai trực tiếp.
 
 5. **Chạy và ghi bằng chứng cho ba tình huống**
-   - **Thành công:** push revision hợp lệ; xác nhận pipeline chạy, hooks thành công, ứng dụng hiển thị version mới và `/health` trả kết quả tốt.
-   - **Pre-deploy gate chặn:** trên nhánh demo riêng, thêm test có kết quả thất bại rõ ràng; push để pipeline chạy. Xác nhận hook dừng deployment trước khi cài, deployment Staging thất bại, production không được gọi. Lưu log hook, trạng thái pipeline/deployment và commit gây lỗi. Sau đó revert/fix nhánh demo.
-   - **Rollback:** từ một bản Staging đang tốt, triển khai bản demo làm `ValidateService` thất bại hoặc lỗi ứng dụng có kiểm soát. Xác nhận CodeDeploy tự rollback về revision trước và health/version trở lại tốt. Không tạo lỗi trên deployment group Production.
+   - **Thành công:** triển khai commit mới hợp lệ vào Staging; lưu deployment ID, trạng thái thành công, log hooks, version/commit ứng dụng và kết quả `/health`. Nếu đã dùng pipeline, lưu thêm execution ID.
+   - **Pre-install lỗi:** triển khai commit demo lỗi có kiểm soát vào Staging qua luồng đã được Lab cho phép. Xác nhận `BeforeInstall` trả mã khác 0, deployment thất bại trước khi cài revision lỗi và Production không được gọi. Lưu commit gây lỗi, deployment ID, log hook có thông báo lỗi và exit code. Sau đó revert/fix bằng commit có nội dung rõ ràng.
+   - **Rollback:** bắt đầu từ bản Staging tốt đã có bằng chứng; triển khai commit demo làm `ValidateService` thất bại hoặc lỗi ứng dụng có kiểm soát. Lưu **deployment ID gây lỗi và deployment ID của lần rollback**, log, revision tốt được khôi phục và kết quả `/health`/version sau phục hồi. Chỉ kết luận automatic rollback thành công sau khi đã đối chiếu các bằng chứng này. Không tạo lỗi trên deployment group Production.
    - Không sửa test để “báo pass” khi lỗi; không tuyên bố rollback thành công nếu chưa nhìn thấy deployment rollback và app version đã phục hồi.
 
 ## Đầu ra và tiêu chí hoàn thành
 
 - Repository chứa `appspec.yml`, hook scripts, app demo và README hướng dẫn.
 - Pipeline tự khởi chạy từ commit nếu CodePipeline được Lab cho phép; nếu không, lưu bằng chứng giới hạn và quyết định đã trao đổi với GVHD.
-- Một deployment Staging thành công; một deployment Staging bị chặn bởi test; một rollback có bằng chứng.
+- Đủ ba trường hợp Staging, mỗi trường hợp có commit mới, deployment ID và log; rollback có cả ID gây lỗi và ID phục hồi cùng health/version bản tốt.
 - Pipeline/CodeDeploy thể hiện commit/revision tương ứng; production chưa nhận revision lỗi.
-- Worklog tuần 2 của Nguyễn Quang Vinh (tối thiểu 8 giờ trong tuần) và ảnh/log evidence đã lưu trong repository hoặc thư mục nộp bài.
+- Mỗi ngày làm việc có ít nhất một commit có nội dung mô tả; worklog ghi công việc, giờ thực tế và commit tương ứng (tối thiểu 8 giờ trong tuần).
+- Source sơ đồ `.drawio`, ảnh và log bằng chứng được lưu trong repo. Ảnh AWS cần thể hiện Account ID, `us-east-1` và thời gian; loại credential, khóa riêng, mật khẩu, email/SNS URL khỏi bằng chứng trước khi đưa vào Git.
 
 ## Worklog tuần 2
 
-| Ngày | Sinh viên | Công việc đã làm | Giờ thực tế | Bằng chứng/commit |
-|---|---|---|---:|---|
-|  | Nguyễn Quang Vinh |  |  |  |
+Từ Tuần 2, cuối mỗi ngày có làm việc, cập nhật nhật ký và tạo ít nhất một commit chứa thay đổi thực tế (code, tài liệu hoặc bằng chứng), với thông điệp nêu việc đã làm. Ghi SHA/link commit để thầy đối chiếu được ngày và nội dung. Dùng ngày UTC+7; chỉ điền giờ do Nguyễn Quang Vinh xác nhận, không phân bổ giờ giả hoặc sửa ngày commit để khớp nhật ký cũ.
+
+| Ngày (UTC+7) | Sinh viên | Công việc đã làm | Giờ thực tế | Commit trong ngày | Bằng chứng |
+|---|---|---|---:|---|---|
+|  | Nguyễn Quang Vinh |  |  |  |  |
 
