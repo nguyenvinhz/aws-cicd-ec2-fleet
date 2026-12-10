@@ -81,7 +81,7 @@ Ngày và số giờ từng việc dưới đây là bản nháp phân bổ đ�
 
 - Xác định yêu cầu đề tài, nội dung demo và các đầu ra cần nộp. Chia công việc thành kế hoạch 4 tuần với mục tiêu và nhiệm vụ cho từng tuần.
 - Tìm hiểu vai trò của CodeCommit, CodeDeploy, EC2, S3 và cách sử dụng `LabRole`, `LabInstanceProfile` trong AWS Learner Lab.
-- Hoàn thành hai sơ đồ trên Draw.io gồm luồng commit và artifact, luồng HTTP và giám sát. Các sơ đồ thể hiện kiến trúc triển khai dự kiến qua Staging, Canary, Production, các bước kiểm tra, phê duyệt và giám sát. Lưu tệp `.drawio` và xuất ảnh PNG.
+- Tách sơ đồ tổng quan trên Draw.io thành hai phần **Commit, artifact và triển khai** và **Lưu lượng và giám sát**. Các sơ đồ thể hiện kiến trúc triển khai dự kiến qua Staging, Canary, Production, các bước kiểm tra, phê duyệt và giám sát. Lưu tệp `.drawio` và xuất ảnh PNG.
 - Chuẩn bị repo GitHub, sắp xếp tài liệu và script trong các thư mục `work/`, `guide/`, `docs/`, `learner/`, bổ sung README giới thiệu dự án.
 - Tạo repo CodeCommit `cloudcomputing-r2-demo`, có nhánh `main` và `README.md` hướng dẫn chạy ứng dụng, kiểm tra `/health`.
 - Tạo bucket S3 để lưu artifact, bật Block Public Access và mã hóa SSE-S3.
