@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="luong-commit-artifact" name="Luồng commit và artifact">
+    <mxGraphModel grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1240" pageHeight="1600" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="background" value="&lt;b&gt;&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;fillColor=#FFFFFF;strokeColor=none;rounded=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1240" height="1600" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Luồng commit và artifact" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=31;fontColor=#19334E;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="28" width="1150" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Thiết kế dự kiến · us-east-1 · AWS Learner Lab" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=18;fontColor=#52657A;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="82" width="1150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="commit" value="&lt;b&gt;Git push → CodeCommit&lt;/b&gt;&lt;br&gt;Nhánh main" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;" vertex="1" parent="1">
+          <mxGeometry x="90" y="145" width="550" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="pipeline" value="&lt;b&gt;CodePipeline · Source&lt;/b&gt;&lt;br&gt;Lấy mã nguồn theo commit" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;" vertex="1" parent="1">
+          <mxGeometry x="90" y="245" width="550" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="artifact" value="&lt;b&gt;S3 · Artifact riêng tư&lt;/b&gt;&lt;br&gt;Mã hóa SSE-S3" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;" vertex="1" parent="1">
+          <mxGeometry x="90" y="345" width="550" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="staging" value="&lt;b&gt;CodeDeploy · Staging&lt;/b&gt;&lt;br&gt;1 EC2 · triển khai in-place" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;" vertex="1" parent="1">
+          <mxGeometry x="90" y="445" width="550" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="test" value="&lt;b&gt;BeforeInstall&lt;/b&gt;&lt;br&gt;Test trước khi cài" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;shape=rhombus;rounded=0;fillColor=#FFF5DB;strokeColor=#D6AF58;" vertex="1" parent="1">
+          <mxGeometry x="135" y="565" width="460" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="approval" value="&lt;b&gt;Phê duyệt sau Staging&lt;/b&gt;&lt;br&gt;Cài đặt xong và /health đạt" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;fillColor=#FFF5DB;strokeColor=#D6AF58;" vertex="1" parent="1">
+          <mxGeometry x="90" y="735" width="550" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="canary" value="&lt;b&gt;CodeDeploy · Canary&lt;/b&gt;&lt;br&gt;2 EC2 · triển khai in-place" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;" vertex="1" parent="1">
+          <mxGeometry x="90" y="855" width="550" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="split" value="&lt;b&gt;ALB · Canary 10% / Production 90%&lt;/b&gt;&lt;br&gt;Mở traffic khi target Canary khỏe" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;fillColor=#EAF7F3;strokeColor=#85BDB0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="985" width="550" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="observe" value="&lt;b&gt;Quan sát CloudWatch&lt;/b&gt;&lt;br&gt;Duyệt Production" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;shape=rhombus;rounded=0;fillColor=#FFF5DB;strokeColor=#D6AF58;" vertex="1" parent="1">
+          <mxGeometry x="135" y="1115" width="460" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="production" value="&lt;b&gt;CodeDeploy · Production&lt;/b&gt;&lt;br&gt;2 EC2 · cùng revision đã kiểm tra" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1285" width="550" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="done" value="&lt;b&gt;ALB · Production 100%&lt;/b&gt;&lt;br&gt;Hoàn tất khi /health đạt" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;fillColor=#EAF7F3;strokeColor=#85BDB0;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1405" width="550" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="stop" value="&lt;b&gt;Dừng promotion&lt;/b&gt;&lt;br&gt;Test lỗi trước khi cài" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;fillColor=#FFF1F0;strokeColor=#D99C98;" vertex="1" parent="1">
+          <mxGeometry x="850" y="575" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="rollback" value="&lt;b&gt;CodeDeploy rollback&lt;/b&gt;&lt;br&gt;Triển khai lại revision tốt gần nhất" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;fillColor=#FFF1F0;strokeColor=#D99C98;" vertex="1" parent="1">
+          <mxGeometry x="850" y="875" width="300" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="reset" value="&lt;b&gt;Dừng promotion&lt;/b&gt;&lt;br&gt;Canary 0%&lt;br&gt;Production 100%" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=10;fillColor=#F4F8FD;strokeColor=#A7BFD6;strokeWidth=1.5;fontFamily=Arial;fontSize=19;fontColor=#19334E;fillColor=#FFF1F0;strokeColor=#D99C98;" vertex="1" parent="1">
+          <mxGeometry x="850" y="1120" width="300" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="commit-pipeline" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="commit" target="pipeline">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pipeline-artifact" value="Đóng gói source" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="pipeline" target="artifact">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="artifact-staging" value="Cùng revision" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="artifact" target="staging">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="staging-test" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="staging" target="test">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="test-approval" value="Test đạt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="test" target="approval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="approval-canary" value="Được duyệt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="approval" target="canary">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="canary-split" value="Target khỏe" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="canary" target="split">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="split-observe" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="split" target="observe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="observe-production" value="Đạt và được duyệt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="observe" target="production">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="production-done" value="/health đạt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="production" target="done">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="test-stop" value="Test lỗi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;strokeColor=#B75C58;fontColor=#A34E4B;" edge="1" parent="1" source="test" target="stop">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="staging-rollback" value="Deploy hoặc health lỗi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitX=1;exitY=0.5;entryX=0.5;entryY=0;dashed=1;strokeColor=#B75C58;fontColor=#A34E4B;" edge="1" parent="1" source="staging" target="rollback">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="480" />
+              <mxPoint x="740" y="820" />
+              <mxPoint x="1000" y="820" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="canary-rollback" value="Deploy lỗi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;strokeColor=#B75C58;fontColor=#A34E4B;" edge="1" parent="1" source="canary" target="rollback">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="775" y="890" />
+              <mxPoint x="775" y="947.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="production-rollback" value="Deploy hoặc health lỗi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;dashed=1;strokeColor=#B75C58;fontColor=#A34E4B;" edge="1" parent="1" source="production" target="rollback">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1195" y="1320" />
+              <mxPoint x="1195" y="947.5" />
+            </Array>
+            <mxPoint x="-160" y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="observe-reset" value="Alarm, health lỗi&#10;hoặc từ chối" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=0;endArrow=block;endFill=1;strokeWidth=1.8;strokeColor=#607F9D;fontColor=#3D5871;fontFamily=Arial;fontSize=16;labelBackgroundColor=#FFFFFF;jumpStyle=arc;jumpSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;strokeColor=#B75C58;fontColor=#A34E4B;" edge="1" parent="1" source="observe" target="reset">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rollback-note" value="Rollback cần revision tốt đã triển khai trước đó. Traffic Canary do ALB điều khiển." style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=17;fontColor=#52657A;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1520" width="1150" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
