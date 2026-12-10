@@ -60,15 +60,45 @@ CodePipeline là thành phần dự kiến để tự khởi chạy khi có comm
 
 ## Worklog Tuần 1
 
-| Buổi | Công việc | Thời lượng thực hiện |
-|---|---|---:|
-| 1 | Đọc đề, chia các đầu việc trong `work/Tuan-1.md`, rồi đọc `guide/Tuan-1.md` và tìm hiểu để nắm thứ tự làm trên AWS. | 1 giờ 45 phút |
-| 2 | Tạo repo CodeCommit, tạo nhánh `main`, thêm README và tạo bucket S3 để lưu artifact. | 2 giờ |
-| 3 | Tạo các máy EC2, gắn tag theo môi trường, cài và kiểm tra CodeDeploy agent. | 2 giờ 45 phút |
-| 4 | Vẽ sơ đồ trên Draw.io, lưu ảnh bằng chứng, ghi lại ID tài nguyên và ước tính chi phí. Kiểm tra các máy EC2 đã dừng. | 2 giờ |
-| **Tổng** | | **8 giờ 30 phút** |
+Ngày và số giờ từng việc dưới đây là bản nháp phân bổ để đối chiếu với thực tế, tổng cộng 8 giờ 30 phút.
 
-Bằng chứng theo buổi gồm [hướng dẫn](../guide/Tuan-1.md) cho buổi 1, [CodeCommit và S3](../docs/bang-chung/codecommit-s3.jpg) cho buổi 2, [EC2 và EBS](../docs/bang-chung/ec2-ebs.jpg) cùng [kết quả kiểm tra agent](../docs/bang-chung/agent-ec2-stopped.jpg) cho buổi 3, và [sơ đồ](../docs/kien-truc-tuan-1.png) cùng [baseline và trạng thái cuối buổi](../docs/baseline-tuan-1.md) cho buổi 4.
+### 1. Nhật ký theo ngày
+
+| Ngày | Công việc | Số giờ | Minh chứng |
+|---|---|---:|---|
+| 05/12/2026 | 1. Đọc đề, tìm hiểu yêu cầu CI/CD với CodeCommit và CodeDeploy trên EC2, ghi lại các đầu ra cần hoàn thành. | 1,00 | [Nội dung Tuần 1](../work/Tuan-1.md) |
+| 06/12/2026 | 2. Chia công việc theo 4 tuần, xác định mục tiêu và đầu việc của từng tuần. | 0,50 | [Tuần 1](../work/Tuan-1.md) · [Tuần 2](../work/Tuan-2.md) · [Tuần 3](../work/Tuan-3.md) · [Tuần 4](../work/Tuan-4.md) |
+| 06/12/2026 | 3. Xác định nội dung demo gồm triển khai ứng dụng qua Staging, Canary, Production, kiểm tra `/health` và rollback. | 0,50 | [Thiết kế kiến trúc](../docs/kien-truc.md) |
+| 07/12/2026 | 4. Tìm hiểu CodeCommit, CodeDeploy, EC2, S3 và quyền sử dụng `LabRole`, `LabInstanceProfile` trong Learner Lab. | 1,00 | [Hướng dẫn Tuần 1](../guide/Tuan-1.md) |
+| 08/12/2026 | 5. Thiết kế luồng triển khai, vẽ sơ đồ trên Draw.io và xác định các nhóm máy theo môi trường. | 1,00 | [Sơ đồ PNG](../docs/kien-truc-tuan-1.png) · [Link Draw.io](https://drive.google.com/file/d/1MSYPArjgjyk-Ye3uBcIq4wkWsh9tn7Hz/view?usp=sharing) |
+| 09/12/2026 | 6. Chuẩn bị repo GitHub, sắp xếp các thư mục `work/`, `guide/`, `docs/`, `learner/` và cập nhật README. | 0,50 | [README](../README.md) · [Repo GitHub](https://github.com/nguyenvinhz/aws-cicd-ec2-fleet) |
+| 09/12/2026 | 7. Tạo repo CodeCommit, nhánh `main` và bucket S3 lưu artifact, bật chặn truy cập công khai và mã hóa. | 1,00 | [CodeCommit và S3](../docs/bang-chung/codecommit-s3.jpg) |
+| 09/12/2026 | 8. Tạo 5 EC2 dùng `LabInstanceProfile`, cấu hình security group và gắn tag Staging, Canary, Production. | 1,50 | [EC2 và EBS](../docs/bang-chung/ec2-ebs.jpg) |
+| 09/12/2026 | 9. Cài và kiểm tra CodeDeploy agent, lưu ảnh minh chứng, ghi baseline và dự toán chi phí, dừng EC2 cuối buổi. | 1,50 | [Kiểm tra agent và EC2](../docs/bang-chung/agent-ec2-stopped.jpg) · [Baseline Tuần 1](../docs/baseline-tuan-1.md) |
+| | **Tổng** | **8,50** | |
+
+### 2. Kết quả đạt được
+
+- Xác định yêu cầu đề tài, nội dung demo và các đầu ra cần nộp. Chia công việc thành kế hoạch 4 tuần với mục tiêu và nhiệm vụ cho từng tuần.
+- Tìm hiểu vai trò của CodeCommit, CodeDeploy, EC2, S3 và cách sử dụng `LabRole`, `LabInstanceProfile` trong AWS Learner Lab.
+- Hoàn thành sơ đồ kiến trúc trên Draw.io, thể hiện luồng triển khai dự kiến qua Staging, Canary, Production và các bước kiểm tra, phê duyệt. Lưu tệp `.drawio` và xuất ảnh PNG.
+- Chuẩn bị repo GitHub, sắp xếp tài liệu và script trong các thư mục `work/`, `guide/`, `docs/`, `learner/`, bổ sung README giới thiệu dự án.
+- Tạo repo CodeCommit `cloudcomputing-r2-demo`, có nhánh `main` và `README.md` hướng dẫn chạy ứng dụng, kiểm tra `/health`.
+- Tạo bucket S3 để lưu artifact, bật Block Public Access và mã hóa SSE-S3.
+- Tạo security group và 5 EC2 `t3.micro` tại `us-east-1`, sử dụng `LabInstanceProfile`, tổng cộng 50 GiB EBS gp3. Gắn tag `Env` để phân nhóm 1 Staging, 2 Canary và 2 Production.
+- Cài CodeDeploy agent qua EC2 User Data và kiểm tra bằng SSM. Kết quả đã lưu xác nhận agent báo `active` trên cả 5 máy. Cuối buổi ngày 09/12/2026, cả 5 EC2 đã được dừng.
+- Lưu ảnh minh chứng, danh sách tài nguyên và dự toán chi phí trong tài liệu baseline. Ghi nhận quyền đọc CodePipeline, ALB và target group, cùng phần quyền tạo cần xác nhận trước khi triển khai tiếp. [Baseline Tuần 1](../docs/baseline-tuan-1.md)
+
+### 3. Kế hoạch tuần 2
+
+1. Chuẩn bị ứng dụng demo có thông tin phiên bản và endpoint `/health`. Viết `appspec.yml`, các script cài đặt, khởi động và kiểm tra ứng dụng.
+2. Tạo CodeDeploy application và các deployment group theo tag Staging, Canary, Production. Cấu hình kiểm tra trước khi cài và rollback tự động khi deployment thất bại.
+3. Trao đổi với GVHD Huỳnh Xuân Phụng về quyền dùng CodePipeline với `LabRole`. Cấu hình luồng CodeCommit → CodePipeline → CodeDeploy Staging khi Lab cấp quyền phù hợp.
+4. Chạy thử trên Staging với ba trường hợp gồm triển khai thành công, kiểm tra trước khi cài phát hiện lỗi và rollback về phiên bản trước. Lưu commit ID, deployment ID, log và ảnh minh chứng. [Kế hoạch Tuần 2](../work/Tuan-2.md)
+
+### 4. Link GitHub
+
+- https://github.com/nguyenvinhz/aws-cicd-ec2-fleet
 
 ## Tài liệu AWS chính thức
 
