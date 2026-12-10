@@ -2,17 +2,19 @@
 
 Thiết kế dùng `us-east-1`. CodeCommit, S3, EC2 và CodeDeploy agent là nền tảng Tuần 1. CodeDeploy application và deployment group, CodePipeline, ALB và cảnh báo được cấu hình ở các tuần tiếp theo theo quyền của Learner Lab.
 
-## Commit, artifact và triển khai
+[Sơ đồ tổng quan](kien-truc-tuan-1.png) · [Tệp Draw.io tổng quan](kien-truc-tuan-1.drawio)
 
-![Commit, artifact và triển khai](luong-commit-artifact.png)
+## Luồng commit và artifact
+
+![Luồng commit và artifact](luong-commit-artifact.png)
 
 [Link Draw.io](https://drive.google.com/file/d/1MSYPArjgjyk-Ye3uBcIq4wkWsh9tn7Hz/view?usp=sharing) · [Tệp Draw.io của sơ đồ](luong-commit-artifact.drawio)
 
 Trong mỗi deployment group, rollback tự động cần có revision tốt đã triển khai trước đó. Khi mở Canary lần đầu, phải có baseline Production khỏe để phục vụ 90% traffic. Nếu target Canary lỗi, người vận hành hoặc bước điều phối đưa trọng số Canary về 0. ALB weighted forward rule giữ trọng số cấu hình khi một target group mất target khỏe.
 
-## Lưu lượng và giám sát
+## Luồng HTTP và giám sát
 
-![Lưu lượng và giám sát](luong-http-giam-sat.png)
+![Luồng HTTP và giám sát](luong-http-giam-sat.png)
 
 [Link Draw.io](https://drive.google.com/file/d/1MSYPArjgjyk-Ye3uBcIq4wkWsh9tn7Hz/view?usp=sharing) · [Tệp Draw.io của sơ đồ](luong-http-giam-sat.drawio)
 
