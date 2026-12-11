@@ -12,3 +12,12 @@ Dự án thiết kế luồng triển khai cùng một revision từ CodeCommit 
 | Danh mục tài nguyên, quyền Lab và dự toán | [docs/baseline-tuan-1.md](docs/baseline-tuan-1.md) |
 | Kiểm tra quyền đọc và tài nguyên trong phiên Lab | [learner/kiem-tra-tuan-1.sh](learner/kiem-tra-tuan-1.sh) |
 | EC2 User data cài CodeDeploy agent | [learner/ec2-user-data.sh](learner/ec2-user-data.sh) |
+
+## Learner Lab Tuần 2
+
+| Nội dung | Tệp |
+|---|---|
+| Yêu cầu, tiêu chí bằng chứng và worklog | [work/Tuan-2.md](work/Tuan-2.md) |
+| App mẫu, lifecycle hooks, deploy Staging, pre-deploy gate và automatic rollback | [guide/Tuan-2.md](guide/Tuan-2.md) |
+
+Guide Tuần 2 hướng dẫn thực hành trên nền tảng Tuần 1. Các lần deploy Tuần 2 chưa được xác minh trên AWS; chỉ ghi hoàn thành khi có commit, deployment ID và log thật. Phần CodePipeline phụ thuộc xác nhận quyền Lab với GVHD.

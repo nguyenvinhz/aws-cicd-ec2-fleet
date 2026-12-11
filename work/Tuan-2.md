@@ -63,11 +63,60 @@ Theo phản hồi GVHD do Nguyễn Quang Vinh cung cấp, Tuần 1/4 đã đư�
 - Mỗi ngày làm việc có ít nhất một commit có nội dung mô tả; worklog ghi công việc, giờ thực tế và commit tương ứng (tối thiểu 8 giờ trong tuần).
 - Source sơ đồ `.drawio`, ảnh và log bằng chứng được lưu trong repo. Ảnh AWS cần thể hiện Account ID, `us-east-1` và thời gian; loại credential, khóa riêng, mật khẩu, email/SNS URL khỏi bằng chứng trước khi đưa vào Git.
 
-## Worklog tuần 2
+## Worklog Tuần 2
 
 Từ Tuần 2, cuối mỗi ngày có làm việc, cập nhật nhật ký và tạo ít nhất một commit chứa thay đổi thực tế (code, tài liệu hoặc bằng chứng), với thông điệp nêu việc đã làm. Ghi SHA/link commit để thầy đối chiếu được ngày và nội dung. Dùng ngày UTC+7; chỉ điền giờ do Nguyễn Quang Vinh xác nhận, không phân bổ giờ giả hoặc sửa ngày commit để khớp nhật ký cũ.
 
-| Ngày (UTC+7) | Sinh viên | Công việc đã làm | Giờ thực tế | Commit trong ngày | Bằng chứng |
-|---|---|---|---:|---|---|
-|  | Nguyễn Quang Vinh |  |  |  |  |
+Nhật ký hiện chỉ cập nhật ngày **11/12/2026**, tổng cộng **1 giờ thực tế** do Nguyễn Quang Vinh xác nhận. Công việc trong ngày là chuẩn bị tài liệu cục bộ; chưa ghi nhận triển khai AWS mới.
+
+### 1. Nhật ký theo ngày
+
+| Ngày | Công việc | Số giờ | Minh chứng |
+|---|---|---:|---|
+| 11/12/2026 | 1. Đọc và rà guide Tuần 2; chốt kế hoạch, tài nguyên kế thừa và đường triển khai theo quyền Lab; soạn các câu hỏi cần xác nhận với GVHD về CodePipeline; cập nhật README và worklog. | 1,00 | [Guide Tuần 2](../guide/Tuan-2.md) · [Baseline Tuần 1](../docs/baseline-tuan-1.md) · [README](../README.md) |
+| | **Tổng** | **1,00** | |
+
+**Commit ngày 11/12/2026:** chưa tạo; Nguyễn Quang Vinh tự commit/push và bổ sung SHA/link GitHub sau đó. Câu commit gợi ý: `docs: add week 2 guide and preparation worklog for 2026-12-11`.
+
+### 2. Kết quả đạt được
+
+- Đối chiếu [guide Tuần 2](../guide/Tuan-2.md) với yêu cầu triển khai CodeDeploy in-place, pre-deploy gate và automatic rollback. Guide đã có thứ tự chuẩn bị Lab/source, AppSpec/hooks, deployment groups, đóng gói revision, ba tình huống Staging và thu bằng chứng.
+- Chốt yêu cầu bằng chứng: mỗi tình huống có commit nguồn, artifact, deployment ID và log; rollback có cả ID gây lỗi, ID phục hồi và health/version của revision tốt. Test cục bộ chưa thay thế bằng chứng triển khai AWS.
+- Chốt kế hoạch dự kiến tổng 10 giờ 30 phút, hướng tới hoàn thành Tuần 2 trước khi hết ngày 17/12/2026: chuẩn bị source và hooks → deploy tốt → thử gate lỗi → thử rollback → hoàn thiện bằng chứng/báo cáo. Giờ thực tế cập nhật sau từng buổi, tối thiểu 8 giờ trong tuần.
+- Chuẩn bị guide, liên kết Tuần 2 trong README và worklog để commit lên GitHub. Mỗi ngày có làm việc cần ít nhất một commit chứa thay đổi thật; SHA/link được bổ sung sau khi sinh viên tự commit.
+
+#### Tài nguyên kế thừa và giới hạn đã đối chiếu
+
+Các thông tin dưới đây được đối chiếu giữa guide và [baseline Tuần 1](../docs/baseline-tuan-1.md), chưa phải kết quả đọc lại tài nguyên trong phiên AWS mới:
+
+| Hạng mục | Kết luận chuẩn bị ngày 11/12 |
+|---|---|
+| Region | Dùng duy nhất `us-east-1`. |
+| CodeCommit | Repository `cloudcomputing-r2-demo`, nhánh `main`; commit nguồn dùng triển khai phải được đối chiếu với artifact. |
+| S3 artifact | Dùng lại bucket riêng tư `cloudcomputing-r2-vinh-20261209-48b359`; giữ Block Public Access và SSE-S3 theo baseline. |
+| EC2 Staging | Dùng lại `cc-r2-staging-1` / `i-011eacd0817586d31`; chỉ khởi động khi đến bước thực hành AWS. |
+| EC2 Canary/Production | Dùng lại 4 máy theo baseline, giữ dừng trong các thử nghiệm Staging; không thử lỗi trên hai môi trường này. |
+| IAM | EC2 dùng `LabInstanceProfile`; CodeDeploy chỉ dùng `LabRole` có sẵn khi quyền cho phép. Không tạo hoặc sửa IAM/trust/policy. |
+| Selector deployment group | Dùng `Project=CloudComputing-R2` và `Env` trong hai tag group riêng; kiểm tra đúng instance trước khi deploy. |
+| Ứng dụng/mạng | Python, cổng `8080`, `/` hiển thị version, `/health` kiểm tra dịch vụ; kiểm tra localhost qua SSM, chưa mở inbound ra Internet. |
+| Quy mô | Kế thừa 5 EC2, 10 vCPU và 50 GiB EBS theo baseline; kiểm kê lại trước khi khởi động/tạo thêm, giữ trong quota Lab. |
+
+#### Quyết định đường triển khai theo quyền Lab
+
+- Chọn phương án chuẩn bị hiện tại: **CodeCommit → đóng gói đúng commit → S3 → CodeDeploy/Staging trực tiếp**, thực hiện khi Lab cho phép các thao tác tương ứng. Ghi đúng đây là deploy thủ công, chưa phải tự động push → deploy.
+- Theo baseline, quyền đọc CodeDeploy đã được ghi nhận và trust của `LabRole` có CodeDeploy; quyền PassRole/tạo deployment group vẫn cần kiểm tra ở bước thực hành. Nếu bị chặn, lưu lỗi và dừng phần phụ thuộc quyền đó.
+- **Chưa triển khai CodePipeline:** baseline ghi dịch vụ này vắng mặt trong danh sách Lab đã đối chiếu và trust của `LabRole` chưa có principal CodePipeline. Chỉ nối pipeline sau khi có xác nhận GVHD và phương án role hợp lệ trong giới hạn Lab.
+- ALB, traffic Canary, promotion và giám sát thuộc các bước sau; ngày 11/12 chỉ chuẩn bị tài liệu và lựa chọn đường triển khai cho Tuần 2.
+
+### 3. Các câu hỏi cần xác nhận với GVHD
+
+1. Learner Lab của môn có cho phép dùng CodePipeline cho đề tài này khi dịch vụ chưa xuất hiện trong danh sách quyền đã đối chiếu không?
+2. Nếu được phép, phương án service role có sẵn nào hợp lệ khi `LabRole` chưa có trust cho CodePipeline và quy định cấm tạo/sửa IAM? Nếu chưa có phương án hợp lệ, có tiếp tục bằng deploy trực tiếp không?
+3. Nếu CodePipeline bị giới hạn, luồng CodeCommit → S3 → CodeDeploy trực tiếp cùng bằng chứng commit/artifact/deployment/log cần được trình bày thế nào để đánh giá phần Tuần 2 và ghi rõ phần tự động hóa chưa thực hiện?
+
+**Trạng thái trao đổi:** đã soạn câu hỏi; chưa có ghi nhận đã gửi hoặc nhận phản hồi GVHD trong phiên này. Kết quả ngày 11/12 là phần chuẩn bị tài liệu cục bộ; app, hooks và các deployment AWS của Tuần 2 chưa được ghi nhận hoàn thành.
+
+### 4. Link GitHub
+
+- https://github.com/nguyenvinhz/aws-cicd-ec2-fleet
 
