@@ -1,2 +1,4 @@
 reports/
 support/
+__pycache__/
+*.pyc

@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-13T21:30:23.207988+07:00",
+  "account": "471112951492",
+  "region": "us-east-1",
+  "python": "3.13.18",
+  "results": [
+    {
+      "check": "AWS identity",
+      "exit": 0
+    },
+    {
+      "check": "Bash syntax install.sh",
+      "exit": 0
+    },
+    {
+      "check": "Bash syntax predeploy-test.sh",
+      "exit": 0
+    },
+    {
+      "check": "Bash syntax prepare.sh",
+      "exit": 0
+    },
+    {
+      "check": "Bash syntax start.sh",
+      "exit": 0
+    },
+    {
+      "check": "Bash syntax validate.sh",
+      "exit": 0
+    },
+    {
+      "check": "HTTP contract: 4 tests",
+      "exit": 0
+    },
+    {
+      "check": "gate good",
+      "exit": 0
+    },
+    {
+      "check": "gate preinstall error",
+      "exit": 42
+    },
+    {
+      "check": "gate invalid boolean",
+      "exit": 1
+    },
+    {
+      "check": "gate health demo on staging",
+      "exit": 0
+    },
+    {
+      "check": "gate blocks unhealthy production",
+      "exit": 1
+    },
+    {
+      "check": "gate missing service file",
+      "exit": 1
+    },
+    {
+      "check": "validate correct version",
+      "exit": 0
+    },
+    {
+      "check": "validate rejects stale version",
+      "exit": 1
+    },
+    {
+      "check": "validate rejects HTTP 503",
+      "exit": 1
+    },
+    {
+      "check": "Git whitespace",
+      "exit": 0
+    },
+    {
+      "check": "AppSpec YAML and hook references",
+      "exit": 0
+    }
+  ],
+  "manifest": {
+    "app/config.json": "236c9bbc049fe412bcdb354244a522c79b1d7e5d38ac8030c3657f08d12843ab",
+    "app/server.py": "c1c21223294233c9b846a91f4ac3931afc121ac95d4144195bdc2bbd662ebcee",
+    "scripts/install.sh": "20b7059c4c800c740033db530ed7456891ee9cadd961d27b963008a460d10694",
+    "scripts/predeploy-test.sh": "d4e9b70235fd7d43e9836cbcab2d007f14b41730ce68c4ff08cd471e8b8e46b5",
+    "scripts/prepare.sh": "d7fa90863fd56ffe4a935a307299e62a515301995e40457bffb26394d259f740",
+    "scripts/start.sh": "5849efd3e81788e453904cd7d107bdb72b5cc34d3995d10662dc4cf417f0cae7",
+    "scripts/validate.sh": "761e7ac3eb380a2cdc98a85595d69db28b11b9812e0f6526299a62499c5fb1bb",
+    "tests/test_app.py": "b66dcdd3e8802717223b7e1a32c699d9bb63a5e838be0f247eb62188a6753ef9",
+    "systemd/cc-r2-demo.service": "679599badd2eb7dcfccc22dbac0a783e8ef1c9ed8c9e6a97f7aa5763b2943af7",
+    "appspec.yml": "56c6c1c855dd38f722fb3c2140dcc542da3acb6d173527181df5ca7894937201"
+  },
+  "note": "Source tests in CloudShell; no EC2 deployment or commit; validate retry delay disabled only in temporary test copy.",
+  "codeCommitHeadBeforeUserCommit": "01459277abcb61ba4ff1e40b9c01c8228fef1fb6",
+  "hookFileMode": "755"
+}

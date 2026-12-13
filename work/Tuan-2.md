@@ -4,7 +4,7 @@
 
 Đưa được cùng một revision từ CodeCommit qua Staging bằng CodeDeploy in-place; có app demo, `appspec.yml`, lifecycle hooks, kiểm tra trước cài đặt và automatic rollback.
 
-Theo phản hồi GVHD do Nguyễn Quang Vinh cung cấp, Tuần 1/4 đã được duyệt. Tuần 2 phải có **commit mới, deployment ID và log thực tế cho đủ ba trường hợp trên Staging: thành công, pre-install lỗi, rollback**. Thiếu deployment ID thì ghi **chưa chạy**, kể cả khi đã có code hoặc kiểm tra cục bộ.
+Tuần 1/4 đã được duyệt. Tuần 2 phải có **commit mới, deployment ID và log thực tế cho đủ ba trường hợp trên Staging: thành công, pre-install lỗi, rollback**. Thiếu deployment ID thì ghi **chưa chạy**, kể cả khi đã có code hoặc kiểm tra cục bộ.
 
 **Trạng thái:** các mục dưới đây là kế hoạch đã điều chỉnh, chưa phải công việc đã hoàn thành. Chưa triển khai Tuần 2; chỉ cập nhật worklog và bằng chứng khi có kết quả thực tế.
 
@@ -68,5 +68,6 @@ Theo phản hồi GVHD do Nguyễn Quang Vinh cung cấp, Tuần 1/4 đã đư�
 | Ngày | Công việc | Số giờ | Minh chứng |
 |---|---|---:|---|
 | 11/12/2026 | 1. Đọc và rà guide Tuần 2; lập kế hoạch thực hiện; đối chiếu tài nguyên và quyền Learner Lab từ Tuần 1. | 1,00 | [Guide Tuần 2](../guide/Tuan-2.md) · [Baseline Tuần 1](../docs/baseline-tuan-1.md) |
-| | **Tổng** | **1,00** | |
+| 13/12/2026 | 2. Tạo app Python có version và `/health`, viết test HTTP; tạo AppSpec, systemd service và lifecycle hooks; kiểm tra cú pháp, quyền chạy, gate và health/version trên máy và CloudShell. | 2,00 | [Ứng dụng](../app/server.py) · [AppSpec](../appspec.yml) · [Kết quả kiểm tra](../docs/bang-chung/tuan-2/kiem-tra-source-2026-12-13.json) |
+| | **Tổng** | **3,00** | |
 

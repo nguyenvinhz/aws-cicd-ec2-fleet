@@ -1,0 +1,15 @@
+[Unit]
+Description=CloudComputing R2 demo
+After=network.target
+
+[Service]
+User=ec2-user
+Group=ec2-user
+WorkingDirectory=/opt/cc-r2-demo
+ExecStart=/usr/bin/python3 -B /opt/cc-r2-demo/server.py
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
