@@ -6,7 +6,7 @@
 
 Tuần 1/4 đã được duyệt. Tuần 2 phải có **commit mới, deployment ID và log thực tế cho đủ ba trường hợp trên Staging: thành công, pre-install lỗi, rollback**. Thiếu deployment ID thì ghi **chưa chạy**, kể cả khi đã có code hoặc kiểm tra cục bộ.
 
-**Trạng thái:** các mục dưới đây là kế hoạch đã điều chỉnh, chưa phải công việc đã hoàn thành. Chưa triển khai Tuần 2; chỉ cập nhật worklog và bằng chứng khi có kết quả thực tế.
+**Đến 15/12/2026**, Staging đã chạy thành công bản tốt và chặn bản lỗi tại `BeforeInstall`. CodeDeploy đã tự rollback và bản tốt đã được triển khai lại sau khi revert. [Kết quả A và B](../docs/bang-chung/tuan-2/ket-qua.md). Tình huống C gây lỗi tại `ValidateService` chưa chạy.
 
 ## Công việc và cách thực hiện
 
@@ -42,7 +42,7 @@ Tuần 1/4 đã được duyệt. Tuần 2 phải có **commit mới, deployment
    - Bật automatic rollback khi deployment thất bại. Chỉ dùng deployment group Staging cho thử nghiệm lỗi.
 
 4. **Tự động hóa push → deploy**
-   - Chỉ tạo CodePipeline khi Lab cho phép và phương án service role đã được xác nhận với GVHD theo [baseline Tuần 1](../docs/baseline-tuan-1.md#kiểm-tra-quyền-lab): Source = CodeCommit `main`; deploy action = CodeDeploy/Staging; artifact store = bucket S3 riêng tư cùng region.
+   - Chỉ tạo CodePipeline khi Lab cho phép và phương án service role đã được xác nhận với GVHD theo [baseline Tuần 1](../docs/bang-chung/tuan-1/baseline-tuan-1.md#kiểm-tra-quyền-lab): Source = CodeCommit `main`; deploy action = CodeDeploy/Staging; artifact store = bucket S3 riêng tư cùng region.
    - Không tạo IAM role/service role mới nếu quy định Lab cấm. Dùng role Lab có sẵn nếu được phép; nếu CodePipeline không thể assume LabRole, ghi lại lỗi và báo GVHD thay vì tự mở rộng quyền.
    - Ở tuần này chỉ nối pipeline tới Staging. Thêm manual approval và Production sau khi staging đã kiểm chứng ở tuần 3.
    - Mỗi bản phát hành lưu commit ID của source trong CodeCommit, S3 artifact key/version (nếu có), CodeDeploy deployment ID và log để chứng minh đã thử đúng revision. Khi có pipeline, ghi thêm pipeline execution ID.
@@ -67,7 +67,8 @@ Tuần 1/4 đã được duyệt. Tuần 2 phải có **commit mới, deployment
 
 | Ngày | Công việc | Số giờ | Minh chứng |
 |---|---|---:|---|
-| 11/12/2026 | 1. Đọc và rà guide Tuần 2; lập kế hoạch thực hiện; đối chiếu tài nguyên và quyền Learner Lab từ Tuần 1. | 1,00 | [Guide Tuần 2](../guide/Tuan-2.md) · [Baseline Tuần 1](../docs/baseline-tuan-1.md) |
+| 11/12/2026 | 1. Đọc và rà guide Tuần 2; lập kế hoạch thực hiện; đối chiếu tài nguyên và quyền Learner Lab từ Tuần 1. | 1,00 | [Guide Tuần 2](../guide/Tuan-2.md) · [Baseline Tuần 1](../docs/bang-chung/tuan-1/baseline-tuan-1.md) |
 | 13/12/2026 | 2. Tạo app Python có version và `/health`, viết test HTTP; tạo AppSpec, systemd service và lifecycle hooks; kiểm tra cú pháp, quyền chạy, gate và health/version trên máy và CloudShell. | 2,00 | [Ứng dụng](../app/server.py) · [AppSpec](../appspec.yml) · [Kết quả kiểm tra](../docs/bang-chung/tuan-2/kiem-tra-source-2026-12-13.json) |
-| | **Tổng** | **3,00** | |
+| 15/12/2026 | 3. Kiểm tra agent và tạo ba nhóm CodeDeploy. Triển khai bản tốt lên Staging, thử lỗi `BeforeInstall` (exit 42), kiểm tra rollback tự động rồi revert và deploy lại bản tốt. Xác nhận `/health` trả 200 và dừng cả 5 EC2. | 3,00 | [Commit và deployment ID](../docs/bang-chung/tuan-2/ket-qua.md) · [Log AWS](../docs/bang-chung/tuan-2/staging-2026-12-15.json) · [Ảnh CloudShell](../docs/bang-chung/tuan-2/staging-2026-12-15.jpg) |
+| | **Tổng** | **6,00** | |
 

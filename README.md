@@ -8,8 +8,8 @@ Dự án thiết kế luồng triển khai cùng một revision từ CodeCommit 
 |---|---|
 | Yêu cầu và worklog | [work/Tuan-1.md](work/Tuan-1.md) |
 | Thứ tự dựng nền tảng và kiểm tra trên AWS | [guide/Tuan-1.md](guide/Tuan-1.md) |
-| Sơ đồ pipeline, luồng traffic và rollback | [docs/kien-truc.md](docs/kien-truc.md) |
-| Danh mục tài nguyên, quyền Lab và dự toán | [docs/baseline-tuan-1.md](docs/baseline-tuan-1.md) |
+| Sơ đồ pipeline, luồng traffic và rollback | [docs/bang-chung/tuan-1/kien-truc.md](docs/bang-chung/tuan-1/kien-truc.md) |
+| Danh mục tài nguyên, quyền Lab và dự toán | [docs/bang-chung/tuan-1/baseline-tuan-1.md](docs/bang-chung/tuan-1/baseline-tuan-1.md) |
 | Kiểm tra quyền đọc và tài nguyên trong phiên Lab | [learner/kiem-tra-tuan-1.sh](learner/kiem-tra-tuan-1.sh) |
 | EC2 User data cài CodeDeploy agent | [learner/ec2-user-data.sh](learner/ec2-user-data.sh) |
 
@@ -19,8 +19,9 @@ Dự án thiết kế luồng triển khai cùng một revision từ CodeCommit 
 |---|---|
 | Yêu cầu, tiêu chí bằng chứng và worklog | [work/Tuan-2.md](work/Tuan-2.md) |
 | App mẫu, lifecycle hooks, deploy Staging, pre-deploy gate và automatic rollback | [guide/Tuan-2.md](guide/Tuan-2.md) |
+| Kết quả Staging ngày 15/12, commit CodeCommit, deployment ID và log | [Bằng chứng A và B](docs/bang-chung/tuan-2/ket-qua.md) |
 
-Guide Tuần 2 hướng dẫn thực hành trên nền tảng Tuần 1. Các lần deploy Tuần 2 chưa được xác minh trên AWS; chỉ ghi hoàn thành khi có commit, deployment ID và log thật. Phần CodePipeline phụ thuộc xác nhận quyền Lab với GVHD.
+Ngày 15/12, CodeDeploy đã triển khai bản tốt, chặn bản lỗi ở `BeforeInstall` và tự rollback. Sau khi revert, `main` đã được triển khai lại với version `week2-good-1`. Tình huống C (lỗi `ValidateService`) chưa chạy. Các lần triển khai dùng S3 và CodeDeploy trực tiếp trong khi chờ xác nhận quyền CodePipeline với GVHD.
 
 ## Chạy ứng dụng
 

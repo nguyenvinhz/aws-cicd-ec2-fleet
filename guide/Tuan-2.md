@@ -1,8 +1,8 @@
 # Hướng dẫn Tuần 2 — Deploy Staging, pre-deploy gate và automatic rollback
 
-Thực hiện theo [yêu cầu Tuần 2](../work/Tuan-2.md), tiếp nối [guide Tuần 1](Tuan-1.md) và [baseline đã ghi nhận](../docs/baseline-tuan-1.md). Mục tiêu là triển khai source từ CodeCommit lên EC2 Staging bằng CodeDeploy in-place và thu bằng chứng thật cho ba tình huống: **thành công, lỗi BeforeInstall, lỗi ValidateService dẫn đến automatic rollback**.
+Thực hiện theo [yêu cầu Tuần 2](../work/Tuan-2.md), tiếp nối [guide Tuần 1](Tuan-1.md) và [baseline đã ghi nhận](../docs/bang-chung/tuan-1/baseline-tuan-1.md). Mục tiêu là triển khai source từ CodeCommit lên EC2 Staging bằng CodeDeploy in-place và thu bằng chứng thật cho ba tình huống: **thành công, lỗi BeforeInstall, lỗi ValidateService dẫn đến automatic rollback**.
 
-**Trạng thái tài liệu:** hướng dẫn chuẩn bị, chưa xác nhận đã chạy Tuần 2 trên AWS. Các trạng thái bên dưới là điều kiện cần kiểm tra khi thực hành. Chỉ ghi hoàn thành khi có commit, deployment ID và log thật; rollback cần thêm deployment ID phục hồi cùng health/version của bản tốt.
+**Cập nhật 15/12/2026.** Đã chạy [tình huống A và B trên Staging](../docs/bang-chung/tuan-2/ket-qua.md) qua S3 và CodeDeploy. Sau khi khởi động lại Staging và kiểm tra agent theo mục 2, xác nhận bản tốt ở mục 11 trước khi thử tình huống C.
 
 ## 1. Xác định tài nguyên và đường triển khai
 
@@ -29,7 +29,7 @@ Thực hiện theo [yêu cầu Tuần 2](../work/Tuan-2.md), tiếp nối [guide
 | GVHD đã xác nhận và Lab cho phép CodePipeline với role có sẵn | Đọc mục 10 trước khi chạy các tình huống; dùng Source CodeCommit → Deploy Staging làm đường triển khai duy nhất. |
 | CodeDeploy/PassRole/đọc artifact bị chặn | Dừng bước AWS phụ thuộc quyền đó, lưu lỗi và báo GVHD Huỳnh Xuân Phụng; vẫn có thể chuẩn bị source/test cục bộ. |
 
-Baseline Tuần 1 ghi `LabRole` có trust cho CodeDeploy, **chưa có principal CodePipeline** và CodePipeline không xuất hiện trong danh sách dịch vụ Lab đã đối chiếu. Vì vậy chưa tự tạo pipeline. Không tạo IAM user, role, instance profile hoặc access key; giữ nguyên policy/trust của `LabRole`. Việc liệt kê được pipeline không chứng minh quyền tạo hoặc assume role. [Baseline quyền Lab](../docs/baseline-tuan-1.md#kiểm-tra-quyền-lab) · [Yêu cầu trust của CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-service-role-cli.html)
+Baseline Tuần 1 ghi `LabRole` có trust cho CodeDeploy, **chưa có principal CodePipeline** và CodePipeline không xuất hiện trong danh sách dịch vụ Lab đã đối chiếu. Vì vậy chưa tự tạo pipeline. Không tạo IAM user, role, instance profile hoặc access key; giữ nguyên policy/trust của `LabRole`. Việc liệt kê được pipeline không chứng minh quyền tạo hoặc assume role. [Baseline quyền Lab](../docs/bang-chung/tuan-1/baseline-tuan-1.md#kiểm-tra-quyền-lab) · [Yêu cầu trust của CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-service-role-cli.html)
 
 ## 2. Mở Lab, chuẩn bị CloudShell và Staging
 
@@ -680,17 +680,18 @@ Xác nhận application/group đúng Staging và Source commit của execution k
 
 ## 11. Lưu bằng chứng, worklog và kết thúc buổi
 
-### Bảng kết quả cần điền bằng dữ liệu thật
+### Kết quả Staging đến ngày 15/12/2026
 
 | Tình huống | Source commit | Execution ID nếu có | Deployment ID | Hook/trạng thái | Bằng chứng app |
 |---|---|---|---|---|---|
-| A: Thành công | Chưa chạy | Chưa chạy | Chưa chạy | Chưa chạy | Chưa có |
-| B: Pre-install lỗi | Chưa chạy | Chưa chạy | Chưa chạy | Chưa chạy | Chưa có |
-| Baseline tốt trước C | Chưa chạy | Chưa chạy | Chưa chạy | Chưa chạy | Chưa có |
+| A · Thành công | `42cdc4b5f90c` | Deploy trực tiếp | `d-ZY14GVSDN` | `Succeeded` | HTTP 200, `week2-good-1` |
+| B · Pre-install lỗi | `383353f0f01b` | Deploy trực tiếp | `d-WGNF3WSDN` | `BeforeInstall` exit 42, `Failed` | `Install` bị bỏ qua |
+| Rollback của B | `42cdc4b5f90c` | CodeDeploy tự tạo | `d-4H2K0ZSDN` | `Succeeded` | HTTP 200, `week2-good-1` |
+| Bản tốt trước C | `0bc620b26255` | Deploy trực tiếp | `d-R07PELSDN` | `Succeeded` | HTTP 200, `week2-good-1` |
 | C: Health lỗi | Chưa chạy | Chưa chạy | Chưa chạy | Chưa chạy | Chưa có |
 | Automatic rollback C | Revision tốt được dùng lại | Không áp dụng nếu CodeDeploy tự tạo | Chưa chạy | Chưa chạy | Chưa có |
 
-Nếu không dùng pipeline, điền “Không dùng CodePipeline; deploy trực tiếp” vào cột execution. Bổ sung rollback phát sinh ở B nếu có. Không lấy commit sửa tài liệu làm commit ứng dụng gây lỗi; ghi riêng SHA của source đã đóng gói.
+[Dữ liệu AWS ngày 15/12](../docs/bang-chung/tuan-2/staging-2026-12-15.json) lưu SHA đầy đủ, key S3, log từng hook và kết quả HTTP. Mục `A2-source` là bản tốt sau khi revert B. Khi mở phiên CloudShell mới, lấy lại `GOOD_SHA`, `GOOD_ARTIFACT_KEY` và `GOOD_DEPLOY_ID` từ bản này nếu Staging chưa có lần deploy nào mới hơn.
 
 Sau khi kiểm tra loại thông tin nhạy cảm, lưu bằng chứng trong repo bài nộp, ví dụ:
 
@@ -707,11 +708,11 @@ docs/bang-chung/tuan-2/
   <ten-tinh-huong>.png
 ```
 
-Các tên trong cây này là quy ước để tạo khi có dữ liệu, hiện chưa có các tệp bằng chứng đó. Tải log/JSON cần thiết từ `$SESSION_DIR` trong CloudShell trước khi End Lab; ZIP dùng triển khai ở S3, không cần commit ZIP vào Git. Giữ cả log deployment lỗi và rollback; log phải còn đối chiếu được ID và thời gian.
+Ngày 15/12, các bản ghi trên được gộp trong một file JSON kèm [ảnh CloudShell](../docs/bang-chung/tuan-2/staging-2026-12-15.jpg). Tải log/JSON cần thiết từ `$SESSION_DIR` trong CloudShell trước khi End Lab; ZIP dùng triển khai ở S3, không cần commit ZIP vào Git. Giữ cả log deployment lỗi và rollback; log phải còn đối chiếu được ID và thời gian.
 
 Ảnh cần thấy **Account ID, `us-east-1`, thời gian** cùng trạng thái liên quan; có thể dùng Console và terminal hiển thị `date -Iseconds`, `aws sts get-caller-identity --query Account --output text`. Ghi rõ timezone, đối chiếu worklog theo UTC+7. Loại access key, session token, khóa `.pem`, mật khẩu, email/SNS URL khỏi log/ảnh/Git. Không chụp trang AWS Details chứa credential.
 
-Cập nhật [worklog Tuần 2](../work/Tuan-2.md#worklog-tuần-2) theo ngày làm việc thật: công việc, giờ Nguyễn Quang Vinh xác nhận, SHA/link commit và bằng chứng. Mỗi ngày có làm việc cần ít nhất một commit có thay đổi thật; tổng tối thiểu 8 giờ/tuần. Không tự phân bổ giờ, sửa ngày commit hoặc đánh dấu đã deploy khi chỉ có test cục bộ. Giữ [source sơ đồ Draw.io](../docs/kien-truc-tuan-1.drawio) và [ảnh kiến trúc](../docs/kien-truc-tuan-1.png); cập nhật sơ đồ và xuất lại ảnh nếu luồng triển khai thực tế thay đổi.
+Cập nhật [worklog Tuần 2](../work/Tuan-2.md#worklog-tuần-2) theo ngày làm việc thật: công việc, giờ Nguyễn Quang Vinh xác nhận, SHA/link commit và bằng chứng. Mỗi ngày có làm việc cần ít nhất một commit có thay đổi thật; tổng tối thiểu 8 giờ/tuần. Không tự phân bổ giờ, sửa ngày commit hoặc đánh dấu đã deploy khi chỉ có test cục bộ. Giữ [source sơ đồ Draw.io](../docs/bang-chung/tuan-1/kien-truc-tuan-1.drawio) và [ảnh kiến trúc](../docs/bang-chung/tuan-1/kien-truc-tuan-1.png); cập nhật sơ đồ và xuất lại ảnh nếu luồng triển khai thực tế thay đổi.
 
 Trước khi kết thúc buổi, bảo đảm deploy/rollback đã kết thúc, source `main` đã được revert về cấu hình tốt, lưu log và tắt nguồn kích hoạt pipeline nếu đang tạm dừng demo. Không xóa artifact tốt còn cần cho rollback. Đối chiếu ID/tag rồi dừng Staging trong CloudShell:
 
@@ -741,14 +742,14 @@ Kiểm tra cả 5 máy đều dừng; lưu ảnh/trạng thái cuối buổi. EB
 
 ## Checklist hoàn thành Tuần 2
 
-- [ ] App có version và `/health`; source, tests, AppSpec, hooks và README đã commit lên CodeCommit.
-- [ ] Test cục bộ đạt; hooks dùng LF, có executable bit và exit code phản ánh lỗi thật.
-- [ ] Ba deployment group chọn đúng máy; Staging bật rollback; không thử lỗi trên Canary/Production.
-- [ ] A có commit mới, deployment `Succeeded`, log hooks và HTTP 200/version tương ứng.
-- [ ] B có commit lỗi, deployment ID, BeforeInstall exit khác 0 và bằng chứng revision lỗi chưa được cài.
+- [x] App có version và `/health`; source, tests, AppSpec, hooks và README đã commit lên CodeCommit.
+- [x] Test cục bộ đạt; hooks dùng LF, có executable bit và exit code phản ánh lỗi thật.
+- [x] Ba deployment group chọn đúng máy; Staging bật rollback; không thử lỗi trên Canary/Production.
+- [x] A có commit mới, deployment `Succeeded`, log hooks và HTTP 200/version tương ứng.
+- [x] B có commit lỗi, deployment ID, BeforeInstall exit khác 0 và bằng chứng revision lỗi chưa được cài.
 - [ ] C có commit lỗi, ID gây lỗi, ID automatic rollback `Succeeded`, revision tốt và health/version phục hồi.
-- [ ] Có commit revert/fix sau thử lỗi; source `main` đã về cấu hình tốt.
+- [x] Có commit revert/fix sau thử lỗi; source `main` đã về cấu hình tốt.
 - [ ] Có bằng chứng push tự tạo pipeline execution nếu Lab cho phép; nếu chưa, ghi rõ giới hạn và trao đổi GVHD.
 - [ ] Evidence thật được lưu trong repo; sơ đồ có source `.drawio`/ảnh phù hợp luồng thực tế.
 - [ ] Worklog ghi ngày UTC+7, giờ thật và commit từng ngày; cập nhật báo cáo tuần với khai báo AI.
-- [ ] Tài nguyên cuối buổi đã được kiểm tra/dừng; không lộ credential trong bản nộp.
+- [x] Tài nguyên cuối buổi đã được kiểm tra/dừng; không lộ credential trong bản nộp.
