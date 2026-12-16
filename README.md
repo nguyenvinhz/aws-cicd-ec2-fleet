@@ -19,9 +19,9 @@ Dự án thiết kế luồng triển khai cùng một revision từ CodeCommit 
 |---|---|
 | Yêu cầu, tiêu chí bằng chứng và worklog | [work/Tuan-2.md](work/Tuan-2.md) |
 | App mẫu, lifecycle hooks, deploy Staging, pre-deploy gate và automatic rollback | [guide/Tuan-2.md](guide/Tuan-2.md) |
-| Kết quả Staging ngày 15/12, commit CodeCommit, deployment ID và log | [Bằng chứng A và B](docs/bang-chung/tuan-2/ket-qua.md) |
+| Kết quả Staging ngày 15–16/12, commit CodeCommit, deployment ID và log | [Bằng chứng A, B và C](docs/bang-chung/tuan-2/ket-qua.md) |
 
-Ngày 15/12, CodeDeploy đã triển khai bản tốt, chặn bản lỗi ở `BeforeInstall` và tự rollback. Sau khi revert, `main` đã được triển khai lại với version `week2-good-1`. Tình huống C (lỗi `ValidateService`) chưa chạy. Các lần triển khai dùng S3 và CodeDeploy trực tiếp trong khi chờ xác nhận quyền CodePipeline với GVHD.
+Đã kiểm chứng ba tình huống trên Staging. Ngày 15/12, bản tốt chạy thành công và `BeforeInstall` chặn bản lỗi trước khi cài đặt. Ngày 16/12, `ValidateService` nhận HTTP 503 sau cài đặt. CodeDeploy tự khôi phục `week2-good-1` và `/health` trả lại HTTP 200. Các lần triển khai dùng S3 và CodeDeploy trực tiếp trong khi chờ xác nhận quyền CodePipeline với GVHD.
 
 ## Chạy ứng dụng
 

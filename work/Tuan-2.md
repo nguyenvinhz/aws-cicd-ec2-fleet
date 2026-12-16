@@ -6,7 +6,7 @@
 
 Tuần 1/4 đã được duyệt. Tuần 2 phải có **commit mới, deployment ID và log thực tế cho đủ ba trường hợp trên Staging: thành công, pre-install lỗi, rollback**. Thiếu deployment ID thì ghi **chưa chạy**, kể cả khi đã có code hoặc kiểm tra cục bộ.
 
-**Đến 15/12/2026**, Staging đã chạy thành công bản tốt và chặn bản lỗi tại `BeforeInstall`. CodeDeploy đã tự rollback và bản tốt đã được triển khai lại sau khi revert. [Kết quả A và B](../docs/bang-chung/tuan-2/ket-qua.md). Tình huống C gây lỗi tại `ValidateService` chưa chạy.
+**Đến 16/12/2026**, cả ba tình huống Staging đã được kiểm chứng. CodeDeploy triển khai bản tốt, chặn lỗi tại `BeforeInstall` và tự khôi phục bản tốt khi `ValidateService` gặp HTTP 503. [Kết quả và bằng chứng A, B, C](../docs/bang-chung/tuan-2/ket-qua.md).
 
 ## Công việc và cách thực hiện
 
@@ -70,5 +70,6 @@ Tuần 1/4 đã được duyệt. Tuần 2 phải có **commit mới, deployment
 | 11/12/2026 | 1. Đọc và rà guide Tuần 2; lập kế hoạch thực hiện; đối chiếu tài nguyên và quyền Learner Lab từ Tuần 1. | 1,00 | [Guide Tuần 2](../guide/Tuan-2.md) · [Baseline Tuần 1](../docs/bang-chung/tuan-1/baseline-tuan-1.md) |
 | 13/12/2026 | 2. Tạo app Python có version và `/health`, viết test HTTP; tạo AppSpec, systemd service và lifecycle hooks; kiểm tra cú pháp, quyền chạy, gate và health/version trên máy và CloudShell. | 2,00 | [Ứng dụng](../app/server.py) · [AppSpec](../appspec.yml) · [Kết quả kiểm tra](../docs/bang-chung/tuan-2/kiem-tra-source-2026-12-13.json) |
 | 15/12/2026 | 3. Kiểm tra agent và tạo ba nhóm CodeDeploy. Triển khai bản tốt lên Staging, thử lỗi `BeforeInstall` (exit 42), kiểm tra rollback tự động rồi revert và deploy lại bản tốt. Xác nhận `/health` trả 200 và dừng cả 5 EC2. | 3,00 | [Commit và deployment ID](../docs/bang-chung/tuan-2/ket-qua.md) · [Log AWS](../docs/bang-chung/tuan-2/staging-2026-12-15.json) · [Ảnh CloudShell](../docs/bang-chung/tuan-2/staging-2026-12-15.jpg) |
-| | **Tổng** | **6,00** | |
+| 16/12/2026 | 4. Triển khai bản thử lỗi HTTP 503 lên Staging. Kiểm tra `ValidateService` thất bại, đối chiếu ZIP sau rollback và xác nhận `/health` trở lại 200. Revert cấu hình trên CodeCommit và dừng cả 5 EC2. | 1,50 | [Kết quả C](../docs/bang-chung/tuan-2/ket-qua.md) · [Log AWS](../docs/bang-chung/tuan-2/staging-2026-12-16.json) · [Ảnh CloudShell](../docs/bang-chung/tuan-2/staging-2026-12-16.jpg) |
+| | **Tổng** | **7,50** | |
 

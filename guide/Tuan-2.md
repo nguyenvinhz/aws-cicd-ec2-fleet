@@ -2,7 +2,7 @@
 
 Thực hiện theo [yêu cầu Tuần 2](../work/Tuan-2.md), tiếp nối [guide Tuần 1](Tuan-1.md) và [baseline đã ghi nhận](../docs/bang-chung/tuan-1/baseline-tuan-1.md). Mục tiêu là triển khai source từ CodeCommit lên EC2 Staging bằng CodeDeploy in-place và thu bằng chứng thật cho ba tình huống: **thành công, lỗi BeforeInstall, lỗi ValidateService dẫn đến automatic rollback**.
 
-**Cập nhật 15/12/2026.** Đã chạy [tình huống A và B trên Staging](../docs/bang-chung/tuan-2/ket-qua.md) qua S3 và CodeDeploy. Sau khi khởi động lại Staging và kiểm tra agent theo mục 2, xác nhận bản tốt ở mục 11 trước khi thử tình huống C.
+**Cập nhật 16/12/2026.** Đã kiểm chứng [ba tình huống trên Staging](../docs/bang-chung/tuan-2/ket-qua.md) qua S3 và CodeDeploy. Mục 11 lưu thông tin của từng lần triển khai, bao gồm hai lần rollback tự động.
 
 ## 1. Xác định tài nguyên và đường triển khai
 
@@ -680,7 +680,7 @@ Xác nhận application/group đúng Staging và Source commit của execution k
 
 ## 11. Lưu bằng chứng, worklog và kết thúc buổi
 
-### Kết quả Staging đến ngày 15/12/2026
+### Kết quả Staging đến ngày 16/12/2026
 
 | Tình huống | Source commit | Execution ID nếu có | Deployment ID | Hook/trạng thái | Bằng chứng app |
 |---|---|---|---|---|---|
@@ -688,10 +688,10 @@ Xác nhận application/group đúng Staging và Source commit của execution k
 | B · Pre-install lỗi | `383353f0f01b` | Deploy trực tiếp | `d-WGNF3WSDN` | `BeforeInstall` exit 42, `Failed` | `Install` bị bỏ qua |
 | Rollback của B | `42cdc4b5f90c` | CodeDeploy tự tạo | `d-4H2K0ZSDN` | `Succeeded` | HTTP 200, `week2-good-1` |
 | Bản tốt trước C | `0bc620b26255` | Deploy trực tiếp | `d-R07PELSDN` | `Succeeded` | HTTP 200, `week2-good-1` |
-| C: Health lỗi | Chưa chạy | Chưa chạy | Chưa chạy | Chưa chạy | Chưa có |
-| Automatic rollback C | Revision tốt được dùng lại | Không áp dụng nếu CodeDeploy tự tạo | Chưa chạy | Chưa chạy | Chưa có |
+| C · Lỗi sau cài đặt | `9c4094c88943` | Deploy trực tiếp | `d-Z0UPU9GEN` | `Failed` tại `ValidateService`, exit 1 | HTTP 503, `week2-health-fail` |
+| Rollback của C | `0bc620b26255` | CodeDeploy tự tạo | `d-10C3WCGEN` | `Succeeded` | HTTP 200, `week2-good-1` |
 
-[Dữ liệu AWS ngày 15/12](../docs/bang-chung/tuan-2/staging-2026-12-15.json) lưu SHA đầy đủ, key S3, log từng hook và kết quả HTTP. Mục `A2-source` là bản tốt sau khi revert B. Khi mở phiên CloudShell mới, lấy lại `GOOD_SHA`, `GOOD_ARTIFACT_KEY` và `GOOD_DEPLOY_ID` từ bản này nếu Staging chưa có lần deploy nào mới hơn.
+[Dữ liệu AWS ngày 15/12](../docs/bang-chung/tuan-2/staging-2026-12-15.json) ghi nhận bản tốt `A2-source`. [Dữ liệu AWS ngày 16/12](../docs/bang-chung/tuan-2/staging-2026-12-16.json) cho thấy rollback của C dùng lại cùng ZIP với A2. Sau rollback, commit revert `011be0a67da1` khôi phục source trên CodeCommit. Lần deploy cuối là `d-10C3WCGEN`.
 
 Sau khi kiểm tra loại thông tin nhạy cảm, lưu bằng chứng trong repo bài nộp, ví dụ:
 
@@ -747,7 +747,7 @@ Kiểm tra cả 5 máy đều dừng; lưu ảnh/trạng thái cuối buổi. EB
 - [x] Ba deployment group chọn đúng máy; Staging bật rollback; không thử lỗi trên Canary/Production.
 - [x] A có commit mới, deployment `Succeeded`, log hooks và HTTP 200/version tương ứng.
 - [x] B có commit lỗi, deployment ID, BeforeInstall exit khác 0 và bằng chứng revision lỗi chưa được cài.
-- [ ] C có commit lỗi, ID gây lỗi, ID automatic rollback `Succeeded`, revision tốt và health/version phục hồi.
+- [x] C có commit lỗi, ID gây lỗi, ID automatic rollback `Succeeded`, revision tốt và health/version phục hồi.
 - [x] Có commit revert/fix sau thử lỗi; source `main` đã về cấu hình tốt.
 - [ ] Có bằng chứng push tự tạo pipeline execution nếu Lab cho phép; nếu chưa, ghi rõ giới hạn và trao đổi GVHD.
 - [ ] Evidence thật được lưu trong repo; sơ đồ có source `.drawio`/ảnh phù hợp luồng thực tế.
