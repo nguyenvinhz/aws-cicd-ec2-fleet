@@ -1,0 +1,673 @@
+{
+  "initial": {
+    "time": "2026-12-17T21:41:59+07:00",
+    "account": "471112951492",
+    "region": "us-east-1",
+    "repository": "cloudcomputing-r2-demo",
+    "main": "011be0a67da197ae463fdee1ce473dada6df33e2",
+    "instances": {
+      "i-011eacd0817586d31": [
+        "staging",
+        "running"
+      ],
+      "i-0398e84f3cf67d151": [
+        "canary",
+        "running"
+      ],
+      "i-0a78bb03ea8b5f887": [
+        "production",
+        "running"
+      ],
+      "i-08e27b4d0dc7daee2": [
+        "production",
+        "running"
+      ],
+      "i-0593ce6472b2a703d": [
+        "canary",
+        "running"
+      ]
+    },
+    "deployments": {
+      "staging": [
+        "d-10C3WCGEN",
+        "d-Z0UPU9GEN",
+        "d-R07PELSDN",
+        "d-4H2K0ZSDN",
+        "d-WGNF3WSDN",
+        "d-ZY14GVSDN"
+      ],
+      "canary": [],
+      "production": []
+    }
+  },
+  "before": {
+    "time": "2026-12-17T21:42:07+07:00",
+    "commandId": "25382994-32e9-4830-ad99-86d788d0c859",
+    "instanceId": "i-011eacd0817586d31",
+    "stdout": "active\nactive\n{\"status\": \"ok\", \"version\": \"week2-good-1\"}\nHTTP 200 /health\n"
+  },
+  "D-commit": {
+    "parent": "011be0a67da197ae463fdee1ce473dada6df33e2",
+    "commit": "10a315f327d430baf9ec5cd502f212fe4c39face",
+    "message": "test: simulate a staging health route regression to exercise the unit test gate",
+    "changed": [
+      "app/server.py"
+    ],
+    "config": {
+      "version": "week2-good-1",
+      "preinstall_fail": false,
+      "healthy": true
+    },
+    "modes": [
+      "100755 5099d667204dfef4e55e117a11343fd6939226a8 0\tscripts/install.sh",
+      "100755 261bbb20df28e1eca5c4d7113c2bae288a902884 0\tscripts/predeploy-test.sh",
+      "100755 9e1e8fba648900f3c41fa7137d3ed770c9f8f1e2 0\tscripts/prepare.sh",
+      "100755 56228e6f4cf24867c4a3f73762f1ee47df5ea2c6 0\tscripts/start.sh",
+      "100755 6e5517d9482d04c5e6a22fce662f532d8338c4e5 0\tscripts/validate.sh"
+    ],
+    "manifest": {
+      "app/config.json": "236c9bbc049fe412bcdb354244a522c79b1d7e5d38ac8030c3657f08d12843ab",
+      "app/server.py": "c847fbda05b878448c7a86d7cd8c8624d24f3477bb2cd7ad2ea23814437840db",
+      "appspec.yml": "56c6c1c855dd38f722fb3c2140dcc542da3acb6d173527181df5ca7894937201",
+      "scripts/install.sh": "20b7059c4c800c740033db530ed7456891ee9cadd961d27b963008a460d10694",
+      "scripts/predeploy-test.sh": "d4e9b70235fd7d43e9836cbcab2d007f14b41730ce68c4ff08cd471e8b8e46b5",
+      "scripts/prepare.sh": "d7fa90863fd56ffe4a935a307299e62a515301995e40457bffb26394d259f740",
+      "scripts/start.sh": "5849efd3e81788e453904cd7d107bdb72b5cc34d3995d10662dc4cf417f0cae7",
+      "scripts/validate.sh": "761e7ac3eb380a2cdc98a85595d69db28b11b9812e0f6526299a62499c5fb1bb",
+      "systemd/cc-r2-demo.service": "679599badd2eb7dcfccc22dbac0a783e8ef1c9ed8c9e6a97f7aa5763b2943af7",
+      "tests/test_app.py": "b66dcdd3e8802717223b7e1a32c699d9bb63a5e838be0f247eb62188a6753ef9"
+    },
+    "pushStarted": "2026-12-17T21:42:51+07:00",
+    "pushed": "2026-12-17T21:42:54+07:00"
+  },
+  "D-watch": [
+    {
+      "event": "waiting",
+      "time": "2026-12-17T21:42:51+07:00",
+      "account": "471112951492",
+      "region": "us-east-1",
+      "repository": "cloudcomputing-r2-demo",
+      "branch": "main",
+      "previous": "011be0a67da197ae463fdee1ce473dada6df33e2"
+    },
+    {
+      "event": "detected",
+      "time": "2026-12-17T21:42:56+07:00",
+      "commit": "10a315f327d430baf9ec5cd502f212fe4c39face"
+    },
+    {
+      "event": "uploaded",
+      "time": "2026-12-17T21:42:59+07:00",
+      "commit": "10a315f327d430baf9ec5cd502f212fe4c39face",
+      "artifact": {
+        "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+        "key": "revisions/10a315f327d430baf9ec5cd502f212fe4c39face/1797518579889627993.zip",
+        "bundleType": "zip"
+      },
+      "sha256": "f8cf4e0d6e043d9483615b6578aa4d97c0d3a66c23d6c2ebd2acf3a9546aad4b"
+    },
+    {
+      "event": "created",
+      "time": "2026-12-17T21:43:00+07:00",
+      "commit": "10a315f327d430baf9ec5cd502f212fe4c39face",
+      "deploymentId": "d-MNQ83P4FN",
+      "group": "staging"
+    }
+  ],
+  "D-exit": 1,
+  "D-deployment": {
+    "deployment": {
+      "deploymentId": "d-MNQ83P4FN",
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "staging",
+      "status": "Failed",
+      "createTime": "2026-12-17 14:43:00.178000+00:00",
+      "completeTime": "2026-12-17 14:43:36.422000+00:00",
+      "creator": "user",
+      "description": "CloudShell main watcher source=10a315f327d430baf9ec5cd502f212fe4c39face",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/10a315f327d430baf9ec5cd502f212fe4c39face/1797518579889627993.zip",
+          "bundleType": "zip"
+        }
+      },
+      "rollbackInfo": {
+        "rollbackDeploymentId": "d-89VGTN4FN",
+        "rollbackMessage": "Deployment d-MNQ83P4FN terminated. Automatic rollback is triggered with a DeploymentId d-89VGTN4FN."
+      },
+      "errorInformation": {
+        "code": "HEALTH_CONSTRAINTS",
+        "message": "The overall deployment failed because too many individual instances failed deployment, too few healthy instances are available for deployment, or some instances in your deployment group are experiencing problems."
+      }
+    },
+    "instances": [
+      "i-011eacd0817586d31"
+    ],
+    "instanceSummary": {
+      "deploymentId": "d-MNQ83P4FN",
+      "instanceId": "arn:aws:ec2:us-east-1:471112951492:instance/i-011eacd0817586d31",
+      "status": "Failed",
+      "lastUpdatedAt": "2026-12-17 14:43:36.017000+00:00",
+      "lifecycleEvents": [
+        {
+          "lifecycleEventName": "ApplicationStop",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:43:02.641000+00:00",
+          "endTime": "2026-12-17 14:43:02.770000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "DownloadBundle",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded: BundleSource=downloaded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:43:32.709000+00:00",
+          "endTime": "2026-12-17 14:43:32.822000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "BeforeInstall",
+          "diagnostics": {
+            "errorCode": "ScriptFailed",
+            "scriptName": "scripts/predeploy-test.sh",
+            "message": "Script at specified location: scripts/predeploy-test.sh run as user root failed with exit code 1",
+            "logTail": "2026-12-17 14:43:34 [stderr]ERROR\n2026-12-17 14:43:34 [stderr]test_unknown_path (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:43:34] \"GET /missing HTTP/1.1\" 404 -\n2026-12-17 14:43:35 [stderr]ok\n2026-12-17 14:43:35 [stderr]test_version (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:43:35] \"GET / HTTP/1.1\" 200 -\n2026-12-17 14:43:35 [stderr]ok\n2026-12-17 14:43:35 [stderr]\n2026-12-17 14:43:35 [stderr]======================================================================\n2026-12-17 14:43:35 [stderr]ERROR: test_healthy (test_app.AppTests)\n2026-12-17 14:43:35 [stderr]----------------------------------------------------------------------\n2026-12-17 14:43:35 [stderr]Traceback (most recent call last):\n2026-12-17 14:43:35 [stderr]  File \"/opt/codedeploy-agent/deployment-root/2396d82c-8c34-4da9-89a9-529eb92d03b2/d-MNQ83P4FN/deployment-archive/tests/test_app.py\", line 38, in test_healthy\n2026-12-17 14:43:35 [stderr]    self.assertEqual((code, body[\"status\"]), (200, \"ok\"))\n2026-12-17 14:43:35 [stderr]KeyError: 'status'\n2026-12-17 14:43:35 [stderr]\n2026-12-17 14:43:35 [stderr]======================================================================\n2026-12-17 14:43:35 [stderr]ERROR: test_unhealthy_is_503 (test_app.AppTests)\n2026-12-17 14:43:35 [stderr]----------------------------------------------------------------------\n2026-12-17 14:43:35 [stderr]Traceback (most recent call last):\n2026-12-17 14:43:35 [stderr]  File \"/opt/codedeploy-agent/deployment-root/2396d82c-8c34-4da9-89a9-529eb92d03b2/d-MNQ83P4FN/deployment-archive/tests/test_app.py\", line 42, in test_unhealthy_is_503\n2026-12-17 14:43:35 [stderr]    self.assertEqual((code, body[\"status\"]), (503, \"error\"))\n2026-12-17 14:43:35 [stderr]KeyError: 'status'\n2026-12-17 14:43:35 [stderr]\n2026-12-17 14:43:35 [stderr]----------------------------------------------------------------------\n2026-12-17 14:43:35 [stderr]Ran 4 tests in 2.012s\n2026-12-17 14:43:35 [stderr]\n2026-12-17 14:43:35 [stderr]FAILED (errors=2)\n2026-12-17 14:43:35 [stderr][predeploy] FAIL line=30 exit=1\n"
+          },
+          "startTime": "2026-12-17 14:43:32.947000+00:00",
+          "endTime": "2026-12-17 14:43:35.673000+00:00",
+          "status": "Failed"
+        },
+        {
+          "lifecycleEventName": "Install",
+          "status": "Skipped"
+        },
+        {
+          "lifecycleEventName": "AfterInstall",
+          "status": "Skipped"
+        },
+        {
+          "lifecycleEventName": "ApplicationStart",
+          "status": "Skipped"
+        },
+        {
+          "lifecycleEventName": "ValidateService",
+          "status": "Skipped"
+        }
+      ]
+    }
+  },
+  "D-log": {
+    "time": "2026-12-17T21:43:40+07:00",
+    "commandId": "6a6ee7a3-2915-4759-b044-2ca5b769d38c",
+    "instanceId": "i-011eacd0817586d31",
+    "stdout": "2026-12-17 14:43:32 LifecycleEvent - BeforeInstall\n2026-12-17 14:43:32 Script - scripts/predeploy-test.sh\n2026-12-17 14:43:33 [stdout][predeploy] deployment=d-MNQ83P4FN group=staging\n2026-12-17 14:43:33 [stdout]/usr/bin/python3\n2026-12-17 14:43:33 [stdout]/usr/bin/curl\n2026-12-17 14:43:33 [stdout][predeploy] config valid version=week2-good-1\n2026-12-17 14:43:33 [stderr]test_healthy (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:43:33] \"GET /health HTTP/1.1\" 404 -\n2026-12-17 14:43:34 [stderr]ERROR\n2026-12-17 14:43:34 [stderr]test_unhealthy_is_503 (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:43:34] \"GET /health HTTP/1.1\" 404 -\n2026-12-17 14:43:34 [stderr]ERROR\n2026-12-17 14:43:34 [stderr]test_unknown_path (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:43:34] \"GET /missing HTTP/1.1\" 404 -\n2026-12-17 14:43:35 [stderr]ok\n2026-12-17 14:43:35 [stderr]test_version (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:43:35] \"GET / HTTP/1.1\" 200 -\n2026-12-17 14:43:35 [stderr]ok\n2026-12-17 14:43:35 [stderr]\n2026-12-17 14:43:35 [stderr]======================================================================\n2026-12-17 14:43:35 [stderr]ERROR: test_healthy (test_app.AppTests)\n2026-12-17 14:43:35 [stderr]----------------------------------------------------------------------\n2026-12-17 14:43:35 [stderr]Traceback (most recent call last):\n2026-12-17 14:43:35 [stderr]  File \"/opt/codedeploy-agent/deployment-root/2396d82c-8c34-4da9-89a9-529eb92d03b2/d-MNQ83P4FN/deployment-archive/tests/test_app.py\", line 38, in test_healthy\n2026-12-17 14:43:35 [stderr]    self.assertEqual((code, body[\"status\"]), (200, \"ok\"))\n2026-12-17 14:43:35 [stderr]KeyError: 'status'\n2026-12-17 14:43:35 [stderr]\n2026-12-17 14:43:35 [stderr]======================================================================\n2026-12-17 14:43:35 [stderr]ERROR: test_unhealthy_is_503 (test_app.AppTests)\n2026-12-17 14:43:35 [stderr]----------------------------------------------------------------------\n2026-12-17 14:43:35 [stderr]Traceback (most recent call last):\n2026-12-17 14:43:35 [stderr]  File \"/opt/codedeploy-agent/deployment-root/2396d82c-8c34-4da9-89a9-529eb92d03b2/d-MNQ83P4FN/deployment-archive/tests/test_app.py\", line 42, in test_unhealthy_is_503\n2026-12-17 14:43:35 [stderr]    self.assertEqual((code, body[\"status\"]), (503, \"error\"))\n2026-12-17 14:43:35 [stderr]KeyError: 'status'\n2026-12-17 14:43:35 [stderr]\n2026-12-17 14:43:35 [stderr]----------------------------------------------------------------------\n2026-12-17 14:43:35 [stderr]Ran 4 tests in 2.012s\n2026-12-17 14:43:35 [stderr]\n2026-12-17 14:43:35 [stderr]FAILED (errors=2)\n2026-12-17 14:43:35 [stderr][predeploy] FAIL line=30 exit=1\n"
+  },
+  "D-rollback-deployment": {
+    "deployment": {
+      "deploymentId": "d-89VGTN4FN",
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "staging",
+      "status": "Succeeded",
+      "createTime": "2026-12-17 14:43:36.958000+00:00",
+      "completeTime": "2026-12-17 14:43:44.097000+00:00",
+      "creator": "codeDeployRollback",
+      "description": "This is a rollback deployment triggered automatically to roll back the deployment d-MNQ83P4FN",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/0bc620b26255c412ae5472fe2e68db74e3506cc9/20261215T144151136856Z.zip",
+          "bundleType": "zip"
+        }
+      },
+      "rollbackInfo": {
+        "rollbackTriggeringDeploymentId": "d-MNQ83P4FN",
+        "rollbackMessage": "Deployment d-89VGTN4FN is triggered to roll back deployment d-MNQ83P4FN."
+      }
+    },
+    "instances": [
+      "i-011eacd0817586d31"
+    ],
+    "instanceSummary": {
+      "deploymentId": "d-89VGTN4FN",
+      "instanceId": "arn:aws:ec2:us-east-1:471112951492:instance/i-011eacd0817586d31",
+      "status": "Succeeded",
+      "lastUpdatedAt": "2026-12-17 14:43:43.782000+00:00",
+      "lifecycleEvents": [
+        {
+          "lifecycleEventName": "ApplicationStop",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:43:38.963000+00:00",
+          "endTime": "2026-12-17 14:43:39.027000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "DownloadBundle",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded: BundleSource=downloaded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:43:39.084000+00:00",
+          "endTime": "2026-12-17 14:43:39.618000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "BeforeInstall",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:43:39.680000+00:00",
+          "endTime": "2026-12-17 14:43:42.114000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "Install",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:43:42.187000+00:00",
+          "endTime": "2026-12-17 14:43:42.242000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "AfterInstall",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:43:42.309000+00:00",
+          "endTime": "2026-12-17 14:43:42.691000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "ApplicationStart",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:43:42.758000+00:00",
+          "endTime": "2026-12-17 14:43:43.179000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "ValidateService",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:43:43.331000+00:00",
+          "endTime": "2026-12-17 14:43:43.417000+00:00",
+          "status": "Succeeded"
+        }
+      ]
+    }
+  },
+  "D-rollback-log": {
+    "time": "2026-12-17T21:43:48+07:00",
+    "commandId": "d1d51554-c46b-4e1e-a46b-06ac7d010732",
+    "instanceId": "i-011eacd0817586d31",
+    "stdout": "2026-12-17 14:43:39 LifecycleEvent - BeforeInstall\n2026-12-17 14:43:39 Script - scripts/predeploy-test.sh\n2026-12-17 14:43:39 [stdout][predeploy] deployment=d-89VGTN4FN group=staging\n2026-12-17 14:43:39 [stdout]/usr/bin/python3\n2026-12-17 14:43:39 [stdout]/usr/bin/curl\n2026-12-17 14:43:39 [stdout][predeploy] config valid version=week2-good-1\n2026-12-17 14:43:39 [stderr]test_healthy (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:43:39] \"GET /health HTTP/1.1\" 200 -\n2026-12-17 14:43:40 [stderr]ok\n2026-12-17 14:43:40 [stderr]test_unhealthy_is_503 (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:43:40] \"GET /health HTTP/1.1\" 503 -\n2026-12-17 14:43:40 [stderr]ok\n2026-12-17 14:43:40 [stderr]test_unknown_path (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:43:40] \"GET /missing HTTP/1.1\" 404 -\n2026-12-17 14:43:41 [stderr]ok\n2026-12-17 14:43:41 [stderr]test_version (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:43:41] \"GET / HTTP/1.1\" 200 -\n2026-12-17 14:43:41 [stderr]ok\n2026-12-17 14:43:41 [stderr]\n2026-12-17 14:43:41 [stderr]----------------------------------------------------------------------\n2026-12-17 14:43:41 [stderr]Ran 4 tests in 2.011s\n2026-12-17 14:43:41 [stderr]\n2026-12-17 14:43:41 [stderr]OK\n2026-12-17 14:43:41 [stdout][predeploy] PASS\n2026-12-17 14:43:41 Script - scripts/prepare.sh\n2026-12-17 14:43:41 [stdout][prepare] gate passed; stop only cc-r2-demo\n2026-12-17 14:43:42 LifecycleEvent - AfterInstall\n2026-12-17 14:43:42 Script - scripts/install.sh\n2026-12-17 14:43:42 [stdout][install] configure cc-r2-demo.service\n2026-12-17 14:43:42 LifecycleEvent - ApplicationStart\n2026-12-17 14:43:42 Script - scripts/start.sh\n2026-12-17 14:43:42 [stdout][start] restart cc-r2-demo\n2026-12-17 14:43:43 LifecycleEvent - ValidateService\n2026-12-17 14:43:43 Script - scripts/validate.sh\n2026-12-17 14:43:43 [stdout][validate] expected version=week2-good-1\n2026-12-17 14:43:43 [stdout][validate] PASS {\"status\": \"ok\", \"version\": \"week2-good-1\"}\n"
+  },
+  "D-health": {
+    "time": "2026-12-17T21:43:50+07:00",
+    "commandId": "07aae268-c734-4115-856e-c0e9a25ce7fa",
+    "instanceId": "i-011eacd0817586d31",
+    "stdout": "active\nactive\n{\"status\": \"ok\", \"version\": \"week2-good-1\"}\nHTTP 200 /health\n"
+  },
+  "E-commit": {
+    "parent": "10a315f327d430baf9ec5cd502f212fe4c39face",
+    "commit": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+    "message": "feat: restore health route and automate CodeCommit to Staging deployments",
+    "changed": [
+      "app/config.json",
+      "app/server.py",
+      "learner/watch-staging.py"
+    ],
+    "config": {
+      "version": "week2-good-2",
+      "preinstall_fail": false,
+      "healthy": true
+    },
+    "modes": [
+      "100755 5099d667204dfef4e55e117a11343fd6939226a8 0\tscripts/install.sh",
+      "100755 261bbb20df28e1eca5c4d7113c2bae288a902884 0\tscripts/predeploy-test.sh",
+      "100755 9e1e8fba648900f3c41fa7137d3ed770c9f8f1e2 0\tscripts/prepare.sh",
+      "100755 56228e6f4cf24867c4a3f73762f1ee47df5ea2c6 0\tscripts/start.sh",
+      "100755 6e5517d9482d04c5e6a22fce662f532d8338c4e5 0\tscripts/validate.sh"
+    ],
+    "manifest": {
+      "app/config.json": "6f4187f48d8e3a97b90a97b8926a24e5a0ac98d344d7f8de56f31e3b175235ba",
+      "app/server.py": "c1c21223294233c9b846a91f4ac3931afc121ac95d4144195bdc2bbd662ebcee",
+      "appspec.yml": "56c6c1c855dd38f722fb3c2140dcc542da3acb6d173527181df5ca7894937201",
+      "learner/watch-staging.py": "199af22c154a0dfba3682eb0aefa36a423d46d6d0d8cd8c0ca1b5145b10ce5a4",
+      "scripts/install.sh": "20b7059c4c800c740033db530ed7456891ee9cadd961d27b963008a460d10694",
+      "scripts/predeploy-test.sh": "d4e9b70235fd7d43e9836cbcab2d007f14b41730ce68c4ff08cd471e8b8e46b5",
+      "scripts/prepare.sh": "d7fa90863fd56ffe4a935a307299e62a515301995e40457bffb26394d259f740",
+      "scripts/start.sh": "5849efd3e81788e453904cd7d107bdb72b5cc34d3995d10662dc4cf417f0cae7",
+      "scripts/validate.sh": "761e7ac3eb380a2cdc98a85595d69db28b11b9812e0f6526299a62499c5fb1bb",
+      "systemd/cc-r2-demo.service": "679599badd2eb7dcfccc22dbac0a783e8ef1c9ed8c9e6a97f7aa5763b2943af7",
+      "tests/test_app.py": "b66dcdd3e8802717223b7e1a32c699d9bb63a5e838be0f247eb62188a6753ef9"
+    },
+    "pushStarted": "2026-12-17T21:44:04+07:00",
+    "pushed": "2026-12-17T21:44:07+07:00"
+  },
+  "E-watch": [
+    {
+      "event": "waiting",
+      "time": "2026-12-17T21:44:04+07:00",
+      "account": "471112951492",
+      "region": "us-east-1",
+      "repository": "cloudcomputing-r2-demo",
+      "branch": "main",
+      "previous": "10a315f327d430baf9ec5cd502f212fe4c39face"
+    },
+    {
+      "event": "detected",
+      "time": "2026-12-17T21:44:09+07:00",
+      "commit": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f"
+    },
+    {
+      "event": "uploaded",
+      "time": "2026-12-17T21:44:12+07:00",
+      "commit": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+      "artifact": {
+        "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+        "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+        "bundleType": "zip"
+      },
+      "sha256": "07c6f87c821c27f65db1e9669e04197dfa0c63f3a21c9c7b9534509aee28fffb"
+    },
+    {
+      "event": "created",
+      "time": "2026-12-17T21:44:12+07:00",
+      "commit": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+      "deploymentId": "d-HE7KAR4FN",
+      "group": "staging"
+    },
+    {
+      "event": "succeeded",
+      "time": "2026-12-17T21:44:22+07:00",
+      "deploymentId": "d-HE7KAR4FN"
+    }
+  ],
+  "E-exit": 0,
+  "E-deployment": {
+    "deployment": {
+      "deploymentId": "d-HE7KAR4FN",
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "staging",
+      "status": "Succeeded",
+      "createTime": "2026-12-17 14:44:12.651000+00:00",
+      "completeTime": "2026-12-17 14:44:20.919000+00:00",
+      "creator": "user",
+      "description": "CloudShell main watcher source=7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+          "bundleType": "zip"
+        }
+      }
+    },
+    "instances": [
+      "i-011eacd0817586d31"
+    ],
+    "instanceSummary": {
+      "deploymentId": "d-HE7KAR4FN",
+      "instanceId": "arn:aws:ec2:us-east-1:471112951492:instance/i-011eacd0817586d31",
+      "status": "Succeeded",
+      "lastUpdatedAt": "2026-12-17 14:44:20.488000+00:00",
+      "lifecycleEvents": [
+        {
+          "lifecycleEventName": "ApplicationStop",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:44:14.942000+00:00",
+          "endTime": "2026-12-17 14:44:15.001000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "DownloadBundle",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded: BundleSource=downloaded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:44:15.066000+00:00",
+          "endTime": "2026-12-17 14:44:16.084000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "BeforeInstall",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:44:16.103000+00:00",
+          "endTime": "2026-12-17 14:44:18.859000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "Install",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:44:18.936000+00:00",
+          "endTime": "2026-12-17 14:44:18.989000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "AfterInstall",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:44:19.066000+00:00",
+          "endTime": "2026-12-17 14:44:19.409000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "ApplicationStart",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:44:19.477000+00:00",
+          "endTime": "2026-12-17 14:44:19.910000+00:00",
+          "status": "Succeeded"
+        },
+        {
+          "lifecycleEventName": "ValidateService",
+          "diagnostics": {
+            "errorCode": "Success",
+            "scriptName": "",
+            "message": "Succeeded",
+            "logTail": ""
+          },
+          "startTime": "2026-12-17 14:44:19.965000+00:00",
+          "endTime": "2026-12-17 14:44:20.134000+00:00",
+          "status": "Succeeded"
+        }
+      ]
+    }
+  },
+  "E-log": {
+    "time": "2026-12-17T21:44:24+07:00",
+    "commandId": "c8cf58ff-1113-4e18-8372-163a291a86c2",
+    "instanceId": "i-011eacd0817586d31",
+    "stdout": "2026-12-17 14:44:16 LifecycleEvent - BeforeInstall\n2026-12-17 14:44:16 Script - scripts/predeploy-test.sh\n2026-12-17 14:44:16 [stdout][predeploy] deployment=d-HE7KAR4FN group=staging\n2026-12-17 14:44:16 [stdout]/usr/bin/python3\n2026-12-17 14:44:16 [stdout]/usr/bin/curl\n2026-12-17 14:44:16 [stdout][predeploy] config valid version=week2-good-2\n2026-12-17 14:44:16 [stderr]test_healthy (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:44:16] \"GET /health HTTP/1.1\" 200 -\n2026-12-17 14:44:17 [stderr]ok\n2026-12-17 14:44:17 [stderr]test_unhealthy_is_503 (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:44:17] \"GET /health HTTP/1.1\" 503 -\n2026-12-17 14:44:17 [stderr]ok\n2026-12-17 14:44:17 [stderr]test_unknown_path (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:44:17] \"GET /missing HTTP/1.1\" 404 -\n2026-12-17 14:44:18 [stderr]ok\n2026-12-17 14:44:18 [stderr]test_version (test_app.AppTests) ... 127.0.0.1 - - [17/Dec/2026 14:44:18] \"GET / HTTP/1.1\" 200 -\n2026-12-17 14:44:18 [stderr]ok\n2026-12-17 14:44:18 [stderr]\n2026-12-17 14:44:18 [stderr]----------------------------------------------------------------------\n2026-12-17 14:44:18 [stderr]Ran 4 tests in 2.012s\n2026-12-17 14:44:18 [stderr]\n2026-12-17 14:44:18 [stderr]OK\n2026-12-17 14:44:18 [stdout][predeploy] PASS\n2026-12-17 14:44:18 Script - scripts/prepare.sh\n2026-12-17 14:44:18 [stdout][prepare] gate passed; stop only cc-r2-demo\n2026-12-17 14:44:19 LifecycleEvent - AfterInstall\n2026-12-17 14:44:19 Script - scripts/install.sh\n2026-12-17 14:44:19 [stdout][install] configure cc-r2-demo.service\n2026-12-17 14:44:19 LifecycleEvent - ApplicationStart\n2026-12-17 14:44:19 Script - scripts/start.sh\n2026-12-17 14:44:19 [stdout][start] restart cc-r2-demo\n2026-12-17 14:44:19 LifecycleEvent - ValidateService\n2026-12-17 14:44:19 Script - scripts/validate.sh\n2026-12-17 14:44:20 [stdout][validate] expected version=week2-good-2\n2026-12-17 14:44:20 [stdout][validate] PASS {\"status\": \"ok\", \"version\": \"week2-good-2\"}\n"
+  },
+  "E-health": {
+    "time": "2026-12-17T21:44:27+07:00",
+    "commandId": "a9e46c7b-d43a-4a03-ac06-6c212cbe649b",
+    "instanceId": "i-011eacd0817586d31",
+    "stdout": "active\nactive\n{\"status\": \"ok\", \"version\": \"week2-good-2\"}\nHTTP 200 /health\n"
+  },
+  "artifacts": {
+    "D": {
+      "deploymentId": "d-MNQ83P4FN",
+      "revision": {
+        "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+        "key": "revisions/10a315f327d430baf9ec5cd502f212fe4c39face/1797518579889627993.zip",
+        "bundleType": "zip"
+      },
+      "sha256": "f8cf4e0d6e043d9483615b6578aa4d97c0d3a66c23d6c2ebd2acf3a9546aad4b",
+      "sse": "AES256",
+      "size": 6246
+    },
+    "D-rollback": {
+      "deploymentId": "d-89VGTN4FN",
+      "revision": {
+        "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+        "key": "revisions/0bc620b26255c412ae5472fe2e68db74e3506cc9/20261215T144151136856Z.zip",
+        "bundleType": "zip"
+      },
+      "sha256": "9ce200b665d062471bfd28ab9627d51ef7647830da18d66f64cd932652039a8e",
+      "sse": "AES256",
+      "size": 6246
+    },
+    "E": {
+      "deploymentId": "d-HE7KAR4FN",
+      "revision": {
+        "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+        "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+        "bundleType": "zip"
+      },
+      "sha256": "07c6f87c821c27f65db1e9669e04197dfa0c63f3a21c9c7b9534509aee28fffb",
+      "sse": "AES256",
+      "size": 6246
+    }
+  },
+  "beforeStop": {
+    "time": "2026-12-17T21:44:33+07:00",
+    "account": "471112951492",
+    "region": "us-east-1",
+    "repository": "cloudcomputing-r2-demo",
+    "main": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+    "instances": {
+      "i-011eacd0817586d31": [
+        "staging",
+        "running"
+      ],
+      "i-0398e84f3cf67d151": [
+        "canary",
+        "stopped"
+      ],
+      "i-0a78bb03ea8b5f887": [
+        "production",
+        "stopped"
+      ],
+      "i-08e27b4d0dc7daee2": [
+        "production",
+        "stopped"
+      ],
+      "i-0593ce6472b2a703d": [
+        "canary",
+        "stopped"
+      ]
+    },
+    "deployments": {
+      "staging": [
+        "d-HE7KAR4FN",
+        "d-89VGTN4FN",
+        "d-MNQ83P4FN",
+        "d-10C3WCGEN",
+        "d-Z0UPU9GEN",
+        "d-R07PELSDN",
+        "d-4H2K0ZSDN",
+        "d-WGNF3WSDN",
+        "d-ZY14GVSDN"
+      ],
+      "canary": [],
+      "production": []
+    }
+  },
+  "final": {
+    "time": "2026-12-17T21:45:47+07:00",
+    "account": "471112951492",
+    "region": "us-east-1",
+    "repository": "cloudcomputing-r2-demo",
+    "main": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+    "instances": {
+      "i-011eacd0817586d31": [
+        "staging",
+        "stopped"
+      ],
+      "i-0398e84f3cf67d151": [
+        "canary",
+        "stopped"
+      ],
+      "i-0a78bb03ea8b5f887": [
+        "production",
+        "stopped"
+      ],
+      "i-08e27b4d0dc7daee2": [
+        "production",
+        "stopped"
+      ],
+      "i-0593ce6472b2a703d": [
+        "canary",
+        "stopped"
+      ]
+    },
+    "deployments": {
+      "staging": [
+        "d-HE7KAR4FN",
+        "d-89VGTN4FN",
+        "d-MNQ83P4FN",
+        "d-10C3WCGEN",
+        "d-Z0UPU9GEN",
+        "d-R07PELSDN",
+        "d-4H2K0ZSDN",
+        "d-WGNF3WSDN",
+        "d-ZY14GVSDN"
+      ],
+      "canary": [],
+      "production": []
+    }
+  }
+}

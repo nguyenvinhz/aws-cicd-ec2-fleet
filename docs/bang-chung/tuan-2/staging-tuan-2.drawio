@@ -1,0 +1,56 @@
+<mxfile host="app.diagrams.net" scale="2" border="24">
+  <diagram name="Staging" id="staging-2">
+    <mxGraphModel dx="811" dy="585" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="590" background="#FFFFFF" math="0" shadow="0" adaptiveColors="none">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#172e46;strokeColor=none;fillColor=none;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:25px&quot;&gt;Triển khai lên EC2 Staging&lt;/b&gt;" vertex="1">
+          <mxGeometry height="44" width="670" x="75" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="main" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#172e46;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:20px&quot;&gt;CodeCommit&lt;/b&gt;&lt;br&gt;Push lên nhánh main" vertex="1">
+          <mxGeometry height="63" width="342" x="239" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="watch" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#172e46;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:20px&quot;&gt;CloudShell&lt;/b&gt;&lt;br&gt;Phát hiện commit mới và tạo ZIP" vertex="1">
+          <mxGeometry height="63" width="342" x="239" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#172e46;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:20px&quot;&gt;Amazon S3&lt;/b&gt;&lt;br&gt;Lưu ZIP theo mã commit" vertex="1">
+          <mxGeometry height="63" width="342" x="239" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#172e46;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:20px&quot;&gt;CodeDeploy&lt;/b&gt;&lt;br&gt;Triển khai và kiểm tra trên EC2 Staging" vertex="1">
+          <mxGeometry height="67" width="392" x="214" y="354" as="geometry" />
+        </mxCell>
+        <mxCell id="ok" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#172e46;strokeColor=#82b366;fillColor=#d5e8d4;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:20px&quot;&gt;Kiểm tra đạt&lt;/b&gt;&lt;br&gt;Giữ phiên bản mới" vertex="1">
+          <mxGeometry height="74" width="330" x="53" y="488" as="geometry" />
+        </mxCell>
+        <mxCell id="fail" parent="1" style="rounded=1;arcSize=12;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#172e46;strokeColor=#b85450;fillColor=#f8cecc;strokeWidth=1.5;" value="&lt;b style=&quot;font-size:20px&quot;&gt;Kiểm tra lỗi&lt;/b&gt;&lt;br&gt;Tự động khôi phục bản tốt gần nhất" vertex="1">
+          <mxGeometry height="74" width="330" x="437" y="488" as="geometry" />
+        </mxCell>
+        <mxCell id="main-watch" edge="1" parent="1" source="main" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#405367;" target="watch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="watch-s3" edge="1" parent="1" source="watch" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#405367;" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s3-deploy" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#405367;" target="deploy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy-ok" edge="1" parent="1" source="deploy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#405367;" target="ok">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="451" />
+              <mxPoint x="218" y="451" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="deploy-fail" edge="1" parent="1" source="deploy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;endArrow=block;endFill=1;strokeWidth=1.7;strokeColor=#405367;" target="fail">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="451" />
+              <mxPoint x="602" y="451" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

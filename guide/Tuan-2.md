@@ -1,8 +1,6 @@
 # Hướng dẫn Tuần 2 — Deploy Staging, pre-deploy gate và automatic rollback
 
-Thực hiện theo [yêu cầu Tuần 2](../work/Tuan-2.md), tiếp nối [guide Tuần 1](Tuan-1.md) và [baseline đã ghi nhận](../docs/bang-chung/tuan-1/baseline-tuan-1.md). Mục tiêu là triển khai source từ CodeCommit lên EC2 Staging bằng CodeDeploy in-place và thu bằng chứng thật cho ba tình huống: **thành công, lỗi BeforeInstall, lỗi ValidateService dẫn đến automatic rollback**.
-
-**Cập nhật 16/12/2026.** Đã kiểm chứng [ba tình huống trên Staging](../docs/bang-chung/tuan-2/ket-qua.md) qua S3 và CodeDeploy. Mục 11 lưu thông tin của từng lần triển khai, bao gồm hai lần rollback tự động.
+Hướng dẫn này sử dụng [tài nguyên từ Tuần 1](../docs/bang-chung/tuan-1/baseline-tuan-1.md) để triển khai ứng dụng từ CodeCommit lên EC2 Staging bằng CodeDeploy in-place. Ba tình huống cần kiểm tra gồm triển khai thành công, chặn bản lỗi ở `BeforeInstall` và tự động rollback khi `ValidateService` thất bại.
 
 ## 1. Xác định tài nguyên và đường triển khai
 
@@ -25,7 +23,7 @@ Thực hiện theo [yêu cầu Tuần 2](../work/Tuan-2.md), tiếp nối [guide
 
 | Điều kiện hiện tại | Cách thực hiện |
 |---|---|
-| CodeDeploy được phép, CodePipeline còn chờ xác nhận | Dùng luồng trực tiếp trong mục 2–9: CodeCommit → đóng gói đúng commit → S3 → CodeDeploy/Staging. Báo cáo đây là deploy thủ công. |
+| CodeDeploy được phép, dùng CloudShell | Chọn một trong hai cách ở mục 6. Chạy script theo dõi `main` để tự deploy sau push, hoặc dùng `publish_staging` khi thử thủ công từng bước. |
 | GVHD đã xác nhận và Lab cho phép CodePipeline với role có sẵn | Đọc mục 10 trước khi chạy các tình huống; dùng Source CodeCommit → Deploy Staging làm đường triển khai duy nhất. |
 | CodeDeploy/PassRole/đọc artifact bị chặn | Dừng bước AWS phụ thuộc quyền đó, lưu lỗi và báo GVHD Huỳnh Xuân Phụng; vẫn có thể chuẩn bị source/test cục bộ. |
 
@@ -432,9 +430,27 @@ aws ec2 describe-instances \
 
 Không bỏ qua việc đối chiếu instance khi selector được sửa. Nếu chọn sai máy, sửa selector và kiểm tra lại trước khi deploy.
 
-## 6. Đóng gói đúng commit và deploy trực tiếp
+## 6. Đóng gói đúng commit và deploy lên Staging
 
-Mục này dùng khi **chưa có pipeline hoạt động**. Source CodeCommit không phải loại revision trực tiếp của CodeDeploy EC2: lấy đúng commit từ CodeCommit, đóng gói ZIP, đưa lên S3 rồi triển khai revision S3. `appspec.yml` phải nằm ngay gốc ZIP, không bị bọc trong thư mục `week2-codecommit/`. [Cấu trúc revision](https://docs.aws.amazon.com/codedeploy/latest/userguide/application-revisions-plan.html) · [AWS CLI create-deployment](https://docs.aws.amazon.com/cli/latest/reference/deploy/create-deployment.html)
+### Tự động triển khai sau một lần push trong Learner Lab
+
+Dùng [watch-staging.py](../learner/watch-staging.py) trên CloudShell khi chỉ triển khai lên Staging. Chạy một tiến trình theo dõi trong một phiên Lab, với nhánh `main` chỉ nhận mã đã rà soát. Các hook trong ZIP chạy quyền root trên EC2. Khi đóng gói, dùng clone CodeCommit với các hook có quyền `100755`. Bản GitHub trên Windows lưu hook ở mode `100644`, nên phải kiểm tra quyền theo mục 4 nếu dùng bản đó để tạo revision mới. Đối chiếu các tag, trạng thái agent và quyền truy cập ở mục 2 và 5 trước khi chạy.
+
+1. Mở hai terminal CloudShell tại `us-east-1`. Dùng bản clone **CodeCommit** có script, Git, AWS CLI và Python 3 với `boto3`. Chạy lệnh dưới đây ở terminal thứ nhất. Đợi dòng `waiting` và kiểm tra SHA ban đầu.
+
+   ```bash
+   AWS_DEFAULT_REGION=us-east-1 python3 -B learner/watch-staging.py
+   ```
+
+2. Ở terminal thứ hai, kiểm tra `git remote get-url origin` trỏ đến CodeCommit `cloudcomputing-r2-demo`. Tạo một commit đã kiểm thử trên `main` rồi chạy `git push origin main`. Không gọi thêm `publish_staging` và không chạy song song với một trigger khác.
+3. Script đọc SHA mới nhất trên `main` mỗi 5 giây, tối đa 10 phút. Khi thấy thay đổi, nó kiểm tra account, tag, nhóm, trạng thái rollback, EC2 đích và bucket. Nó tải đúng commit vào kho Git tạm, đóng gói ZIP và gọi CodeDeploy một lần. Nếu SHA đổi lúc tải hoặc trước khi deploy, script dừng. Các sự kiện `detected`, `uploaded` và `created` cho biết commit, key S3, SHA-256 và deployment ID.
+4. Chờ `succeeded` rồi kiểm tra `/health` theo mục 7. Nếu deployment thất bại, `boto3` báo `WaiterError` và script thoát khác 0. Tra `rollbackInfo.rollbackDeploymentId` và kiểm tra cả deployment khôi phục lẫn phiên bản trên máy trước khi push tiếp.
+
+Script chỉ theo dõi **một lần thay đổi** rồi kết thúc. Khởi chạy lại trước lần thử kế tiếp. Nhiều push trong một chu kỳ có thể gộp vào SHA mới nhất. Script không chạy liên tục khi đóng phiên, không tạo IAM role và không gọi Canary hoặc Production.
+
+### Triển khai thủ công để kiểm thử từng bước
+
+Chỉ dùng cách này khi không bật tiến trình theo dõi hoặc pipeline. Source CodeCommit không phải loại revision trực tiếp của CodeDeploy EC2: lấy đúng commit từ CodeCommit, đóng gói ZIP, đưa lên S3 rồi triển khai revision S3. `appspec.yml` phải nằm ngay gốc ZIP, không bị bọc trong thư mục `week2-codecommit/`. [Cấu trúc revision](https://docs.aws.amazon.com/codedeploy/latest/userguide/application-revisions-plan.html) · [AWS CLI create-deployment](https://docs.aws.amazon.com/cli/latest/reference/deploy/create-deployment.html)
 
 Định nghĩa hàm sau một lần trong CloudShell tại gốc clone. Hàm yêu cầu cây Git sạch và HEAD đúng CodeCommit `main`; `git archive` chỉ lấy nội dung đã commit. Mỗi lần tạo key mới chứa SHA và thời điểm; giữ artifact tốt để rollback, không ghi đè hoặc xóa nó giữa buổi thử.
 
@@ -680,9 +696,9 @@ Xác nhận application/group đúng Staging và Source commit của execution k
 
 ## 11. Lưu bằng chứng, worklog và kết thúc buổi
 
-### Kết quả Staging đến ngày 16/12/2026
+### Đối chiếu các lần triển khai trên Staging
 
-| Tình huống | Source commit | Execution ID nếu có | Deployment ID | Hook/trạng thái | Bằng chứng app |
+| Tình huống | Source commit | Cách kích hoạt | Deployment ID | Hook/trạng thái | Bằng chứng app |
 |---|---|---|---|---|---|
 | A · Thành công | `42cdc4b5f90c` | Deploy trực tiếp | `d-ZY14GVSDN` | `Succeeded` | HTTP 200, `week2-good-1` |
 | B · Pre-install lỗi | `383353f0f01b` | Deploy trực tiếp | `d-WGNF3WSDN` | `BeforeInstall` exit 42, `Failed` | `Install` bị bỏ qua |
@@ -690,29 +706,15 @@ Xác nhận application/group đúng Staging và Source commit của execution k
 | Bản tốt trước C | `0bc620b26255` | Deploy trực tiếp | `d-R07PELSDN` | `Succeeded` | HTTP 200, `week2-good-1` |
 | C · Lỗi sau cài đặt | `9c4094c88943` | Deploy trực tiếp | `d-Z0UPU9GEN` | `Failed` tại `ValidateService`, exit 1 | HTTP 503, `week2-health-fail` |
 | Rollback của C | `0bc620b26255` | CodeDeploy tự tạo | `d-10C3WCGEN` | `Succeeded` | HTTP 200, `week2-good-1` |
+| D · Sai đường dẫn health | `10a315f327d4` | Script theo dõi `main` | `d-MNQ83P4FN` | 2 test lỗi, `BeforeInstall` exit 1 | `Install` bị bỏ qua |
+| Rollback của D | `0bc620b26255` | CodeDeploy tự tạo | `d-89VGTN4FN` | `Succeeded` | HTTP 200, `week2-good-1` |
+| E · Sửa đường dẫn health | `7a766fe6bb9f` | Script theo dõi `main` | `d-HE7KAR4FN` | 4 test đạt, `Succeeded` | HTTP 200, `week2-good-2` |
 
-[Dữ liệu AWS ngày 15/12](../docs/bang-chung/tuan-2/staging-2026-12-15.json) ghi nhận bản tốt `A2-source`. [Dữ liệu AWS ngày 16/12](../docs/bang-chung/tuan-2/staging-2026-12-16.json) cho thấy rollback của C dùng lại cùng ZIP với A2. Sau rollback, commit revert `011be0a67da1` khôi phục source trên CodeCommit. Lần deploy cuối là `d-10C3WCGEN`.
-
-Sau khi kiểm tra loại thông tin nhạy cảm, lưu bằng chứng trong repo bài nộp, ví dụ:
-
-```text
-docs/bang-chung/tuan-2/
-  ket-qua.md                 # bảng thật: commit → artifact → deployment → app
-  staging-group.json
-  <deployment-id>-source.txt
-  <deployment-id>-artifact.json
-  <deployment-id>-deployment.json
-  <deployment-id>-instances.json
-  <deployment-id>-hooks.json
-  <deployment-id>-scripts.log
-  <ten-tinh-huong>.png
-```
-
-Ngày 15/12, các bản ghi trên được gộp trong một file JSON kèm [ảnh CloudShell](../docs/bang-chung/tuan-2/staging-2026-12-15.jpg). Tải log/JSON cần thiết từ `$SESSION_DIR` trong CloudShell trước khi End Lab; ZIP dùng triển khai ở S3, không cần commit ZIP vào Git. Giữ cả log deployment lỗi và rollback; log phải còn đối chiếu được ID và thời gian.
+Dùng [bảng kết quả](../docs/bang-chung/tuan-2/ket-qua.md) để đối chiếu commit, ZIP trên S3 và mã deployment. Khi kiểm tra rollback, so sánh đường dẫn ZIP của lần khôi phục với bản tốt gần nhất.
 
 Ảnh cần thấy **Account ID, `us-east-1`, thời gian** cùng trạng thái liên quan; có thể dùng Console và terminal hiển thị `date -Iseconds`, `aws sts get-caller-identity --query Account --output text`. Ghi rõ timezone, đối chiếu worklog theo UTC+7. Loại access key, session token, khóa `.pem`, mật khẩu, email/SNS URL khỏi log/ảnh/Git. Không chụp trang AWS Details chứa credential.
 
-Cập nhật [worklog Tuần 2](../work/Tuan-2.md#worklog-tuần-2) theo ngày làm việc thật: công việc, giờ Nguyễn Quang Vinh xác nhận, SHA/link commit và bằng chứng. Mỗi ngày có làm việc cần ít nhất một commit có thay đổi thật; tổng tối thiểu 8 giờ/tuần. Không tự phân bổ giờ, sửa ngày commit hoặc đánh dấu đã deploy khi chỉ có test cục bộ. Giữ [source sơ đồ Draw.io](../docs/bang-chung/tuan-1/kien-truc-tuan-1.drawio) và [ảnh kiến trúc](../docs/bang-chung/tuan-1/kien-truc-tuan-1.png); cập nhật sơ đồ và xuất lại ảnh nếu luồng triển khai thực tế thay đổi.
+Ghi công việc, thời gian thực tế, commit và minh chứng vào [worklog Tuần 2](../work/Tuan-2.md#worklog-tuần-2). Lưu [tệp Draw.io](../docs/bang-chung/tuan-2/staging-tuan-2.drawio) và [sơ đồ PNG](../docs/bang-chung/tuan-2/staging-tuan-2.png).
 
 Trước khi kết thúc buổi, bảo đảm deploy/rollback đã kết thúc, source `main` đã được revert về cấu hình tốt, lưu log và tắt nguồn kích hoạt pipeline nếu đang tạm dừng demo. Không xóa artifact tốt còn cần cho rollback. Đối chiếu ID/tag rồi dừng Staging trong CloudShell:
 
@@ -749,7 +751,8 @@ Kiểm tra cả 5 máy đều dừng; lưu ảnh/trạng thái cuối buổi. EB
 - [x] B có commit lỗi, deployment ID, BeforeInstall exit khác 0 và bằng chứng revision lỗi chưa được cài.
 - [x] C có commit lỗi, ID gây lỗi, ID automatic rollback `Succeeded`, revision tốt và health/version phục hồi.
 - [x] Có commit revert/fix sau thử lỗi; source `main` đã về cấu hình tốt.
-- [ ] Có bằng chứng push tự tạo pipeline execution nếu Lab cho phép; nếu chưa, ghi rõ giới hạn và trao đổi GVHD.
-- [ ] Evidence thật được lưu trong repo; sơ đồ có source `.drawio`/ảnh phù hợp luồng thực tế.
-- [ ] Worklog ghi ngày UTC+7, giờ thật và commit từng ngày; cập nhật báo cáo tuần với khai báo AI.
+- [x] Kiểm chứng hai push tự tạo deployment qua CloudShell. Có SHA, thời điểm phát hiện và ID riêng cho D và E.
+- [ ] Chỉ khi cần dùng CodePipeline, xác nhận phương án service role với GVHD. Chưa trao đổi và chưa chạy CodePipeline.
+- [x] Đã lưu ảnh, log AWS và sơ đồ `.drawio`/PNG đúng luồng thực tế trong project.
+- [x] Worklog ghi đủ công việc, thời gian và commit từng buổi. Báo cáo tuần có khai báo AI.
 - [x] Tài nguyên cuối buổi đã được kiểm tra/dừng; không lộ credential trong bản nộp.

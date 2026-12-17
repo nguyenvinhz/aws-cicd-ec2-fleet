@@ -17,11 +17,13 @@ Dự án thiết kế luồng triển khai cùng một revision từ CodeCommit 
 
 | Nội dung | Tệp |
 |---|---|
-| Yêu cầu, tiêu chí bằng chứng và worklog | [work/Tuan-2.md](work/Tuan-2.md) |
+| Nhiệm vụ, tiêu chí hoàn thành và worklog Tuần 2 | [work/Tuan-2.md](work/Tuan-2.md) |
 | App mẫu, lifecycle hooks, deploy Staging, pre-deploy gate và automatic rollback | [guide/Tuan-2.md](guide/Tuan-2.md) |
-| Kết quả Staging ngày 15–16/12, commit CodeCommit, deployment ID và log | [Bằng chứng A, B và C](docs/bang-chung/tuan-2/ket-qua.md) |
+| Theo dõi CodeCommit và tự triển khai một lần khi nhánh `main` thay đổi | [Script CloudShell](learner/watch-staging.py) · [Cách chạy](guide/Tuan-2.md#tự-động-triển-khai-sau-một-lần-push-trong-learner-lab) |
+| Đối chiếu commit, ZIP trên S3, deployment và rollback | [Bảng đối chiếu và ảnh CloudShell](docs/bang-chung/tuan-2/ket-qua.md) |
+| Luồng triển khai và rollback trên Staging | [Ảnh chụp Draw.io](docs/bang-chung/tuan-2/staging-tuan-2-drawio.jpg) · [Sơ đồ PNG](docs/bang-chung/tuan-2/staging-tuan-2.png) · [Tệp Draw.io](docs/bang-chung/tuan-2/staging-tuan-2.drawio) |
 
-Đã kiểm chứng ba tình huống trên Staging. Ngày 15/12, bản tốt chạy thành công và `BeforeInstall` chặn bản lỗi trước khi cài đặt. Ngày 16/12, `ValidateService` nhận HTTP 503 sau cài đặt. CodeDeploy tự khôi phục `week2-good-1` và `/health` trả lại HTTP 200. Các lần triển khai dùng S3 và CodeDeploy trực tiếp trong khi chờ xác nhận quyền CodePipeline với GVHD.
+Để triển khai lên Staging, chạy `python3 -B learner/watch-staging.py` trong CloudShell trước khi push. Script kiểm tra nhánh `main` mỗi 5 giây trong tối đa 10 phút. Khi phát hiện commit mới, script tải bản ZIP lên S3, gọi CodeDeploy một lần rồi kết thúc.
 
 ## Chạy ứng dụng
 
