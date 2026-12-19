@@ -20,3 +20,14 @@ Kiểm soát việc triển khai từ Staging lên Production. Dùng Application
 - Dashboard hiển thị trạng thái EC2 và lịch sử triển khai. Có bằng chứng nhận cảnh báo qua SNS.
 - Mỗi deployment ID có commit, tên gói ZIP, ảnh và log JSON tương ứng trong `docs/bang-chung/tuan-3/`.
 
+## Worklog Tuần 3
+
+**Nguyễn Quang Vinh** · Làm cá nhân
+
+### 1. Nhật ký theo ngày
+
+| Ngày | Công việc | Thời gian | Minh chứng |
+|---|---|---:|---|
+| 19/12/2026 | Đối chiếu 9 lượt triển khai Staging trên CodeDeploy với log Tuần 2, xác nhận cả 3 lần rollback thành công. Chọn `week2-good-2` làm bản nền, lập kế hoạch và viết hướng dẫn Tuần 3. Dừng và kiểm tra cả 5 EC2 đều ở trạng thái `Stopped`. | 1 giờ | [`e75abcb`](https://github.com/nguyenvinhz/aws-cicd-ec2-fleet/commit/e75abcb255ea38e14a78ea10bc52fc05f94efaa6) · [9 lượt triển khai](../docs/bang-chung/tuan-2/ket-qua.md) · [`d-HE7KAR4FN`](../docs/bang-chung/tuan-2/staging-2026-12-17.json) · [Hướng dẫn Tuần 3](../guide/Tuan-3.md) |
+| | **Tổng** | **1 giờ** | |
+
