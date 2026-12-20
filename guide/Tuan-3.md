@@ -264,8 +264,13 @@ Lưu log, ảnh và CSV vào `docs/bang-chung/tuan-3/`. Lập bảng `ket-qua.md
 
 ## Checklist hoàn thành Tuần 3
 
+- [x] Kiểm tra quyền của `LabRole` và chọn CloudShell. Cả 5 EC2 đều có SSM `Online` và CodeDeploy agent `active`.
+- [x] Gắn 2 alarm cho Staging, 4 cho Canary và 4 cho Production. Cả ba nhóm đã bật rollback khi triển khai lỗi hoặc bị dừng do alarm.
+- [x] Cấu hình EventBridge, CloudWatch Logs và alarm `DeploymentFailures`. Kiểm tra rule và bộ lọc với 5 mẫu sự kiện.
+- [x] Xác nhận đăng ký email SNS `cc-r2-alerts`. [Dashboard ngày 20/12](../docs/bang-chung/tuan-3/monitoring-2026-12-20.jpg) hiển thị 11/11 alarm `OK` trước khi dừng cả 5 EC2. [Log AWS](../docs/bang-chung/tuan-3/monitoring-2026-12-20.json)
+- [ ] Triển khai bản nền `week2-good-2` lên Canary và Production, lưu deployment ID và kết quả kiểm tra `/health`.
 - [ ] Có ID Staging lỗi, log rollback và lịch sử xác nhận Canary, Production không chạy bản lỗi.
+- [ ] Đối chiếu deployment ID lỗi với sự kiện `FAILURE`, ảnh dashboard, lịch sử alarm và thư cảnh báo SNS đã che thông tin cá nhân.
 - [ ] Có hai quyết định duyệt và cùng một ZIP ở ba nhóm.
 - [ ] Có ảnh ALB 0/100 → 10/90 → 0/100 và số phản hồi theo phiên bản.
-- [ ] Có dashboard, lịch sử alarm và thông báo SNS đã che thông tin cá nhân.
 - [ ] Đã lưu log, kiểm tra tài nguyên cuối buổi và ghi commit cho từng ngày làm việc.

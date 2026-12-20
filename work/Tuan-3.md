@@ -29,5 +29,6 @@ Kiểm soát việc triển khai từ Staging lên Production. Dùng Application
 | Ngày | Công việc | Thời gian | Minh chứng |
 |---|---|---:|---|
 | 19/12/2026 | Đối chiếu 9 lượt triển khai Staging trên CodeDeploy với log Tuần 2, xác nhận cả 3 lần rollback thành công. Chọn `week2-good-2` làm bản nền, lập kế hoạch và viết hướng dẫn Tuần 3. Dừng và kiểm tra cả 5 EC2 đều ở trạng thái `Stopped`. | 1 giờ | [`e75abcb`](https://github.com/nguyenvinhz/aws-cicd-ec2-fleet/commit/e75abcb255ea38e14a78ea10bc52fc05f94efaa6) · [9 lượt triển khai](../docs/bang-chung/tuan-2/ket-qua.md) · [`d-HE7KAR4FN`](../docs/bang-chung/tuan-2/staging-2026-12-17.json) · [Hướng dẫn Tuần 3](../guide/Tuan-3.md) |
-| | **Tổng** | **1 giờ** | |
+| 20/12/2026 | Kiểm tra quyền Lab, gắn 10 cảnh báo EC2 cho 3 nhóm CodeDeploy và bật rollback khi có cảnh báo. Cấu hình EventBridge, cảnh báo lỗi triển khai và xác nhận đăng ký SNS. Kiểm tra 11/11 cảnh báo đều `OK` trên dashboard trước khi dừng cả 5 EC2. | 1 giờ 30 phút | [Dashboard](../docs/bang-chung/tuan-3/monitoring-2026-12-20.jpg) · [Log AWS](../docs/bang-chung/tuan-3/monitoring-2026-12-20.json) |
+| | **Tổng** | **2 giờ 30 phút** | |
 

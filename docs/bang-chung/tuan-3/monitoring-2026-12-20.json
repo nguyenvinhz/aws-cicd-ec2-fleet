@@ -1,0 +1,1054 @@
+{
+  "accountId": "471112951492",
+  "region": "us-east-1",
+  "application": "cloudcomputing-r2-demo",
+  "preflight": {
+    "checkedAt": "2026-12-20T21:36:28+07:00",
+    "resources": {
+      "i-011eacd0817586d31": {
+        "instanceType": "t3.micro",
+        "az": "us-east-1a",
+        "tags": {
+          "Env": "staging",
+          "Project": "CloudComputing-R2",
+          "Name": "cc-r2-staging-1",
+          "Owner": "NguyenQuangVinh"
+        },
+        "profile": "LabInstanceProfile",
+        "state": "running",
+        "systemStatus": "ok",
+        "instanceStatus": "ok",
+        "ssm": "Online",
+        "codeDeployAgent": "active"
+      },
+      "i-0398e84f3cf67d151": {
+        "instanceType": "t3.micro",
+        "az": "us-east-1b",
+        "tags": {
+          "Name": "cc-r2-canary-2",
+          "Env": "canary",
+          "Owner": "NguyenQuangVinh",
+          "Project": "CloudComputing-R2"
+        },
+        "profile": "LabInstanceProfile",
+        "state": "running",
+        "systemStatus": "ok",
+        "instanceStatus": "ok",
+        "ssm": "Online",
+        "codeDeployAgent": "active"
+      },
+      "i-0a78bb03ea8b5f887": {
+        "instanceType": "t3.micro",
+        "az": "us-east-1b",
+        "tags": {
+          "Owner": "NguyenQuangVinh",
+          "Env": "production",
+          "Name": "cc-r2-production-2",
+          "Project": "CloudComputing-R2"
+        },
+        "profile": "LabInstanceProfile",
+        "state": "running",
+        "systemStatus": "ok",
+        "instanceStatus": "ok",
+        "ssm": "Online",
+        "codeDeployAgent": "active"
+      },
+      "i-08e27b4d0dc7daee2": {
+        "instanceType": "t3.micro",
+        "az": "us-east-1a",
+        "tags": {
+          "Owner": "NguyenQuangVinh",
+          "Env": "production",
+          "Name": "cc-r2-production-1",
+          "Project": "CloudComputing-R2"
+        },
+        "profile": "LabInstanceProfile",
+        "state": "running",
+        "systemStatus": "ok",
+        "instanceStatus": "ok",
+        "ssm": "Online",
+        "codeDeployAgent": "active"
+      },
+      "i-0593ce6472b2a703d": {
+        "instanceType": "t3.micro",
+        "az": "us-east-1a",
+        "tags": {
+          "Name": "cc-r2-canary-1",
+          "Owner": "NguyenQuangVinh",
+          "Project": "CloudComputing-R2",
+          "Env": "canary"
+        },
+        "profile": "LabInstanceProfile",
+        "state": "running",
+        "systemStatus": "ok",
+        "instanceStatus": "ok",
+        "ssm": "Online",
+        "codeDeployAgent": "active"
+      }
+    },
+    "ssmCommandId": "6166043c-226d-4240-9f30-66733708db47",
+    "LabRoleServicePrincipals": {
+      "codedeploy.amazonaws.com": true,
+      "codepipeline.amazonaws.com": false,
+      "events.amazonaws.com": true
+    },
+    "loadBalancerCount": 0,
+    "pipelineCount": 0,
+    "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+    "blockPublicAccess": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": true,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": true
+    },
+    "codeCommitMain": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+    "hooks": {
+      "install.sh": "EXECUTABLE",
+      "predeploy-test.sh": "EXECUTABLE",
+      "prepare.sh": "EXECUTABLE",
+      "start.sh": "EXECUTABLE",
+      "validate.sh": "EXECUTABLE"
+    }
+  },
+  "cloudWatch": {
+    "checkedAt": "2026-12-20T21:42:13+07:00",
+    "alarms": [
+      {
+        "AlarmName": "cc-r2-i-011eacd0817586d31-Instance",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-011eacd0817586d31-Instance",
+        "StateValue": "OK",
+        "StateUpdatedTimestamp": "2026-12-20T14:40:06.999000+00:00",
+        "Namespace": "AWS/EC2",
+        "MetricName": "StatusCheckFailed_Instance",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-011eacd0817586d31"
+          }
+        ],
+        "Period": 60,
+        "Statistic": "Maximum",
+        "Threshold": 1.0,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "EvaluationPeriods": 1,
+        "DatapointsToAlarm": 1,
+        "TreatMissingData": "missing",
+        "ActionsEnabled": true,
+        "AlarmActions": [
+          "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+        ]
+      },
+      {
+        "AlarmName": "cc-r2-i-011eacd0817586d31-System",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-011eacd0817586d31-System",
+        "StateValue": "OK",
+        "StateUpdatedTimestamp": "2026-12-20T14:39:46.418000+00:00",
+        "Namespace": "AWS/EC2",
+        "MetricName": "StatusCheckFailed_System",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-011eacd0817586d31"
+          }
+        ],
+        "Period": 60,
+        "Statistic": "Maximum",
+        "Threshold": 1.0,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "EvaluationPeriods": 1,
+        "DatapointsToAlarm": 1,
+        "TreatMissingData": "missing",
+        "ActionsEnabled": true,
+        "AlarmActions": [
+          "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+        ]
+      },
+      {
+        "AlarmName": "cc-r2-i-0593ce6472b2a703d-Instance",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-0593ce6472b2a703d-Instance",
+        "StateValue": "OK",
+        "StateUpdatedTimestamp": "2026-12-20T14:39:36.482000+00:00",
+        "Namespace": "AWS/EC2",
+        "MetricName": "StatusCheckFailed_Instance",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0593ce6472b2a703d"
+          }
+        ],
+        "Period": 60,
+        "Statistic": "Maximum",
+        "Threshold": 1.0,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "EvaluationPeriods": 1,
+        "DatapointsToAlarm": 1,
+        "TreatMissingData": "missing",
+        "ActionsEnabled": true,
+        "AlarmActions": [
+          "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+        ]
+      },
+      {
+        "AlarmName": "cc-r2-i-0593ce6472b2a703d-System",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-0593ce6472b2a703d-System",
+        "StateValue": "OK",
+        "StateUpdatedTimestamp": "2026-12-20T14:39:51.437000+00:00",
+        "Namespace": "AWS/EC2",
+        "MetricName": "StatusCheckFailed_System",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0593ce6472b2a703d"
+          }
+        ],
+        "Period": 60,
+        "Statistic": "Maximum",
+        "Threshold": 1.0,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "EvaluationPeriods": 1,
+        "DatapointsToAlarm": 1,
+        "TreatMissingData": "missing",
+        "ActionsEnabled": true,
+        "AlarmActions": [
+          "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+        ]
+      },
+      {
+        "AlarmName": "cc-r2-i-0398e84f3cf67d151-Instance",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-0398e84f3cf67d151-Instance",
+        "StateValue": "OK",
+        "StateUpdatedTimestamp": "2026-12-20T14:39:37.002000+00:00",
+        "Namespace": "AWS/EC2",
+        "MetricName": "StatusCheckFailed_Instance",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0398e84f3cf67d151"
+          }
+        ],
+        "Period": 60,
+        "Statistic": "Maximum",
+        "Threshold": 1.0,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "EvaluationPeriods": 1,
+        "DatapointsToAlarm": 1,
+        "TreatMissingData": "missing",
+        "ActionsEnabled": true,
+        "AlarmActions": [
+          "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+        ]
+      },
+      {
+        "AlarmName": "cc-r2-i-0398e84f3cf67d151-System",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-0398e84f3cf67d151-System",
+        "StateValue": "OK",
+        "StateUpdatedTimestamp": "2026-12-20T14:39:34.302000+00:00",
+        "Namespace": "AWS/EC2",
+        "MetricName": "StatusCheckFailed_System",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0398e84f3cf67d151"
+          }
+        ],
+        "Period": 60,
+        "Statistic": "Maximum",
+        "Threshold": 1.0,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "EvaluationPeriods": 1,
+        "DatapointsToAlarm": 1,
+        "TreatMissingData": "missing",
+        "ActionsEnabled": true,
+        "AlarmActions": [
+          "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+        ]
+      },
+      {
+        "AlarmName": "cc-r2-i-08e27b4d0dc7daee2-Instance",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-08e27b4d0dc7daee2-Instance",
+        "StateValue": "OK",
+        "StateUpdatedTimestamp": "2026-12-20T14:39:32.336000+00:00",
+        "Namespace": "AWS/EC2",
+        "MetricName": "StatusCheckFailed_Instance",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-08e27b4d0dc7daee2"
+          }
+        ],
+        "Period": 60,
+        "Statistic": "Maximum",
+        "Threshold": 1.0,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "EvaluationPeriods": 1,
+        "DatapointsToAlarm": 1,
+        "TreatMissingData": "missing",
+        "ActionsEnabled": true,
+        "AlarmActions": [
+          "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+        ]
+      },
+      {
+        "AlarmName": "cc-r2-i-08e27b4d0dc7daee2-System",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-08e27b4d0dc7daee2-System",
+        "StateValue": "OK",
+        "StateUpdatedTimestamp": "2026-12-20T14:39:51.931000+00:00",
+        "Namespace": "AWS/EC2",
+        "MetricName": "StatusCheckFailed_System",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-08e27b4d0dc7daee2"
+          }
+        ],
+        "Period": 60,
+        "Statistic": "Maximum",
+        "Threshold": 1.0,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "EvaluationPeriods": 1,
+        "DatapointsToAlarm": 1,
+        "TreatMissingData": "missing",
+        "ActionsEnabled": true,
+        "AlarmActions": [
+          "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+        ]
+      },
+      {
+        "AlarmName": "cc-r2-i-0a78bb03ea8b5f887-Instance",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-0a78bb03ea8b5f887-Instance",
+        "StateValue": "OK",
+        "StateUpdatedTimestamp": "2026-12-20T14:40:30.408000+00:00",
+        "Namespace": "AWS/EC2",
+        "MetricName": "StatusCheckFailed_Instance",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0a78bb03ea8b5f887"
+          }
+        ],
+        "Period": 60,
+        "Statistic": "Maximum",
+        "Threshold": 1.0,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "EvaluationPeriods": 1,
+        "DatapointsToAlarm": 1,
+        "TreatMissingData": "missing",
+        "ActionsEnabled": true,
+        "AlarmActions": [
+          "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+        ]
+      },
+      {
+        "AlarmName": "cc-r2-i-0a78bb03ea8b5f887-System",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-0a78bb03ea8b5f887-System",
+        "StateValue": "OK",
+        "StateUpdatedTimestamp": "2026-12-20T14:40:21.872000+00:00",
+        "Namespace": "AWS/EC2",
+        "MetricName": "StatusCheckFailed_System",
+        "Dimensions": [
+          {
+            "Name": "InstanceId",
+            "Value": "i-0a78bb03ea8b5f887"
+          }
+        ],
+        "Period": 60,
+        "Statistic": "Maximum",
+        "Threshold": 1.0,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "EvaluationPeriods": 1,
+        "DatapointsToAlarm": 1,
+        "TreatMissingData": "missing",
+        "ActionsEnabled": true,
+        "AlarmActions": [
+          "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+        ]
+      },
+      {
+        "AlarmName": "cc-r2-deployment-failures",
+        "AlarmArn": "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-deployment-failures",
+        "StateValue": "OK",
+        "StateUpdatedTimestamp": "2026-12-20T14:38:17.442000+00:00",
+        "Namespace": "CloudComputingR2/CodeDeploy",
+        "MetricName": "DeploymentFailures",
+        "Dimensions": [],
+        "Period": 300,
+        "Statistic": "Sum",
+        "Threshold": 1.0,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "EvaluationPeriods": 1,
+        "DatapointsToAlarm": 1,
+        "TreatMissingData": "notBreaching",
+        "ActionsEnabled": true,
+        "AlarmActions": [
+          "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+        ]
+      }
+    ],
+    "ec2MetricsLast20Minutes": {
+      "cc-r2-i-011eacd0817586d31-Instance": {
+        "status": "Complete",
+        "samples": 4,
+        "latestAt": "2026-12-20T14:41:00+00:00",
+        "latest": 0.0
+      },
+      "cc-r2-i-011eacd0817586d31-System": {
+        "status": "Complete",
+        "samples": 4,
+        "latestAt": "2026-12-20T14:41:00+00:00",
+        "latest": 0.0
+      },
+      "cc-r2-i-0593ce6472b2a703d-Instance": {
+        "status": "Complete",
+        "samples": 4,
+        "latestAt": "2026-12-20T14:41:00+00:00",
+        "latest": 0.0
+      },
+      "cc-r2-i-0593ce6472b2a703d-System": {
+        "status": "Complete",
+        "samples": 4,
+        "latestAt": "2026-12-20T14:41:00+00:00",
+        "latest": 0.0
+      },
+      "cc-r2-i-0398e84f3cf67d151-Instance": {
+        "status": "Complete",
+        "samples": 3,
+        "latestAt": "2026-12-20T14:40:00+00:00",
+        "latest": 0.0
+      },
+      "cc-r2-i-0398e84f3cf67d151-System": {
+        "status": "Complete",
+        "samples": 3,
+        "latestAt": "2026-12-20T14:40:00+00:00",
+        "latest": 0.0
+      },
+      "cc-r2-i-08e27b4d0dc7daee2-Instance": {
+        "status": "Complete",
+        "samples": 4,
+        "latestAt": "2026-12-20T14:41:00+00:00",
+        "latest": 0.0
+      },
+      "cc-r2-i-08e27b4d0dc7daee2-System": {
+        "status": "Complete",
+        "samples": 4,
+        "latestAt": "2026-12-20T14:41:00+00:00",
+        "latest": 0.0
+      },
+      "cc-r2-i-0a78bb03ea8b5f887-Instance": {
+        "status": "Complete",
+        "samples": 3,
+        "latestAt": "2026-12-20T14:40:00+00:00",
+        "latest": 0.0
+      },
+      "cc-r2-i-0a78bb03ea8b5f887-System": {
+        "status": "Complete",
+        "samples": 3,
+        "latestAt": "2026-12-20T14:40:00+00:00",
+        "latest": 0.0
+      }
+    },
+    "dashboard": {
+      "arn": "arn:aws:cloudwatch::471112951492:dashboard/cc-r2-week3",
+      "body": {
+        "start": "-PT3H",
+        "periodOverride": "inherit",
+        "widgets": [
+          {
+            "type": "text",
+            "x": 0,
+            "y": 0,
+            "width": 24,
+            "height": 2,
+            "properties": {
+              "markdown": "### CloudComputing R2  |  cloudcomputing-r2-demo  |  [CodeDeploy history](https://us-east-1.console.aws.amazon.com/codesuite/codedeploy/deployments?region=us-east-1)\nAccount ID **471112951492**  ·  Region **us-east-1**  ·  Dashboard created **2026-12-20T21:38:42+07:00**"
+            }
+          },
+          {
+            "type": "alarm",
+            "x": 0,
+            "y": 2,
+            "width": 24,
+            "height": 5,
+            "properties": {
+              "title": "EC2 status checks and CodeDeploy failures",
+              "alarms": [
+                "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-011eacd0817586d31-Instance",
+                "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-011eacd0817586d31-System",
+                "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-0593ce6472b2a703d-Instance",
+                "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-0593ce6472b2a703d-System",
+                "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-0398e84f3cf67d151-Instance",
+                "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-0398e84f3cf67d151-System",
+                "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-08e27b4d0dc7daee2-Instance",
+                "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-08e27b4d0dc7daee2-System",
+                "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-0a78bb03ea8b5f887-Instance",
+                "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-i-0a78bb03ea8b5f887-System",
+                "arn:aws:cloudwatch:us-east-1:471112951492:alarm:cc-r2-deployment-failures"
+              ],
+              "sortBy": "state"
+            }
+          },
+          {
+            "type": "metric",
+            "x": 0,
+            "y": 7,
+            "width": 12,
+            "height": 6,
+            "properties": {
+              "region": "us-east-1",
+              "title": "EC2 | Instance status check failures",
+              "view": "timeSeries",
+              "stat": "Maximum",
+              "period": 60,
+              "metrics": [
+                [
+                  "AWS/EC2",
+                  "StatusCheckFailed_Instance",
+                  "InstanceId",
+                  "i-011eacd0817586d31",
+                  {
+                    "label": "Staging 1"
+                  }
+                ],
+                [
+                  "AWS/EC2",
+                  "StatusCheckFailed_Instance",
+                  "InstanceId",
+                  "i-0593ce6472b2a703d",
+                  {
+                    "label": "Canary 1"
+                  }
+                ],
+                [
+                  "AWS/EC2",
+                  "StatusCheckFailed_Instance",
+                  "InstanceId",
+                  "i-0398e84f3cf67d151",
+                  {
+                    "label": "Canary 2"
+                  }
+                ],
+                [
+                  "AWS/EC2",
+                  "StatusCheckFailed_Instance",
+                  "InstanceId",
+                  "i-08e27b4d0dc7daee2",
+                  {
+                    "label": "Production 1"
+                  }
+                ],
+                [
+                  "AWS/EC2",
+                  "StatusCheckFailed_Instance",
+                  "InstanceId",
+                  "i-0a78bb03ea8b5f887",
+                  {
+                    "label": "Production 2"
+                  }
+                ]
+              ],
+              "yAxis": {
+                "left": {
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            }
+          },
+          {
+            "type": "metric",
+            "x": 12,
+            "y": 7,
+            "width": 12,
+            "height": 6,
+            "properties": {
+              "region": "us-east-1",
+              "title": "EC2 | System status check failures",
+              "view": "timeSeries",
+              "stat": "Maximum",
+              "period": 60,
+              "metrics": [
+                [
+                  "AWS/EC2",
+                  "StatusCheckFailed_System",
+                  "InstanceId",
+                  "i-011eacd0817586d31",
+                  {
+                    "label": "Staging 1"
+                  }
+                ],
+                [
+                  "AWS/EC2",
+                  "StatusCheckFailed_System",
+                  "InstanceId",
+                  "i-0593ce6472b2a703d",
+                  {
+                    "label": "Canary 1"
+                  }
+                ],
+                [
+                  "AWS/EC2",
+                  "StatusCheckFailed_System",
+                  "InstanceId",
+                  "i-0398e84f3cf67d151",
+                  {
+                    "label": "Canary 2"
+                  }
+                ],
+                [
+                  "AWS/EC2",
+                  "StatusCheckFailed_System",
+                  "InstanceId",
+                  "i-08e27b4d0dc7daee2",
+                  {
+                    "label": "Production 1"
+                  }
+                ],
+                [
+                  "AWS/EC2",
+                  "StatusCheckFailed_System",
+                  "InstanceId",
+                  "i-0a78bb03ea8b5f887",
+                  {
+                    "label": "Production 2"
+                  }
+                ]
+              ],
+              "yAxis": {
+                "left": {
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            }
+          },
+          {
+            "type": "metric",
+            "x": 0,
+            "y": 13,
+            "width": 7,
+            "height": 6,
+            "properties": {
+              "region": "us-east-1",
+              "title": "DeploymentFailures | 5 min",
+              "view": "timeSeries",
+              "stat": "Sum",
+              "period": 300,
+              "metrics": [
+                [
+                  "CloudComputingR2/CodeDeploy",
+                  "DeploymentFailures"
+                ]
+              ],
+              "yAxis": {
+                "left": {
+                  "min": 0
+                }
+              }
+            }
+          },
+          {
+            "type": "log",
+            "x": 7,
+            "y": 13,
+            "width": 17,
+            "height": 6,
+            "properties": {
+              "title": "CodeDeploy | 30 latest events",
+              "region": "us-east-1",
+              "view": "table",
+              "query": "SOURCE '/aws/events/cc-r2-deployments' | fields @timestamp, detail.deploymentId, detail.deploymentGroup, detail.state, detail.application, detail.revision | sort @timestamp desc | limit 30"
+            }
+          }
+        ]
+      },
+      "validationMessages": []
+    }
+  },
+  "codeDeployGroups": {
+    "staging": {
+      "before": {
+        "autoRollbackConfiguration": {
+          "enabled": true,
+          "events": [
+            "DEPLOYMENT_FAILURE"
+          ]
+        }
+      },
+      "beforeAlarmNames": [],
+      "updateRequestId": "0da160be-43c5-4564-8862-94dfeadb5624",
+      "after": {
+        "deploymentGroupId": "2396d82c-8c34-4da9-89a9-529eb92d03b2",
+        "deploymentGroupName": "staging",
+        "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+        "serviceRoleArn": "arn:aws:iam::471112951492:role/LabRole",
+        "ec2TagSet": {
+          "ec2TagSetList": [
+            [
+              {
+                "Key": "Project",
+                "Value": "CloudComputing-R2",
+                "Type": "KEY_AND_VALUE"
+              }
+            ],
+            [
+              {
+                "Key": "Env",
+                "Value": "staging",
+                "Type": "KEY_AND_VALUE"
+              }
+            ]
+          ]
+        },
+        "deploymentStyle": {
+          "deploymentType": "IN_PLACE",
+          "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+        },
+        "lastSuccessfulDeployment": {
+          "deploymentId": "d-HE7KAR4FN",
+          "status": "Succeeded",
+          "endTime": "2026-12-17T14:44:20.919000+00:00",
+          "createTime": "2026-12-17T14:44:12.651000+00:00"
+        },
+        "lastAttemptedDeployment": {
+          "deploymentId": "d-HE7KAR4FN",
+          "status": "Succeeded",
+          "endTime": "2026-12-17T14:44:20.919000+00:00",
+          "createTime": "2026-12-17T14:44:12.651000+00:00"
+        },
+        "alarmConfiguration": {
+          "enabled": true,
+          "ignorePollAlarmFailure": false,
+          "alarms": [
+            {
+              "name": "cc-r2-i-011eacd0817586d31-Instance"
+            },
+            {
+              "name": "cc-r2-i-011eacd0817586d31-System"
+            }
+          ]
+        },
+        "autoRollbackConfiguration": {
+          "enabled": true,
+          "events": [
+            "DEPLOYMENT_STOP_ON_ALARM",
+            "DEPLOYMENT_FAILURE"
+          ]
+        }
+      }
+    },
+    "canary": {
+      "before": {
+        "autoRollbackConfiguration": {
+          "enabled": true,
+          "events": [
+            "DEPLOYMENT_FAILURE"
+          ]
+        }
+      },
+      "beforeAlarmNames": [],
+      "updateRequestId": "d83569ed-65f4-4b38-9074-b3cc6ea366e9",
+      "after": {
+        "deploymentGroupId": "502d1dd1-75f2-4d81-8777-bd1d99a6016c",
+        "deploymentGroupName": "canary",
+        "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+        "serviceRoleArn": "arn:aws:iam::471112951492:role/LabRole",
+        "ec2TagSet": {
+          "ec2TagSetList": [
+            [
+              {
+                "Key": "Project",
+                "Value": "CloudComputing-R2",
+                "Type": "KEY_AND_VALUE"
+              }
+            ],
+            [
+              {
+                "Key": "Env",
+                "Value": "canary",
+                "Type": "KEY_AND_VALUE"
+              }
+            ]
+          ]
+        },
+        "deploymentStyle": {
+          "deploymentType": "IN_PLACE",
+          "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+        },
+        "alarmConfiguration": {
+          "enabled": true,
+          "ignorePollAlarmFailure": false,
+          "alarms": [
+            {
+              "name": "cc-r2-i-0398e84f3cf67d151-Instance"
+            },
+            {
+              "name": "cc-r2-i-0593ce6472b2a703d-Instance"
+            },
+            {
+              "name": "cc-r2-i-0593ce6472b2a703d-System"
+            },
+            {
+              "name": "cc-r2-i-0398e84f3cf67d151-System"
+            }
+          ]
+        },
+        "autoRollbackConfiguration": {
+          "enabled": true,
+          "events": [
+            "DEPLOYMENT_FAILURE",
+            "DEPLOYMENT_STOP_ON_ALARM"
+          ]
+        }
+      }
+    },
+    "production": {
+      "before": {
+        "autoRollbackConfiguration": {
+          "enabled": true,
+          "events": [
+            "DEPLOYMENT_FAILURE"
+          ]
+        }
+      },
+      "beforeAlarmNames": [],
+      "updateRequestId": "21e98884-6502-4f81-985e-8078eaaf19c4",
+      "after": {
+        "deploymentGroupId": "953731a8-5180-4806-acde-ccb01ccf0fd6",
+        "deploymentGroupName": "production",
+        "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+        "serviceRoleArn": "arn:aws:iam::471112951492:role/LabRole",
+        "ec2TagSet": {
+          "ec2TagSetList": [
+            [
+              {
+                "Key": "Project",
+                "Value": "CloudComputing-R2",
+                "Type": "KEY_AND_VALUE"
+              }
+            ],
+            [
+              {
+                "Key": "Env",
+                "Value": "production",
+                "Type": "KEY_AND_VALUE"
+              }
+            ]
+          ]
+        },
+        "deploymentStyle": {
+          "deploymentType": "IN_PLACE",
+          "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+        },
+        "alarmConfiguration": {
+          "enabled": true,
+          "ignorePollAlarmFailure": false,
+          "alarms": [
+            {
+              "name": "cc-r2-i-08e27b4d0dc7daee2-Instance"
+            },
+            {
+              "name": "cc-r2-i-0a78bb03ea8b5f887-Instance"
+            },
+            {
+              "name": "cc-r2-i-0a78bb03ea8b5f887-System"
+            },
+            {
+              "name": "cc-r2-i-08e27b4d0dc7daee2-System"
+            }
+          ]
+        },
+        "autoRollbackConfiguration": {
+          "enabled": true,
+          "events": [
+            "DEPLOYMENT_STOP_ON_ALARM",
+            "DEPLOYMENT_FAILURE"
+          ]
+        }
+      }
+    }
+  },
+  "eventBridgeAndLogs": {
+    "rule": {
+      "Name": "cc-r2-deployments",
+      "Arn": "arn:aws:events:us-east-1:471112951492:rule/cc-r2-deployments",
+      "EventBusName": "default",
+      "State": "ENABLED"
+    },
+    "eventPattern": {
+      "source": [
+        "aws.codedeploy"
+      ],
+      "detail-type": [
+        "CodeDeploy Deployment State-change Notification"
+      ],
+      "detail": {
+        "application": [
+          "cloudcomputing-r2-demo"
+        ],
+        "deploymentGroup": [
+          "staging",
+          "canary",
+          "production"
+        ]
+      }
+    },
+    "targets": [
+      {
+        "Id": "CloudWatchLogs",
+        "Arn": "arn:aws:logs:us-east-1:471112951492:log-group:/aws/events/cc-r2-deployments"
+      }
+    ],
+    "logGroup": {
+      "logGroupName": "/aws/events/cc-r2-deployments",
+      "logGroupClass": "STANDARD",
+      "arn": "arn:aws:logs:us-east-1:471112951492:log-group:/aws/events/cc-r2-deployments:*",
+      "creationTime": 1797777471056
+    },
+    "logResourcePolicy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Sid": "AllowCCDeployEvents",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": [
+              "delivery.logs.amazonaws.com",
+              "events.amazonaws.com"
+            ]
+          },
+          "Action": [
+            "logs:CreateLogStream",
+            "logs:PutLogEvents"
+          ],
+          "Resource": "arn:aws:logs:us-east-1:471112951492:log-group:/aws/events/cc-r2-deployments:*"
+        }
+      ]
+    },
+    "metricFilters": [
+      {
+        "filterName": "DeploymentFailures",
+        "filterPattern": "{ $.detail.state = \"FAILURE\" }",
+        "metricTransformations": [
+          {
+            "metricName": "DeploymentFailures",
+            "metricNamespace": "CloudComputingR2/CodeDeploy",
+            "metricValue": "1"
+          }
+        ],
+        "creationTime": 1797777471319,
+        "logGroupName": "/aws/events/cc-r2-deployments",
+        "applyOnTransformedLogs": false
+      }
+    ],
+    "testsWithoutPublishing": {
+      "apis": [
+        "TestEventPattern",
+        "TestMetricFilter"
+      ],
+      "cases": [
+        {
+          "application": "cloudcomputing-r2-demo",
+          "deploymentGroup": "staging",
+          "state": "FAILURE",
+          "ruleMatch": true,
+          "metricMatch": true
+        },
+        {
+          "application": "cloudcomputing-r2-demo",
+          "deploymentGroup": "canary",
+          "state": "SUCCESS",
+          "ruleMatch": true,
+          "metricMatch": false
+        },
+        {
+          "application": "cloudcomputing-r2-demo",
+          "deploymentGroup": "production",
+          "state": "START",
+          "ruleMatch": true,
+          "metricMatch": false
+        },
+        {
+          "application": "cloudcomputing-r2-demo",
+          "deploymentGroup": "outside",
+          "state": "FAILURE",
+          "ruleMatch": false,
+          "metricMatch": null
+        },
+        {
+          "application": "other",
+          "deploymentGroup": "staging",
+          "state": "FAILURE",
+          "ruleMatch": false,
+          "metricMatch": null
+        }
+      ]
+    }
+  },
+  "sns": {
+    "checkedAt": "2026-12-20T21:44:11+07:00",
+    "TopicArn": "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts",
+    "Protocol": "email",
+    "PendingConfirmation": "false",
+    "status": "confirmed",
+    "countsFromListSubscriptionsByTopic": {
+      "confirmed": 1,
+      "pending": 0
+    }
+  },
+  "resourceTags": {
+    "common": {
+      "Project": "CloudComputing-R2",
+      "Owner": "NguyenQuangVinh"
+    },
+    "ec2AlarmEnvByGroup": {
+      "staging": [
+        "cc-r2-i-011eacd0817586d31-Instance",
+        "cc-r2-i-011eacd0817586d31-System"
+      ],
+      "canary": [
+        "cc-r2-i-0593ce6472b2a703d-Instance",
+        "cc-r2-i-0593ce6472b2a703d-System",
+        "cc-r2-i-0398e84f3cf67d151-Instance",
+        "cc-r2-i-0398e84f3cf67d151-System"
+      ],
+      "production": [
+        "cc-r2-i-08e27b4d0dc7daee2-Instance",
+        "cc-r2-i-08e27b4d0dc7daee2-System",
+        "cc-r2-i-0a78bb03ea8b5f887-Instance",
+        "cc-r2-i-0a78bb03ea8b5f887-System"
+      ]
+    },
+    "verified": {
+      "cc-r2-i-011eacd0817586d31-Instance": true,
+      "cc-r2-i-011eacd0817586d31-System": true,
+      "cc-r2-i-0593ce6472b2a703d-Instance": true,
+      "cc-r2-i-0593ce6472b2a703d-System": true,
+      "cc-r2-i-0398e84f3cf67d151-Instance": true,
+      "cc-r2-i-0398e84f3cf67d151-System": true,
+      "cc-r2-i-08e27b4d0dc7daee2-Instance": true,
+      "cc-r2-i-08e27b4d0dc7daee2-System": true,
+      "cc-r2-i-0a78bb03ea8b5f887-Instance": true,
+      "cc-r2-i-0a78bb03ea8b5f887-System": true,
+      "cc-r2-deployment-failures": true,
+      "/aws/events/cc-r2-deployments": true,
+      "cc-r2-deployments": true,
+      "cc-r2-alerts": true
+    }
+  },
+  "shutdown": {
+    "stopRequestedAt": "2026-12-20T21:42:30+07:00",
+    "stopRequestId": "1eea7aaa-87fe-45cf-b371-027b29ae5425",
+    "checkedAt": "2026-12-20T21:43:57+07:00",
+    "instanceStates": {
+      "i-011eacd0817586d31": "stopped",
+      "i-0398e84f3cf67d151": "stopped",
+      "i-0a78bb03ea8b5f887": "stopped",
+      "i-08e27b4d0dc7daee2": "stopped",
+      "i-0593ce6472b2a703d": "stopped"
+    },
+    "learnerLabBudgetDisplayedUSD": {
+      "used": 2.3,
+      "total": 50,
+      "source": "AWS Academy Learner Lab console, cumulative"
+    }
+  }
+}
