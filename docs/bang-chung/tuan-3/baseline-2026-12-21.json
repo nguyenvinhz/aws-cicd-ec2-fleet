@@ -1,0 +1,1324 @@
+{
+  "accountId": "471112951492",
+  "region": "us-east-1",
+  "application": "cloudcomputing-r2-demo",
+  "startedAt": "2026-12-21T13:48:39+07:00",
+  "artifact": {
+    "commit": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+    "sourceDeployment": "d-HE7KAR4FN",
+    "revision": {
+      "revisionType": "S3",
+      "s3Location": {
+        "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+        "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+        "bundleType": "zip",
+        "eTag": "b139425d1c1aa870f5bf60cb4ac87ede"
+      }
+    },
+    "sha256": "07c6f87c821c27f65db1e9669e04197dfa0c63f3a21c9c7b9534509aee28fffb",
+    "bytes": 6246,
+    "config": {
+      "version": "week2-good-2",
+      "preinstall_fail": false,
+      "healthy": true
+    },
+    "serverSideEncryption": "AES256",
+    "blockPublicAccess": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": true,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": true
+    }
+  },
+  "instancesAtStart": {
+    "i-011eacd0817586d31": {
+      "tags": {
+        "Name": "cc-r2-staging-1",
+        "Project": "CloudComputing-R2",
+        "Owner": "NguyenQuangVinh",
+        "Env": "staging"
+      },
+      "profile": "LabInstanceProfile",
+      "az": "us-east-1a",
+      "state": "running",
+      "launchTime": "2026-12-21T06:47:03+00:00"
+    },
+    "i-0398e84f3cf67d151": {
+      "tags": {
+        "Name": "cc-r2-canary-2",
+        "Project": "CloudComputing-R2",
+        "Owner": "NguyenQuangVinh",
+        "Env": "canary"
+      },
+      "profile": "LabInstanceProfile",
+      "az": "us-east-1b",
+      "state": "running",
+      "launchTime": "2026-12-21T06:47:03+00:00"
+    },
+    "i-0a78bb03ea8b5f887": {
+      "tags": {
+        "Name": "cc-r2-production-2",
+        "Project": "CloudComputing-R2",
+        "Owner": "NguyenQuangVinh",
+        "Env": "production"
+      },
+      "profile": "LabInstanceProfile",
+      "az": "us-east-1b",
+      "state": "running",
+      "launchTime": "2026-12-21T06:47:03+00:00"
+    },
+    "i-08e27b4d0dc7daee2": {
+      "tags": {
+        "Name": "cc-r2-production-1",
+        "Project": "CloudComputing-R2",
+        "Owner": "NguyenQuangVinh",
+        "Env": "production"
+      },
+      "profile": "LabInstanceProfile",
+      "az": "us-east-1a",
+      "state": "running",
+      "launchTime": "2026-12-21T06:47:03+00:00"
+    },
+    "i-0593ce6472b2a703d": {
+      "tags": {
+        "Name": "cc-r2-canary-1",
+        "Project": "CloudComputing-R2",
+        "Owner": "NguyenQuangVinh",
+        "Env": "canary"
+      },
+      "profile": "LabInstanceProfile",
+      "az": "us-east-1a",
+      "state": "running",
+      "launchTime": "2026-12-21T06:47:03+00:00"
+    }
+  },
+  "agentProbe": {
+    "commandId": "082526c8-de85-4ba2-9c43-bf25571bf67d",
+    "instances": {
+      "i-0a78bb03ea8b5f887": {
+        "status": "Success",
+        "code": 0,
+        "output": "active"
+      },
+      "i-08e27b4d0dc7daee2": {
+        "status": "Success",
+        "code": 0,
+        "output": "active"
+      },
+      "i-0593ce6472b2a703d": {
+        "status": "Success",
+        "code": 0,
+        "output": "active"
+      },
+      "i-0398e84f3cf67d151": {
+        "status": "Success",
+        "code": 0,
+        "output": "active"
+      },
+      "i-011eacd0817586d31": {
+        "status": "Success",
+        "code": 0,
+        "output": "active"
+      }
+    }
+  },
+  "deploymentGroups": {
+    "staging": {
+      "deploymentGroupName": "staging",
+      "deploymentGroupId": "2396d82c-8c34-4da9-89a9-529eb92d03b2",
+      "ec2TagSet": {
+        "ec2TagSetList": [
+          [
+            {
+              "Key": "Project",
+              "Value": "CloudComputing-R2",
+              "Type": "KEY_AND_VALUE"
+            }
+          ],
+          [
+            {
+              "Key": "Env",
+              "Value": "staging",
+              "Type": "KEY_AND_VALUE"
+            }
+          ]
+        ]
+      },
+      "serviceRoleArn": "arn:aws:iam::471112951492:role/LabRole",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+      },
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "alarmConfiguration": {
+        "enabled": true,
+        "ignorePollAlarmFailure": false,
+        "alarms": [
+          {
+            "name": "cc-r2-i-011eacd0817586d31-Instance"
+          },
+          {
+            "name": "cc-r2-i-011eacd0817586d31-System"
+          }
+        ]
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_STOP_ON_ALARM",
+          "DEPLOYMENT_FAILURE"
+        ]
+      }
+    },
+    "canary": {
+      "deploymentGroupName": "canary",
+      "deploymentGroupId": "502d1dd1-75f2-4d81-8777-bd1d99a6016c",
+      "ec2TagSet": {
+        "ec2TagSetList": [
+          [
+            {
+              "Key": "Project",
+              "Value": "CloudComputing-R2",
+              "Type": "KEY_AND_VALUE"
+            }
+          ],
+          [
+            {
+              "Key": "Env",
+              "Value": "canary",
+              "Type": "KEY_AND_VALUE"
+            }
+          ]
+        ]
+      },
+      "serviceRoleArn": "arn:aws:iam::471112951492:role/LabRole",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+      },
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "alarmConfiguration": {
+        "enabled": true,
+        "ignorePollAlarmFailure": false,
+        "alarms": [
+          {
+            "name": "cc-r2-i-0398e84f3cf67d151-Instance"
+          },
+          {
+            "name": "cc-r2-i-0593ce6472b2a703d-Instance"
+          },
+          {
+            "name": "cc-r2-i-0593ce6472b2a703d-System"
+          },
+          {
+            "name": "cc-r2-i-0398e84f3cf67d151-System"
+          }
+        ]
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_FAILURE",
+          "DEPLOYMENT_STOP_ON_ALARM"
+        ]
+      }
+    },
+    "production": {
+      "deploymentGroupName": "production",
+      "deploymentGroupId": "953731a8-5180-4806-acde-ccb01ccf0fd6",
+      "ec2TagSet": {
+        "ec2TagSetList": [
+          [
+            {
+              "Key": "Project",
+              "Value": "CloudComputing-R2",
+              "Type": "KEY_AND_VALUE"
+            }
+          ],
+          [
+            {
+              "Key": "Env",
+              "Value": "production",
+              "Type": "KEY_AND_VALUE"
+            }
+          ]
+        ]
+      },
+      "serviceRoleArn": "arn:aws:iam::471112951492:role/LabRole",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+      },
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "alarmConfiguration": {
+        "enabled": true,
+        "ignorePollAlarmFailure": false,
+        "alarms": [
+          {
+            "name": "cc-r2-i-08e27b4d0dc7daee2-Instance"
+          },
+          {
+            "name": "cc-r2-i-0a78bb03ea8b5f887-Instance"
+          },
+          {
+            "name": "cc-r2-i-0a78bb03ea8b5f887-System"
+          },
+          {
+            "name": "cc-r2-i-08e27b4d0dc7daee2-System"
+          }
+        ]
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_FAILURE",
+          "DEPLOYMENT_STOP_ON_ALARM"
+        ]
+      }
+    }
+  },
+  "historyBefore": {
+    "staging": [
+      "d-HE7KAR4FN",
+      "d-89VGTN4FN",
+      "d-MNQ83P4FN",
+      "d-10C3WCGEN",
+      "d-Z0UPU9GEN",
+      "d-R07PELSDN",
+      "d-4H2K0ZSDN",
+      "d-WGNF3WSDN",
+      "d-ZY14GVSDN"
+    ],
+    "canary": [],
+    "production": []
+  },
+  "historyAfter": {
+    "staging": [
+      "d-HE7KAR4FN",
+      "d-89VGTN4FN",
+      "d-MNQ83P4FN",
+      "d-10C3WCGEN",
+      "d-Z0UPU9GEN",
+      "d-R07PELSDN",
+      "d-4H2K0ZSDN",
+      "d-WGNF3WSDN",
+      "d-ZY14GVSDN"
+    ],
+    "canary": [
+      "d-TNNZYOJHN"
+    ],
+    "production": [
+      "d-X3R53LJHN"
+    ]
+  },
+  "checksBeforeAndAfter": [
+    {
+      "checkedAt": "2026-12-21T13:50:27+07:00",
+      "instanceAndSystem": {
+        "i-0593ce6472b2a703d": [
+          "initializing",
+          "ok"
+        ],
+        "i-011eacd0817586d31": [
+          "ok",
+          "ok"
+        ],
+        "i-0a78bb03ea8b5f887": [
+          "ok",
+          "ok"
+        ],
+        "i-0398e84f3cf67d151": [
+          "ok",
+          "ok"
+        ],
+        "i-08e27b4d0dc7daee2": [
+          "initializing",
+          "ok"
+        ]
+      },
+      "ssm": {
+        "i-011eacd0817586d31": "Online",
+        "i-0398e84f3cf67d151": "Online",
+        "i-0593ce6472b2a703d": "Online",
+        "i-0a78bb03ea8b5f887": "Online",
+        "i-08e27b4d0dc7daee2": "Online"
+      },
+      "alarms": {
+        "cc-r2-deployment-failures": "OK",
+        "cc-r2-i-011eacd0817586d31-Instance": "INSUFFICIENT_DATA",
+        "cc-r2-i-011eacd0817586d31-System": "INSUFFICIENT_DATA",
+        "cc-r2-i-0398e84f3cf67d151-Instance": "INSUFFICIENT_DATA",
+        "cc-r2-i-0398e84f3cf67d151-System": "INSUFFICIENT_DATA",
+        "cc-r2-i-0593ce6472b2a703d-Instance": "INSUFFICIENT_DATA",
+        "cc-r2-i-0593ce6472b2a703d-System": "INSUFFICIENT_DATA",
+        "cc-r2-i-08e27b4d0dc7daee2-Instance": "INSUFFICIENT_DATA",
+        "cc-r2-i-08e27b4d0dc7daee2-System": "INSUFFICIENT_DATA",
+        "cc-r2-i-0a78bb03ea8b5f887-Instance": "INSUFFICIENT_DATA",
+        "cc-r2-i-0a78bb03ea8b5f887-System": "INSUFFICIENT_DATA"
+      }
+    },
+    {
+      "checkedAt": "2026-12-21T13:55:17+07:00",
+      "instanceAndSystem": {
+        "i-0593ce6472b2a703d": [
+          "ok",
+          "ok"
+        ],
+        "i-011eacd0817586d31": [
+          "ok",
+          "ok"
+        ],
+        "i-0a78bb03ea8b5f887": [
+          "ok",
+          "ok"
+        ],
+        "i-0398e84f3cf67d151": [
+          "ok",
+          "ok"
+        ],
+        "i-08e27b4d0dc7daee2": [
+          "ok",
+          "ok"
+        ]
+      },
+      "ssm": {
+        "i-011eacd0817586d31": "Online",
+        "i-0398e84f3cf67d151": "Online",
+        "i-0593ce6472b2a703d": "Online",
+        "i-0a78bb03ea8b5f887": "Online",
+        "i-08e27b4d0dc7daee2": "Online"
+      },
+      "alarms": {
+        "cc-r2-deployment-failures": "OK",
+        "cc-r2-i-011eacd0817586d31-Instance": "OK",
+        "cc-r2-i-011eacd0817586d31-System": "OK",
+        "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+        "cc-r2-i-0398e84f3cf67d151-System": "OK",
+        "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+        "cc-r2-i-0593ce6472b2a703d-System": "OK",
+        "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+        "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+        "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+        "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+      }
+    },
+    {
+      "checkedAt": "2026-12-21T13:56:03+07:00",
+      "instanceAndSystem": {
+        "i-0593ce6472b2a703d": [
+          "ok",
+          "ok"
+        ],
+        "i-011eacd0817586d31": [
+          "ok",
+          "ok"
+        ],
+        "i-0a78bb03ea8b5f887": [
+          "ok",
+          "ok"
+        ],
+        "i-0398e84f3cf67d151": [
+          "ok",
+          "ok"
+        ],
+        "i-08e27b4d0dc7daee2": [
+          "ok",
+          "ok"
+        ]
+      },
+      "ssm": {
+        "i-011eacd0817586d31": "Online",
+        "i-0398e84f3cf67d151": "Online",
+        "i-0593ce6472b2a703d": "Online",
+        "i-0a78bb03ea8b5f887": "Online",
+        "i-08e27b4d0dc7daee2": "Online"
+      },
+      "alarms": {
+        "cc-r2-deployment-failures": "OK",
+        "cc-r2-i-011eacd0817586d31-Instance": "OK",
+        "cc-r2-i-011eacd0817586d31-System": "OK",
+        "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+        "cc-r2-i-0398e84f3cf67d151-System": "OK",
+        "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+        "cc-r2-i-0593ce6472b2a703d-System": "OK",
+        "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+        "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+        "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+        "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+      }
+    },
+    {
+      "checkedAt": "2026-12-21T13:58:40+07:00",
+      "instanceAndSystem": {
+        "i-0593ce6472b2a703d": [
+          "ok",
+          "ok"
+        ],
+        "i-011eacd0817586d31": [
+          "ok",
+          "ok"
+        ],
+        "i-0a78bb03ea8b5f887": [
+          "ok",
+          "ok"
+        ],
+        "i-0398e84f3cf67d151": [
+          "ok",
+          "ok"
+        ],
+        "i-08e27b4d0dc7daee2": [
+          "ok",
+          "ok"
+        ]
+      },
+      "ssm": {
+        "i-011eacd0817586d31": "Online",
+        "i-0398e84f3cf67d151": "Online",
+        "i-0593ce6472b2a703d": "Online",
+        "i-0a78bb03ea8b5f887": "Online",
+        "i-08e27b4d0dc7daee2": "Online"
+      },
+      "alarms": {
+        "cc-r2-deployment-failures": "OK",
+        "cc-r2-i-011eacd0817586d31-Instance": "OK",
+        "cc-r2-i-011eacd0817586d31-System": "OK",
+        "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+        "cc-r2-i-0398e84f3cf67d151-System": "OK",
+        "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+        "cc-r2-i-0593ce6472b2a703d-System": "OK",
+        "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+        "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+        "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+        "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+      }
+    },
+    {
+      "checkedAt": "2026-12-21T14:02:04+07:00",
+      "instanceAndSystem": {
+        "i-0593ce6472b2a703d": [
+          "ok",
+          "ok"
+        ],
+        "i-011eacd0817586d31": [
+          "ok",
+          "ok"
+        ],
+        "i-0a78bb03ea8b5f887": [
+          "ok",
+          "ok"
+        ],
+        "i-0398e84f3cf67d151": [
+          "ok",
+          "ok"
+        ],
+        "i-08e27b4d0dc7daee2": [
+          "ok",
+          "ok"
+        ]
+      },
+      "ssm": {
+        "i-011eacd0817586d31": "Online",
+        "i-0398e84f3cf67d151": "Online",
+        "i-0593ce6472b2a703d": "Online",
+        "i-0a78bb03ea8b5f887": "Online",
+        "i-08e27b4d0dc7daee2": "Online"
+      },
+      "alarms": {
+        "cc-r2-deployment-failures": "OK",
+        "cc-r2-i-011eacd0817586d31-Instance": "OK",
+        "cc-r2-i-011eacd0817586d31-System": "OK",
+        "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+        "cc-r2-i-0398e84f3cf67d151-System": "OK",
+        "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+        "cc-r2-i-0593ce6472b2a703d-System": "OK",
+        "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+        "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+        "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+        "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+      }
+    }
+  ],
+  "baselineDecisions": [
+    {
+      "decidedAt": "2026-12-21T13:56:03+07:00",
+      "fromGroup": "staging",
+      "fromDeployment": "d-HE7KAR4FN",
+      "toGroup": "canary",
+      "operator": "OpenAI Codex",
+      "authorization": "User request to install the Week 2 baseline in AWS Learner Lab on 2026-12-21",
+      "checks": [
+        "All source instances Succeeded with BeforeInstall and ValidateService passed",
+        "4 tests passed and HTTP 200 status ok week2-good-2 on each source instance",
+        "S3 SHA-256 and ETag matched the verified artifact",
+        "11/11 alarms OK and target group has no prior deployment"
+      ],
+      "toDeployment": "d-TNNZYOJHN"
+    },
+    {
+      "decidedAt": "2026-12-21T13:58:40+07:00",
+      "fromGroup": "canary",
+      "fromDeployment": "d-TNNZYOJHN",
+      "toGroup": "production",
+      "operator": "OpenAI Codex",
+      "authorization": "User request to install the Week 2 baseline in AWS Learner Lab on 2026-12-21",
+      "checks": [
+        "All source instances Succeeded with BeforeInstall and ValidateService passed",
+        "4 tests passed and HTTP 200 status ok week2-good-2 on each source instance",
+        "S3 SHA-256 and ETag matched the verified artifact",
+        "11/11 alarms OK and target group has no prior deployment"
+      ],
+      "toDeployment": "d-X3R53LJHN"
+    }
+  ],
+  "deployments": {
+    "staging": {
+      "deploymentId": "d-HE7KAR4FN",
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "staging",
+      "description": "CloudShell main watcher source=7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "status": "Succeeded",
+      "deploymentOverview": {
+        "Pending": 0,
+        "InProgress": 0,
+        "Succeeded": 1,
+        "Failed": 0,
+        "Skipped": 0,
+        "Ready": 0
+      },
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+          "bundleType": "zip"
+        }
+      },
+      "createTime": "2026-12-17T14:44:12.651000+00:00",
+      "completeTime": "2026-12-17T14:44:20.919000+00:00",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_FAILURE"
+        ]
+      },
+      "instances": {
+        "i-011eacd0817586d31": {
+          "instanceId": "arn:aws:ec2:us-east-1:471112951492:instance/i-011eacd0817586d31",
+          "status": "Succeeded",
+          "lastUpdatedAt": "2026-12-17T14:44:20.488000+00:00",
+          "lifecycleEvents": [
+            {
+              "lifecycleEventName": "ApplicationStop",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-17T14:44:14.942000+00:00",
+              "endTime": "2026-12-17T14:44:15.001000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "DownloadBundle",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded: BundleSource=downloaded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-17T14:44:15.066000+00:00",
+              "endTime": "2026-12-17T14:44:16.084000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "BeforeInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-17T14:44:16.103000+00:00",
+              "endTime": "2026-12-17T14:44:18.859000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "Install",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-17T14:44:18.936000+00:00",
+              "endTime": "2026-12-17T14:44:18.989000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "AfterInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-17T14:44:19.066000+00:00",
+              "endTime": "2026-12-17T14:44:19.409000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ApplicationStart",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-17T14:44:19.477000+00:00",
+              "endTime": "2026-12-17T14:44:19.910000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ValidateService",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-17T14:44:19.965000+00:00",
+              "endTime": "2026-12-17T14:44:20.134000+00:00",
+              "status": "Succeeded"
+            }
+          ]
+        }
+      }
+    },
+    "canary": {
+      "deploymentId": "d-TNNZYOJHN",
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "canary",
+      "description": "Week 3 baseline week2-good-2 | commit 7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f | Staging d-HE7KAR4FN | source staging d-HE7KAR4FN | sha256 07c6f87c821c27f65db1e9669e04197dfa0c63f3a21c9c7b9534509aee28fffb",
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "status": "Succeeded",
+      "deploymentOverview": {
+        "Pending": 0,
+        "InProgress": 0,
+        "Succeeded": 2,
+        "Failed": 0,
+        "Skipped": 0,
+        "Ready": 0
+      },
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+          "bundleType": "zip",
+          "eTag": "b139425d1c1aa870f5bf60cb4ac87ede"
+        }
+      },
+      "createTime": "2026-12-21T06:56:03.530000+00:00",
+      "completeTime": "2026-12-21T06:57:52.991000+00:00",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_STOP_ON_ALARM",
+          "DEPLOYMENT_FAILURE"
+        ]
+      },
+      "instances": {
+        "i-0398e84f3cf67d151": {
+          "instanceId": "arn:aws:ec2:us-east-1:471112951492:instance/i-0398e84f3cf67d151",
+          "status": "Succeeded",
+          "lastUpdatedAt": "2026-12-21T06:57:52.606000+00:00",
+          "lifecycleEvents": [
+            {
+              "lifecycleEventName": "ApplicationStop",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:57:17.783000+00:00",
+              "endTime": "2026-12-21T06:57:17.783000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "DownloadBundle",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded: BundleSource=downloaded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:57:47.794000+00:00",
+              "endTime": "2026-12-21T06:57:47.933000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "BeforeInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:57:48.012000+00:00",
+              "endTime": "2026-12-21T06:57:50.819000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "Install",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:57:50.896000+00:00",
+              "endTime": "2026-12-21T06:57:50.945000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "AfterInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:57:51.031000+00:00",
+              "endTime": "2026-12-21T06:57:51.482000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ApplicationStart",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:57:51.551000+00:00",
+              "endTime": "2026-12-21T06:57:51.998000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ValidateService",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:57:52.075000+00:00",
+              "endTime": "2026-12-21T06:57:52.244000+00:00",
+              "status": "Succeeded"
+            }
+          ]
+        },
+        "i-0593ce6472b2a703d": {
+          "instanceId": "arn:aws:ec2:us-east-1:471112951492:instance/i-0593ce6472b2a703d",
+          "status": "Succeeded",
+          "lastUpdatedAt": "2026-12-21T06:57:10.465000+00:00",
+          "lifecycleEvents": [
+            {
+              "lifecycleEventName": "ApplicationStop",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:56:05.879000+00:00",
+              "endTime": "2026-12-21T06:56:05.926000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "DownloadBundle",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded: BundleSource=downloaded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:56:35.996000+00:00",
+              "endTime": "2026-12-21T06:56:36.217000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "BeforeInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:57:06.098000+00:00",
+              "endTime": "2026-12-21T06:57:08.867000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "Install",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:57:08.927000+00:00",
+              "endTime": "2026-12-21T06:57:08.974000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "AfterInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:57:09.059000+00:00",
+              "endTime": "2026-12-21T06:57:09.412000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ApplicationStart",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:57:09.480000+00:00",
+              "endTime": "2026-12-21T06:57:09.856000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ValidateService",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:57:09.935000+00:00",
+              "endTime": "2026-12-21T06:57:10.091000+00:00",
+              "status": "Succeeded"
+            }
+          ]
+        }
+      }
+    },
+    "production": {
+      "deploymentId": "d-X3R53LJHN",
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "production",
+      "description": "Week 3 baseline week2-good-2 | commit 7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f | Staging d-HE7KAR4FN | source canary d-TNNZYOJHN | sha256 07c6f87c821c27f65db1e9669e04197dfa0c63f3a21c9c7b9534509aee28fffb",
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "status": "Succeeded",
+      "deploymentOverview": {
+        "Pending": 0,
+        "InProgress": 0,
+        "Succeeded": 2,
+        "Failed": 0,
+        "Skipped": 0,
+        "Ready": 0
+      },
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+          "bundleType": "zip",
+          "eTag": "b139425d1c1aa870f5bf60cb4ac87ede"
+        }
+      },
+      "createTime": "2026-12-21T06:58:40.244000+00:00",
+      "completeTime": "2026-12-21T07:01:38.945000+00:00",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_STOP_ON_ALARM",
+          "DEPLOYMENT_FAILURE"
+        ]
+      },
+      "instances": {
+        "i-08e27b4d0dc7daee2": {
+          "instanceId": "arn:aws:ec2:us-east-1:471112951492:instance/i-08e27b4d0dc7daee2",
+          "status": "Succeeded",
+          "lastUpdatedAt": "2026-12-21T07:00:44.234000+00:00",
+          "lifecycleEvents": [
+            {
+              "lifecycleEventName": "ApplicationStop",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:58:42.680000+00:00",
+              "endTime": "2026-12-21T06:58:42.723000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "DownloadBundle",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded: BundleSource=downloaded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:59:12.754000+00:00",
+              "endTime": "2026-12-21T06:59:12.902000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "BeforeInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:59:12.985000+00:00",
+              "endTime": "2026-12-21T06:59:15.899000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "Install",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:59:43.120000+00:00",
+              "endTime": "2026-12-21T06:59:43.136000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "AfterInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T06:59:43.285000+00:00",
+              "endTime": "2026-12-21T06:59:43.799000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ApplicationStart",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T07:00:13.325000+00:00",
+              "endTime": "2026-12-21T07:00:14.041000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ValidateService",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T07:00:43.422000+00:00",
+              "endTime": "2026-12-21T07:00:43.868000+00:00",
+              "status": "Succeeded"
+            }
+          ]
+        },
+        "i-0a78bb03ea8b5f887": {
+          "instanceId": "arn:aws:ec2:us-east-1:471112951492:instance/i-0a78bb03ea8b5f887",
+          "status": "Succeeded",
+          "lastUpdatedAt": "2026-12-21T07:01:38.487000+00:00",
+          "lifecycleEvents": [
+            {
+              "lifecycleEventName": "ApplicationStop",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T07:01:03.335000+00:00",
+              "endTime": "2026-12-21T07:01:03.379000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "DownloadBundle",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded: BundleSource=downloaded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T07:01:33.431000+00:00",
+              "endTime": "2026-12-21T07:01:33.594000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "BeforeInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T07:01:33.663000+00:00",
+              "endTime": "2026-12-21T07:01:36.671000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "Install",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T07:01:36.767000+00:00",
+              "endTime": "2026-12-21T07:01:36.810000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "AfterInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T07:01:36.878000+00:00",
+              "endTime": "2026-12-21T07:01:37.300000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ApplicationStart",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T07:01:37.368000+00:00",
+              "endTime": "2026-12-21T07:01:37.832000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ValidateService",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-21T07:01:37.905000+00:00",
+              "endTime": "2026-12-21T07:01:38.068000+00:00",
+              "status": "Succeeded"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "healthChecks": {
+    "staging": {
+      "checkedAt": "2026-12-21T13:49:52+07:00",
+      "commandId": "12053390-756e-4ad7-834d-0516c5bbcc1e",
+      "deploymentId": "d-HE7KAR4FN",
+      "instances": {
+        "i-011eacd0817586d31": {
+          "codeDeployAgent": "active",
+          "service": "active",
+          "httpStatus": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          },
+          "hookLog": [
+            "2026-12-17 14:44:16 [stdout][predeploy] config valid version=week2-good-2",
+            "2026-12-17 14:44:18 [stderr]Ran 4 tests in 2.012s",
+            "2026-12-17 14:44:18 [stdout][predeploy] PASS",
+            "2026-12-17 14:44:20 [stdout][validate] PASS {\"status\": \"ok\", \"version\": \"week2-good-2\"}"
+          ]
+        }
+      }
+    },
+    "canary": {
+      "checkedAt": "2026-12-21T13:58:15+07:00",
+      "commandId": "dbf14921-bdd5-443b-bcd2-12acf9c3b84c",
+      "deploymentId": "d-TNNZYOJHN",
+      "instances": {
+        "i-0593ce6472b2a703d": {
+          "codeDeployAgent": "active",
+          "service": "active",
+          "httpStatus": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          },
+          "hookLog": [
+            "2026-12-21 06:57:06 [stdout][predeploy] config valid version=week2-good-2",
+            "2026-12-21 06:57:08 [stderr]Ran 4 tests in 2.012s",
+            "2026-12-21 06:57:08 [stdout][predeploy] PASS",
+            "2026-12-21 06:57:10 [stdout][validate] PASS {\"status\": \"ok\", \"version\": \"week2-good-2\"}"
+          ]
+        },
+        "i-0398e84f3cf67d151": {
+          "codeDeployAgent": "active",
+          "service": "active",
+          "httpStatus": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          },
+          "hookLog": [
+            "2026-12-21 06:57:48 [stdout][predeploy] config valid version=week2-good-2",
+            "2026-12-21 06:57:50 [stderr]Ran 4 tests in 2.012s",
+            "2026-12-21 06:57:50 [stdout][predeploy] PASS",
+            "2026-12-21 06:57:52 [stdout][validate] PASS {\"status\": \"ok\", \"version\": \"week2-good-2\"}"
+          ]
+        }
+      }
+    },
+    "production": {
+      "checkedAt": "2026-12-21T14:01:48+07:00",
+      "commandId": "04bd899c-8f4e-4165-a56c-6a1df8c9dad9",
+      "deploymentId": "d-X3R53LJHN",
+      "instances": {
+        "i-0a78bb03ea8b5f887": {
+          "codeDeployAgent": "active",
+          "service": "active",
+          "httpStatus": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          },
+          "hookLog": [
+            "2026-12-21 07:01:34 [stdout][predeploy] config valid version=week2-good-2",
+            "2026-12-21 07:01:36 [stderr]Ran 4 tests in 2.012s",
+            "2026-12-21 07:01:36 [stdout][predeploy] PASS",
+            "2026-12-21 07:01:37 [stdout][validate] PASS {\"status\": \"ok\", \"version\": \"week2-good-2\"}"
+          ]
+        },
+        "i-08e27b4d0dc7daee2": {
+          "codeDeployAgent": "active",
+          "service": "active",
+          "httpStatus": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          },
+          "hookLog": [
+            "2026-12-21 06:59:13 [stdout][predeploy] config valid version=week2-good-2",
+            "2026-12-21 06:59:15 [stderr]Ran 4 tests in 2.011s",
+            "2026-12-21 06:59:15 [stdout][predeploy] PASS",
+            "2026-12-21 07:00:43 [stdout][validate] PASS {\"status\": \"ok\", \"version\": \"week2-good-2\"}"
+          ]
+        }
+      }
+    }
+  },
+  "cloudWatchLogs": {
+    "logGroupName": "/aws/events/cc-r2-deployments",
+    "events": [
+      {
+        "eventId": "025e815e-58cf-2fc4-d034-139e27e92436",
+        "time": "2026-12-21T06:56:03Z",
+        "source": "aws.codedeploy",
+        "detailType": "CodeDeploy Deployment State-change Notification",
+        "detail": {
+          "application": "cloudcomputing-r2-demo",
+          "deploymentId": "d-TNNZYOJHN",
+          "deploymentGroup": "canary",
+          "state": "START",
+          "region": "us-east-1"
+        },
+        "ingestionTime": 1797836164167
+      },
+      {
+        "eventId": "925be181-9e09-1e14-f8f8-f914c247e82f",
+        "time": "2026-12-21T06:57:53Z",
+        "source": "aws.codedeploy",
+        "detailType": "CodeDeploy Deployment State-change Notification",
+        "detail": {
+          "application": "cloudcomputing-r2-demo",
+          "deploymentId": "d-TNNZYOJHN",
+          "deploymentGroup": "canary",
+          "state": "SUCCESS",
+          "region": "us-east-1"
+        },
+        "ingestionTime": 1797836273555
+      },
+      {
+        "eventId": "3f3045b1-ef8d-8ab0-4a5a-3b790b09b4bb",
+        "time": "2026-12-21T06:58:40Z",
+        "source": "aws.codedeploy",
+        "detailType": "CodeDeploy Deployment State-change Notification",
+        "detail": {
+          "application": "cloudcomputing-r2-demo",
+          "deploymentId": "d-X3R53LJHN",
+          "deploymentGroup": "production",
+          "state": "START",
+          "region": "us-east-1"
+        },
+        "ingestionTime": 1797836320898
+      },
+      {
+        "eventId": "d7bc1bc3-4bb4-0aeb-f72e-75f3d36b2ec1",
+        "time": "2026-12-21T07:01:39Z",
+        "source": "aws.codedeploy",
+        "detailType": "CodeDeploy Deployment State-change Notification",
+        "detail": {
+          "application": "cloudcomputing-r2-demo",
+          "deploymentId": "d-X3R53LJHN",
+          "deploymentGroup": "production",
+          "state": "SUCCESS",
+          "region": "us-east-1"
+        },
+        "ingestionTime": 1797836499479
+      }
+    ]
+  },
+  "shutdown": {
+    "requestedAt": "2026-12-21T14:02:16+07:00",
+    "requestId": "e38b908b-f6a4-4c26-a24e-084fb2dbcb27",
+    "checkedAt": "2026-12-21T14:03:36+07:00",
+    "states": {
+      "i-011eacd0817586d31": "stopped",
+      "i-0398e84f3cf67d151": "stopped",
+      "i-0a78bb03ea8b5f887": "stopped",
+      "i-08e27b4d0dc7daee2": "stopped",
+      "i-0593ce6472b2a703d": "stopped"
+    },
+    "labBudgetAtStartUSD": {
+      "used": 2.5,
+      "total": 50,
+      "source": "AWS Academy Learner Lab cumulative display"
+    }
+  }
+}

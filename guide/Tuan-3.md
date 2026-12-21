@@ -268,9 +268,9 @@ Lưu log, ảnh và CSV vào `docs/bang-chung/tuan-3/`. Lập bảng `ket-qua.md
 - [x] Gắn 2 alarm cho Staging, 4 cho Canary và 4 cho Production. Cả ba nhóm đã bật rollback khi triển khai lỗi hoặc bị dừng do alarm.
 - [x] Cấu hình EventBridge, CloudWatch Logs và alarm `DeploymentFailures`. Kiểm tra rule và bộ lọc với 5 mẫu sự kiện.
 - [x] Xác nhận đăng ký email SNS `cc-r2-alerts`. [Dashboard ngày 20/12](../docs/bang-chung/tuan-3/monitoring-2026-12-20.jpg) hiển thị 11/11 alarm `OK` trước khi dừng cả 5 EC2. [Log AWS](../docs/bang-chung/tuan-3/monitoring-2026-12-20.json)
-- [ ] Triển khai bản nền `week2-good-2` lên Canary và Production, lưu deployment ID và kết quả kiểm tra `/health`.
+- [x] Triển khai bản nền `week2-good-2` lên Canary (`d-TNNZYOJHN`) và Production (`d-X3R53LJHN`). Cả 5 EC2 trả HTTP 200 đúng phiên bản tại `/health`. [Ảnh và log ngày 21/12](../docs/bang-chung/tuan-3/ket-qua.md)
 - [ ] Có ID Staging lỗi, log rollback và lịch sử xác nhận Canary, Production không chạy bản lỗi.
 - [ ] Đối chiếu deployment ID lỗi với sự kiện `FAILURE`, ảnh dashboard, lịch sử alarm và thư cảnh báo SNS đã che thông tin cá nhân.
-- [ ] Có hai quyết định duyệt và cùng một ZIP ở ba nhóm.
+- [ ] Có hai quyết định duyệt cho bản mới, gồm duyệt sau Staging và duyệt sau khi đo lưu lượng Canary. Cả ba nhóm dùng cùng một ZIP.
 - [ ] Có ảnh ALB 0/100 → 10/90 → 0/100 và số phản hồi theo phiên bản.
 - [ ] Đã lưu log, kiểm tra tài nguyên cuối buổi và ghi commit cho từng ngày làm việc.
