@@ -1,0 +1,68 @@
+{
+  "scope": "Local Git Bash, isolated copy. No call to AWS.",
+  "startedAt": "2026-12-22T21:49:28+07:00",
+  "sourceCommit": "3fed876d1abeb787aeb290f1f529d16f42e76ab9",
+  "hook": "scripts/predeploy-test.sh",
+  "hookSha256": "d4e9b70235fd7d43e9836cbcab2d007f14b41730ce68c4ff08cd471e8b8e46b5",
+  "python": "3.12.10",
+  "checks": [
+    {
+      "groupVariable": "staging",
+      "config": {
+        "version": "week2-good-2",
+        "preinstall_fail": true,
+        "healthy": true
+      },
+      "exitCode": 42,
+      "hookOutput": [
+        "[predeploy] deployment=local-check group=staging",
+        "[predeploy] config valid version=week2-good-2",
+        "Ran 4 tests in 2.091s",
+        "OK"
+      ]
+    },
+    {
+      "groupVariable": "canary",
+      "config": {
+        "version": "week2-good-2",
+        "preinstall_fail": true,
+        "healthy": true
+      },
+      "exitCode": 1,
+      "hookOutput": [
+        "[predeploy] deployment=local-check group=canary",
+        "[predeploy] failure demo is allowed only on staging"
+      ]
+    },
+    {
+      "groupVariable": "production",
+      "config": {
+        "version": "week2-good-2",
+        "preinstall_fail": true,
+        "healthy": true
+      },
+      "exitCode": 1,
+      "hookOutput": [
+        "[predeploy] deployment=local-check group=production",
+        "[predeploy] failure demo is allowed only on staging"
+      ]
+    },
+    {
+      "groupVariable": "staging",
+      "config": {
+        "version": "week2-good-2",
+        "preinstall_fail": false,
+        "healthy": true
+      },
+      "exitCode": 0,
+      "hookOutput": [
+        "[predeploy] deployment=local-check group=staging",
+        "[predeploy] config valid version=week2-good-2",
+        "Ran 4 tests in 2.061s",
+        "OK",
+        "[predeploy] PASS"
+      ]
+    }
+  ],
+  "finishedAt": "2026-12-22T21:49:34+07:00"
+}

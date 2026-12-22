@@ -1,0 +1,470 @@
+{
+  "accountId": "471112951492",
+  "region": "us-east-1",
+  "startedAt": "2026-12-22 22:46:12.444308+07:00",
+  "historyBefore": {
+    "staging": [
+      "d-T6F4B0GIN",
+      "d-K29NB0GIN",
+      "d-6RZOFNFIN",
+      "d-HE7KAR4FN",
+      "d-89VGTN4FN",
+      "d-MNQ83P4FN",
+      "d-10C3WCGEN",
+      "d-Z0UPU9GEN",
+      "d-R07PELSDN",
+      "d-4H2K0ZSDN",
+      "d-WGNF3WSDN",
+      "d-ZY14GVSDN"
+    ],
+    "canary": [
+      "d-TNNZYOJHN"
+    ],
+    "production": [
+      "d-X3R53LJHN"
+    ]
+  },
+  "initialFleet": {
+    "i-011eacd0817586d31": "running",
+    "i-0398e84f3cf67d151": "stopped",
+    "i-0a78bb03ea8b5f887": "stopped",
+    "i-08e27b4d0dc7daee2": "stopped",
+    "i-0593ce6472b2a703d": "stopped"
+  },
+  "delaySeconds": 90,
+  "scriptSHA256": "be750558d6f85a0ac5f5797924f03d4c2fc3ad94c67dadb85d49801affcde442",
+  "firstRunSHA256": "ebdadafa6eae371e53a7a21bacdd07940360e65cb624e41e1816394e042e4a9d",
+  "alarmsBefore": {
+    "cc-r2-deployment-failures": "OK",
+    "cc-r2-i-011eacd0817586d31-Instance": "OK",
+    "cc-r2-i-011eacd0817586d31-System": "OK"
+  },
+  "before": {
+    "commandId": "d75cdae8-27b0-4e5f-9079-a48a885baf3e",
+    "instance": "i-011eacd0817586d31",
+    "httpStatus": 200,
+    "body": {
+      "status": "ok",
+      "version": "week2-good-2"
+    }
+  },
+  "sourceCommit": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+  "baselineSHA256": "07c6f87c821c27f65db1e9669e04197dfa0c63f3a21c9c7b9534509aee28fffb",
+  "testSHA256": "263c94abc5c69540a309ec60244fe864d14c339073625784ba8ea852c2e158c0",
+  "deploymentId": "d-TK22M3GIN",
+  "simulations": [
+    {
+      "alarm": "cc-r2-i-011eacd0817586d31-Instance",
+      "at": "2026-12-22 22:47:54.579452+07:00"
+    }
+  ],
+  "test": {
+    "deploymentId": "d-TK22M3GIN",
+    "deploymentGroupName": "staging",
+    "status": "Stopped",
+    "revision": {
+      "revisionType": "S3",
+      "s3Location": {
+        "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+        "key": "staging-tests/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/20261222T224612-alarm.zip",
+        "bundleType": "zip",
+        "eTag": "049f62ea7265a223ba84aae6dd80834f"
+      }
+    },
+    "creator": "user",
+    "createTime": "2026-12-22 15:47:50.141000+00:00",
+    "completeTime": "2026-12-22 15:48:11.241000+00:00",
+    "errorInformation": {
+      "code": "ALARM_ACTIVE",
+      "message": "One or more alarms have been activated according to the Amazon CloudWatch metrics you selected, and the affected deployments have been stopped. Activated alarms: <cc-r2-i-011eacd0817586d31-Instance>"
+    },
+    "rollbackInfo": {
+      "rollbackDeploymentId": "d-8QRVJPFIN",
+      "rollbackMessage": "Deployment d-TK22M3GIN terminated. Automatic rollback is triggered with a DeploymentId d-8QRVJPFIN."
+    },
+    "deploymentOverview": {
+      "Pending": 0,
+      "InProgress": 0,
+      "Succeeded": 0,
+      "Failed": 1,
+      "Skipped": 0,
+      "Ready": 0
+    },
+    "instanceSummary": {
+      "deploymentId": "d-TK22M3GIN",
+      "instanceId": "arn:aws:ec2:us-east-1:471112951492:instance/i-011eacd0817586d31",
+      "status": "Skipped",
+      "lastUpdatedAt": "2026-12-22 15:48:11.074000+00:00",
+      "lifecycleEvents": [
+        {
+          "lifecycleEventName": "ApplicationStop",
+          "status": "Skipped"
+        },
+        {
+          "lifecycleEventName": "DownloadBundle",
+          "status": "Skipped"
+        },
+        {
+          "lifecycleEventName": "BeforeInstall",
+          "status": "Skipped"
+        },
+        {
+          "lifecycleEventName": "Install",
+          "status": "Skipped"
+        },
+        {
+          "lifecycleEventName": "AfterInstall",
+          "status": "Skipped"
+        },
+        {
+          "lifecycleEventName": "ApplicationStart",
+          "status": "Skipped"
+        },
+        {
+          "lifecycleEventName": "ValidateService",
+          "status": "Skipped"
+        }
+      ]
+    }
+  },
+  "rollback": {
+    "deploymentId": "d-8QRVJPFIN",
+    "deploymentGroupName": "staging",
+    "status": "Failed",
+    "revision": {
+      "revisionType": "S3",
+      "s3Location": {
+        "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+        "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+        "bundleType": "zip",
+        "eTag": "b139425d1c1aa870f5bf60cb4ac87ede"
+      }
+    },
+    "creator": "codeDeployRollback",
+    "createTime": "2026-12-22 15:48:11.674000+00:00",
+    "completeTime": "2026-12-22 15:48:13.286000+00:00",
+    "errorInformation": {
+      "code": "NO_INSTANCES",
+      "message": "No instances were updated because the deployment is configured to update only instances that do not have the latest revision. The most recent successfully deployed revision is still running on all instances in this deployment group."
+    },
+    "rollbackInfo": {
+      "rollbackTriggeringDeploymentId": "d-TK22M3GIN",
+      "rollbackMessage": "Deployment d-8QRVJPFIN is triggered to roll back deployment d-TK22M3GIN."
+    },
+    "instanceSummary": {
+      "deploymentId": "d-8QRVJPFIN",
+      "instanceId": "arn:aws:ec2:us-east-1:471112951492:instance/i-011eacd0817586d31",
+      "status": "Skipped",
+      "lastUpdatedAt": "2026-12-22 15:48:13.049000+00:00",
+      "lifecycleEvents": [
+        {
+          "lifecycleEventName": "ApplicationStop",
+          "status": "Unknown"
+        },
+        {
+          "lifecycleEventName": "DownloadBundle",
+          "status": "Unknown"
+        },
+        {
+          "lifecycleEventName": "BeforeInstall",
+          "status": "Unknown"
+        },
+        {
+          "lifecycleEventName": "Install",
+          "status": "Unknown"
+        },
+        {
+          "lifecycleEventName": "AfterInstall",
+          "status": "Unknown"
+        },
+        {
+          "lifecycleEventName": "ApplicationStart",
+          "status": "Unknown"
+        },
+        {
+          "lifecycleEventName": "ValidateService",
+          "status": "Unknown"
+        }
+      ]
+    }
+  },
+  "after": {
+    "commandId": "6f0dea76-4dde-4705-9dfd-9b3e0183ce70",
+    "instance": "i-011eacd0817586d31",
+    "httpStatus": 200,
+    "body": {
+      "status": "ok",
+      "version": "week2-good-2"
+    }
+  },
+  "mainAfter": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+  "alarmsAfter": {
+    "cc-r2-deployment-failures": "OK",
+    "cc-r2-i-011eacd0817586d31-Instance": "OK",
+    "cc-r2-i-011eacd0817586d31-System": "OK"
+  },
+  "historyAfter": {
+    "staging": [
+      "d-8QRVJPFIN",
+      "d-TK22M3GIN",
+      "d-T6F4B0GIN",
+      "d-K29NB0GIN",
+      "d-6RZOFNFIN",
+      "d-HE7KAR4FN",
+      "d-89VGTN4FN",
+      "d-MNQ83P4FN",
+      "d-10C3WCGEN",
+      "d-Z0UPU9GEN",
+      "d-R07PELSDN",
+      "d-4H2K0ZSDN",
+      "d-WGNF3WSDN",
+      "d-ZY14GVSDN"
+    ],
+    "canary": [
+      "d-TNNZYOJHN"
+    ],
+    "production": [
+      "d-X3R53LJHN"
+    ]
+  },
+  "monitoring": {
+    "events": [
+      {
+        "time": "2026-12-22T15:24:24Z",
+        "id": "c6b6a05a-cf08-70ec-0d48-91ac5273b5c5",
+        "deploymentId": "d-6RZOFNFIN",
+        "deploymentGroup": "staging",
+        "application": "cloudcomputing-r2-demo",
+        "state": "START"
+      },
+      {
+        "time": "2026-12-22T15:25:13Z",
+        "id": "61c65dac-e78c-e0d0-1ad8-2db5bfcff031",
+        "deploymentId": "d-6RZOFNFIN",
+        "deploymentGroup": "staging",
+        "application": "cloudcomputing-r2-demo",
+        "state": "FAILURE"
+      },
+      {
+        "time": "2026-12-22T15:25:14Z",
+        "id": "e33c6dcc-c8ec-cc55-ea99-55ca266c57c0",
+        "deploymentId": "d-K29NB0GIN",
+        "deploymentGroup": "staging",
+        "application": "cloudcomputing-r2-demo",
+        "state": "START"
+      },
+      {
+        "time": "2026-12-22T15:25:21Z",
+        "id": "713feacf-b69a-4eb9-141c-b0366df50ad2",
+        "deploymentId": "d-K29NB0GIN",
+        "deploymentGroup": "staging",
+        "application": "cloudcomputing-r2-demo",
+        "state": "SUCCESS"
+      },
+      {
+        "time": "2026-12-22T15:42:14Z",
+        "id": "d7709205-71a3-ab88-71b0-5ec8518eec1c",
+        "deploymentId": "d-T6F4B0GIN",
+        "deploymentGroup": "staging",
+        "application": "cloudcomputing-r2-demo",
+        "state": "START"
+      },
+      {
+        "time": "2026-12-22T15:42:21Z",
+        "id": "673235e4-c5f4-c4dd-10ae-c074ae1982ca",
+        "deploymentId": "d-T6F4B0GIN",
+        "deploymentGroup": "staging",
+        "application": "cloudcomputing-r2-demo",
+        "state": "SUCCESS"
+      },
+      {
+        "time": "2026-12-22T15:47:50Z",
+        "id": "b002aa2c-aab1-8af8-22c0-3c156c552434",
+        "deploymentId": "d-TK22M3GIN",
+        "deploymentGroup": "staging",
+        "application": "cloudcomputing-r2-demo",
+        "state": "START"
+      },
+      {
+        "time": "2026-12-22T15:48:11Z",
+        "id": "f32ffc2e-3962-b422-b4d7-9d002c18bd85",
+        "deploymentId": "d-TK22M3GIN",
+        "deploymentGroup": "staging",
+        "application": "cloudcomputing-r2-demo",
+        "state": "STOP"
+      },
+      {
+        "time": "2026-12-22T15:48:11Z",
+        "id": "aad9b5e3-45db-9cd9-7882-d492569ddf86",
+        "deploymentId": "d-8QRVJPFIN",
+        "deploymentGroup": "staging",
+        "application": "cloudcomputing-r2-demo",
+        "state": "START"
+      },
+      {
+        "time": "2026-12-22T15:48:13Z",
+        "id": "c95b38d8-f090-3974-5b35-4f2dbf8aa4c7",
+        "deploymentId": "d-8QRVJPFIN",
+        "deploymentGroup": "staging",
+        "application": "cloudcomputing-r2-demo",
+        "state": "FAILURE"
+      }
+    ],
+    "deploymentFailures": [
+      {
+        "Timestamp": "2026-12-22 15:25:00+00:00",
+        "Sum": 1.0,
+        "Unit": "None"
+      },
+      {
+        "Timestamp": "2026-12-22 15:48:00+00:00",
+        "Sum": 1.0,
+        "Unit": "None"
+      }
+    ],
+    "alarmHistory": [
+      {
+        "Timestamp": "2026-12-22 15:41:58.231000+00:00",
+        "AlarmName": "cc-r2-deployment-failures",
+        "HistoryItemType": "StateUpdate",
+        "HistorySummary": "Alarm updated from ALARM to OK",
+        "stateValue": "OK",
+        "stateReason": "Threshold Crossed: no datapoints were received for 1 period and 1 missing datapoint was treated as [NonBreaching]."
+      },
+      {
+        "Timestamp": "2026-12-22 15:26:58.273000+00:00",
+        "AlarmName": "cc-r2-deployment-failures",
+        "HistoryItemType": "Action",
+        "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+      },
+      {
+        "Timestamp": "2026-12-22 15:26:58.225000+00:00",
+        "AlarmName": "cc-r2-deployment-failures",
+        "HistoryItemType": "StateUpdate",
+        "HistorySummary": "Alarm updated from OK to ALARM",
+        "stateValue": "ALARM",
+        "stateReason": "Threshold Crossed: 1 out of the last 1 datapoints [1.0 (22/12/26 15:21:00)] was greater than or equal to the threshold (1.0) (minimum 1 datapoint for OK -> ALARM transition)."
+      },
+      {
+        "Timestamp": "2026-12-22 15:49:29.456000+00:00",
+        "AlarmName": "cc-r2-i-011eacd0817586d31-Instance",
+        "HistoryItemType": "StateUpdate",
+        "HistorySummary": "Alarm updated from ALARM to OK",
+        "stateValue": "OK",
+        "stateReason": "Threshold Crossed: 1 out of the last 1 datapoints [0.0 (22/12/26 15:43:00)] was not greater than or equal to the threshold (1.0) (minimum 1 datapoint for ALARM -> OK transition)."
+      },
+      {
+        "Timestamp": "2026-12-22 15:47:54.610000+00:00",
+        "AlarmName": "cc-r2-i-011eacd0817586d31-Instance",
+        "HistoryItemType": "Action",
+        "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+      },
+      {
+        "Timestamp": "2026-12-22 15:47:54.567000+00:00",
+        "AlarmName": "cc-r2-i-011eacd0817586d31-Instance",
+        "HistoryItemType": "StateUpdate",
+        "HistorySummary": "Alarm updated from OK to ALARM",
+        "stateValue": "ALARM",
+        "stateReason": "Week 3 controlled Staging retry d-TK22M3GIN"
+      },
+      {
+        "Timestamp": "2026-12-22 15:43:26.204000+00:00",
+        "AlarmName": "cc-r2-i-011eacd0817586d31-Instance",
+        "HistoryItemType": "StateUpdate",
+        "HistorySummary": "Alarm updated from ALARM to OK",
+        "stateValue": "OK",
+        "stateReason": "Threshold Crossed: 1 out of the last 1 datapoints [0.0 (22/12/26 15:42:00)] was not greater than or equal to the threshold (1.0) (minimum 1 datapoint for ALARM -> OK transition)."
+      },
+      {
+        "Timestamp": "2026-12-22 15:42:15.711000+00:00",
+        "AlarmName": "cc-r2-i-011eacd0817586d31-Instance",
+        "HistoryItemType": "Action",
+        "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+      },
+      {
+        "Timestamp": "2026-12-22 15:42:15.651000+00:00",
+        "AlarmName": "cc-r2-i-011eacd0817586d31-Instance",
+        "HistoryItemType": "StateUpdate",
+        "HistorySummary": "Alarm updated from OK to ALARM",
+        "stateValue": "ALARM",
+        "stateReason": "Week 3 controlled Staging test d-T6F4B0GIN"
+      }
+    ]
+  },
+  "logsInsights": {
+    "queryId": "ecbda91f-5443-4643-9d1e-60a281c3d14b",
+    "logGroup": "/aws/events/cc-r2-deployments",
+    "results": [
+      {
+        "eventTime": "2026-12-22 15:24:24.000",
+        "deploymentId": "d-6RZOFNFIN",
+        "state": "START",
+        "groupName": "staging"
+      },
+      {
+        "eventTime": "2026-12-22 15:25:13.000",
+        "deploymentId": "d-6RZOFNFIN",
+        "state": "FAILURE",
+        "groupName": "staging"
+      },
+      {
+        "eventTime": "2026-12-22 15:25:14.000",
+        "deploymentId": "d-K29NB0GIN",
+        "state": "START",
+        "groupName": "staging"
+      },
+      {
+        "eventTime": "2026-12-22 15:25:21.000",
+        "deploymentId": "d-K29NB0GIN",
+        "state": "SUCCESS",
+        "groupName": "staging"
+      },
+      {
+        "eventTime": "2026-12-22 15:42:14.000",
+        "deploymentId": "d-T6F4B0GIN",
+        "state": "START",
+        "groupName": "staging"
+      },
+      {
+        "eventTime": "2026-12-22 15:42:21.000",
+        "deploymentId": "d-T6F4B0GIN",
+        "state": "SUCCESS",
+        "groupName": "staging"
+      },
+      {
+        "eventTime": "2026-12-22 15:47:50.000",
+        "deploymentId": "d-TK22M3GIN",
+        "state": "START",
+        "groupName": "staging"
+      },
+      {
+        "eventTime": "2026-12-22 15:48:11.000",
+        "deploymentId": "d-TK22M3GIN",
+        "state": "STOP",
+        "groupName": "staging"
+      },
+      {
+        "eventTime": "2026-12-22 15:48:11.000",
+        "deploymentId": "d-8QRVJPFIN",
+        "state": "START",
+        "groupName": "staging"
+      },
+      {
+        "eventTime": "2026-12-22 15:48:13.000",
+        "deploymentId": "d-8QRVJPFIN",
+        "state": "FAILURE",
+        "groupName": "staging"
+      }
+    ]
+  },
+  "shutdown": {
+    "instanceStates": {
+      "i-011eacd0817586d31": "stopped",
+      "i-0398e84f3cf67d151": "stopped",
+      "i-0a78bb03ea8b5f887": "stopped",
+      "i-08e27b4d0dc7daee2": "stopped",
+      "i-0593ce6472b2a703d": "stopped"
+    },
+    "checkedAt": "2026-12-22 22:50:58.232547+07:00"
+  }
+}

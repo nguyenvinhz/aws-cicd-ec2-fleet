@@ -1,0 +1,649 @@
+{
+  "accountId": "471112951492",
+  "region": "us-east-1",
+  "application": "cloudcomputing-r2-demo",
+  "startedAt": "2026-12-22 22:24:15.082186+07:00",
+  "scriptSHA256": "c6f3c028f1a662a186a53623ad6dc91099d0b257630c1f35f9f4aaae86c3f97c",
+  "tests": {
+    "before-install": {
+      "account": "471112951492",
+      "region": "us-east-1",
+      "start": "2026-12-22 22:24:16.585389+07:00",
+      "mode": "before-install",
+      "historyBefore": {
+        "staging": [
+          "d-HE7KAR4FN",
+          "d-89VGTN4FN",
+          "d-MNQ83P4FN",
+          "d-10C3WCGEN",
+          "d-Z0UPU9GEN",
+          "d-R07PELSDN",
+          "d-4H2K0ZSDN",
+          "d-WGNF3WSDN",
+          "d-ZY14GVSDN"
+        ],
+        "canary": [
+          "d-TNNZYOJHN"
+        ],
+        "production": [
+          "d-X3R53LJHN"
+        ]
+      },
+      "sourceCommit": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+      "baseline": "d-HE7KAR4FN",
+      "baselineSHA256": "07c6f87c821c27f65db1e9669e04197dfa0c63f3a21c9c7b9534509aee28fffb",
+      "before": {
+        "commandId": "f9e2080b-6be8-4af2-808a-6f1f71ec147d",
+        "instance": "i-011eacd0817586d31",
+        "httpStatus": 200,
+        "body": {
+          "status": "ok",
+          "version": "week2-good-2"
+        }
+      },
+      "testSHA256": "a19144606fa8b4af6d921f7b7dd1b9402f64439940b1954af72c06496a44bdca",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "staging-tests/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/20261222T222416-exit42.zip",
+          "bundleType": "zip",
+          "eTag": "40731aebede4676a6aac91b96f2ae8cd"
+        }
+      },
+      "deploymentId": "d-6RZOFNFIN",
+      "test": {
+        "applicationName": "cloudcomputing-r2-demo",
+        "deploymentId": "d-6RZOFNFIN",
+        "deploymentGroupName": "staging",
+        "status": "Failed",
+        "revision": {
+          "revisionType": "S3",
+          "s3Location": {
+            "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+            "key": "staging-tests/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/20261222T222416-exit42.zip",
+            "bundleType": "zip",
+            "eTag": "40731aebede4676a6aac91b96f2ae8cd"
+          }
+        },
+        "creator": "user",
+        "createTime": "2026-12-22 15:24:23.796000+00:00",
+        "completeTime": "2026-12-22 15:25:13.653000+00:00",
+        "errorInformation": {
+          "code": "HEALTH_CONSTRAINTS",
+          "message": "The overall deployment failed because too many individual instances failed deployment, too few healthy instances are available for deployment, or some instances in your deployment group are experiencing problems."
+        },
+        "rollbackInfo": {
+          "rollbackDeploymentId": "d-K29NB0GIN",
+          "rollbackMessage": "Deployment d-6RZOFNFIN terminated. Automatic rollback is triggered with a DeploymentId d-K29NB0GIN."
+        },
+        "deploymentOverview": {
+          "Pending": 0,
+          "InProgress": 0,
+          "Succeeded": 0,
+          "Failed": 1,
+          "Skipped": 0,
+          "Ready": 0
+        },
+        "instanceSummary": {
+          "deploymentId": "d-6RZOFNFIN",
+          "instanceId": "arn:aws:ec2:us-east-1:471112951492:instance/i-011eacd0817586d31",
+          "status": "Failed",
+          "lastUpdatedAt": "2026-12-22 15:25:13.140000+00:00",
+          "lifecycleEvents": [
+            {
+              "lifecycleEventName": "ApplicationStop",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:24:40.057000+00:00",
+              "endTime": "2026-12-22 15:24:40.102000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "DownloadBundle",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded: BundleSource=downloaded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:25:09.945000+00:00",
+              "endTime": "2026-12-22 15:25:10.092000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "BeforeInstall",
+              "diagnostics": {
+                "errorCode": "ScriptFailed",
+                "scriptName": "scripts/predeploy-test.sh",
+                "message": "Script at specified location: scripts/predeploy-test.sh run as user root failed with exit code 42",
+                "logTail": "2026-12-22 15:25:10 LifecycleEvent - BeforeInstall\n2026-12-22 15:25:10 Script - scripts/predeploy-test.sh\n2026-12-22 15:25:10 [stdout][predeploy] deployment=d-6RZOFNFIN group=staging\n2026-12-22 15:25:10 [stdout]/usr/bin/python3\n2026-12-22 15:25:10 [stdout]/usr/bin/curl\n2026-12-22 15:25:10 [stdout][predeploy] config valid version=week2-good-2\n2026-12-22 15:25:10 [stderr]test_healthy (test_app.AppTests) ... 127.0.0.1 - - [22/Dec/2026 15:25:10] \"GET /health HTTP/1.1\" 200 -\n2026-12-22 15:25:11 [stderr]ok\n2026-12-22 15:25:11 [stderr]test_unhealthy_is_503 (test_app.AppTests) ... 127.0.0.1 - - [22/Dec/2026 15:25:11] \"GET /health HTTP/1.1\" 503 -\n2026-12-22 15:25:11 [stderr]ok\n2026-12-22 15:25:11 [stderr]test_unknown_path (test_app.AppTests) ... 127.0.0.1 - - [22/Dec/2026 15:25:11] \"GET /missing HTTP/1.1\" 404 -\n2026-12-22 15:25:12 [stderr]ok\n2026-12-22 15:25:12 [stderr]test_version (test_app.AppTests) ... 127.0.0.1 - - [22/Dec/2026 15:25:12] \"GET / HTTP/1.1\" 200 -\n2026-12-22 15:25:12 [stderr]ok\n2026-12-22 15:25:12 [stderr]\n2026-12-22 15:25:12 [stderr]----------------------------------------------------------------------\n2026-12-22 15:25:12 [stderr]Ran 4 tests in 2.012s\n2026-12-22 15:25:12 [stderr]\n2026-12-22 15:25:12 [stderr]OK\n2026-12-22 15:25:12 [stderr][predeploy] FAIL line=31 exit=42\n"
+              },
+              "startTime": "2026-12-22 15:25:10.163000+00:00",
+              "endTime": "2026-12-22 15:25:13.002000+00:00",
+              "status": "Failed"
+            },
+            {
+              "lifecycleEventName": "Install",
+              "status": "Skipped"
+            },
+            {
+              "lifecycleEventName": "AfterInstall",
+              "status": "Skipped"
+            },
+            {
+              "lifecycleEventName": "ApplicationStart",
+              "status": "Skipped"
+            },
+            {
+              "lifecycleEventName": "ValidateService",
+              "status": "Skipped"
+            }
+          ]
+        }
+      },
+      "rollback": {
+        "applicationName": "cloudcomputing-r2-demo",
+        "deploymentId": "d-K29NB0GIN",
+        "deploymentGroupName": "staging",
+        "status": "Succeeded",
+        "revision": {
+          "revisionType": "S3",
+          "s3Location": {
+            "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+            "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+            "bundleType": "zip"
+          }
+        },
+        "creator": "codeDeployRollback",
+        "createTime": "2026-12-22 15:25:14.133000+00:00",
+        "completeTime": "2026-12-22 15:25:21.340000+00:00",
+        "rollbackInfo": {
+          "rollbackTriggeringDeploymentId": "d-6RZOFNFIN",
+          "rollbackMessage": "Deployment d-K29NB0GIN is triggered to roll back deployment d-6RZOFNFIN."
+        },
+        "deploymentOverview": {
+          "Pending": 0,
+          "InProgress": 0,
+          "Succeeded": 1,
+          "Failed": 0,
+          "Skipped": 0,
+          "Ready": 0
+        },
+        "instanceSummary": {
+          "deploymentId": "d-K29NB0GIN",
+          "instanceId": "arn:aws:ec2:us-east-1:471112951492:instance/i-011eacd0817586d31",
+          "status": "Succeeded",
+          "lastUpdatedAt": "2026-12-22 15:25:20.952000+00:00",
+          "lifecycleEvents": [
+            {
+              "lifecycleEventName": "ApplicationStop",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:25:16.310000+00:00",
+              "endTime": "2026-12-22 15:25:16.352000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "DownloadBundle",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded: BundleSource=downloaded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:25:16.422000+00:00",
+              "endTime": "2026-12-22 15:25:16.829000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "BeforeInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:25:16.880000+00:00",
+              "endTime": "2026-12-22 15:25:19.329000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "Install",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:25:19.403000+00:00",
+              "endTime": "2026-12-22 15:25:19.446000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "AfterInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:25:19.521000+00:00",
+              "endTime": "2026-12-22 15:25:19.917000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ApplicationStart",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:25:19.963000+00:00",
+              "endTime": "2026-12-22 15:25:20.374000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ValidateService",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:25:20.458000+00:00",
+              "endTime": "2026-12-22 15:25:20.568000+00:00",
+              "status": "Succeeded"
+            }
+          ]
+        }
+      },
+      "after": {
+        "commandId": "a9d50fac-abc5-4ae4-92ec-68d9a4870ed9",
+        "instance": "i-011eacd0817586d31",
+        "httpStatus": 200,
+        "body": {
+          "status": "ok",
+          "version": "week2-good-2"
+        }
+      },
+      "historyAfter": {
+        "staging": [
+          "d-K29NB0GIN",
+          "d-6RZOFNFIN",
+          "d-HE7KAR4FN",
+          "d-89VGTN4FN",
+          "d-MNQ83P4FN",
+          "d-10C3WCGEN",
+          "d-Z0UPU9GEN",
+          "d-R07PELSDN",
+          "d-4H2K0ZSDN",
+          "d-WGNF3WSDN",
+          "d-ZY14GVSDN"
+        ],
+        "canary": [
+          "d-TNNZYOJHN"
+        ],
+        "production": [
+          "d-X3R53LJHN"
+        ]
+      },
+      "mainAfter": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+      "monitoring": {
+        "events": [
+          {
+            "time": "2026-12-22T15:24:24Z",
+            "id": "c6b6a05a-cf08-70ec-0d48-91ac5273b5c5",
+            "deploymentId": "d-6RZOFNFIN",
+            "deploymentGroup": "staging",
+            "application": "cloudcomputing-r2-demo",
+            "state": "START"
+          },
+          {
+            "time": "2026-12-22T15:25:13Z",
+            "id": "61c65dac-e78c-e0d0-1ad8-2db5bfcff031",
+            "deploymentId": "d-6RZOFNFIN",
+            "deploymentGroup": "staging",
+            "application": "cloudcomputing-r2-demo",
+            "state": "FAILURE"
+          },
+          {
+            "time": "2026-12-22T15:25:14Z",
+            "id": "e33c6dcc-c8ec-cc55-ea99-55ca266c57c0",
+            "deploymentId": "d-K29NB0GIN",
+            "deploymentGroup": "staging",
+            "application": "cloudcomputing-r2-demo",
+            "state": "START"
+          },
+          {
+            "time": "2026-12-22T15:25:21Z",
+            "id": "713feacf-b69a-4eb9-141c-b0366df50ad2",
+            "deploymentId": "d-K29NB0GIN",
+            "deploymentGroup": "staging",
+            "application": "cloudcomputing-r2-demo",
+            "state": "SUCCESS"
+          }
+        ],
+        "deploymentFailures": [
+          {
+            "Timestamp": "2026-12-22 15:25:00+00:00",
+            "Sum": 1.0,
+            "Unit": "None"
+          }
+        ],
+        "alarmHistory": [
+          {
+            "Timestamp": "2026-12-22 15:26:58.273000+00:00",
+            "AlarmName": "cc-r2-deployment-failures",
+            "HistoryItemType": "Action",
+            "HistorySummary": "Successfully executed action arn:aws:sns:us-east-1:471112951492:cc-r2-alerts"
+          },
+          {
+            "Timestamp": "2026-12-22 15:26:58.225000+00:00",
+            "AlarmName": "cc-r2-deployment-failures",
+            "HistoryItemType": "StateUpdate",
+            "HistorySummary": "Alarm updated from OK to ALARM",
+            "stateValue": "ALARM",
+            "stateReason": "Threshold Crossed: 1 out of the last 1 datapoints [1.0 (22/12/26 15:21:00)] was greater than or equal to the threshold (1.0) (minimum 1 datapoint for OK -> ALARM transition)."
+          }
+        ]
+      },
+      "verified": true,
+      "checkedAt": "2026-12-22 22:27:03.897953+07:00"
+    },
+    "alarm": {
+      "account": "471112951492",
+      "region": "us-east-1",
+      "start": "2026-12-22 22:42:07.340961+07:00",
+      "mode": "alarm",
+      "historyBefore": {
+        "staging": [
+          "d-K29NB0GIN",
+          "d-6RZOFNFIN",
+          "d-HE7KAR4FN",
+          "d-89VGTN4FN",
+          "d-MNQ83P4FN",
+          "d-10C3WCGEN",
+          "d-Z0UPU9GEN",
+          "d-R07PELSDN",
+          "d-4H2K0ZSDN",
+          "d-WGNF3WSDN",
+          "d-ZY14GVSDN"
+        ],
+        "canary": [
+          "d-TNNZYOJHN"
+        ],
+        "production": [
+          "d-X3R53LJHN"
+        ]
+      },
+      "sourceCommit": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+      "baseline": "d-K29NB0GIN",
+      "baselineSHA256": "07c6f87c821c27f65db1e9669e04197dfa0c63f3a21c9c7b9534509aee28fffb",
+      "before": {
+        "commandId": "e95eca68-7a6b-4558-b0b7-cd24231c4cec",
+        "instance": "i-011eacd0817586d31",
+        "httpStatus": 200,
+        "body": {
+          "status": "ok",
+          "version": "week2-good-2"
+        }
+      },
+      "testSHA256": "07c6f87c821c27f65db1e9669e04197dfa0c63f3a21c9c7b9534509aee28fffb",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+          "bundleType": "zip",
+          "eTag": "b139425d1c1aa870f5bf60cb4ac87ede"
+        }
+      },
+      "deploymentId": "d-T6F4B0GIN",
+      "simulatedAlarm": "cc-r2-i-011eacd0817586d31-Instance",
+      "test": {
+        "applicationName": "cloudcomputing-r2-demo",
+        "deploymentId": "d-T6F4B0GIN",
+        "deploymentGroupName": "staging",
+        "status": "Succeeded",
+        "revision": {
+          "revisionType": "S3",
+          "s3Location": {
+            "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+            "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+            "bundleType": "zip",
+            "eTag": "b139425d1c1aa870f5bf60cb4ac87ede"
+          }
+        },
+        "creator": "user",
+        "createTime": "2026-12-22 15:42:14.330000+00:00",
+        "completeTime": "2026-12-22 15:42:21.689000+00:00",
+        "deploymentOverview": {
+          "Pending": 0,
+          "InProgress": 0,
+          "Succeeded": 1,
+          "Failed": 0,
+          "Skipped": 0,
+          "Ready": 0
+        },
+        "instanceSummary": {
+          "deploymentId": "d-T6F4B0GIN",
+          "instanceId": "arn:aws:ec2:us-east-1:471112951492:instance/i-011eacd0817586d31",
+          "status": "Succeeded",
+          "lastUpdatedAt": "2026-12-22 15:42:21.258000+00:00",
+          "lifecycleEvents": [
+            {
+              "lifecycleEventName": "ApplicationStop",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:42:16.628000+00:00",
+              "endTime": "2026-12-22 15:42:16.695000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "DownloadBundle",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded: BundleSource=downloaded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:42:16.753000+00:00",
+              "endTime": "2026-12-22 15:42:16.828000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "BeforeInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:42:16.916000+00:00",
+              "endTime": "2026-12-22 15:42:19.602000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "Install",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:42:19.644000+00:00",
+              "endTime": "2026-12-22 15:42:19.725000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "AfterInstall",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:42:19.781000+00:00",
+              "endTime": "2026-12-22 15:42:20.143000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ApplicationStart",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:42:20.221000+00:00",
+              "endTime": "2026-12-22 15:42:20.691000+00:00",
+              "status": "Succeeded"
+            },
+            {
+              "lifecycleEventName": "ValidateService",
+              "diagnostics": {
+                "errorCode": "Success",
+                "scriptName": "",
+                "message": "Succeeded",
+                "logTail": ""
+              },
+              "startTime": "2026-12-22 15:42:20.735000+00:00",
+              "endTime": "2026-12-22 15:42:20.911000+00:00",
+              "status": "Succeeded"
+            }
+          ]
+        }
+      },
+      "after": {
+        "commandId": "36c8ace8-5fdf-478d-90b5-c9b6f71db952",
+        "instance": "i-011eacd0817586d31",
+        "httpStatus": 200,
+        "body": {
+          "status": "ok",
+          "version": "week2-good-2"
+        }
+      },
+      "historyAfter": {
+        "staging": [
+          "d-T6F4B0GIN",
+          "d-K29NB0GIN",
+          "d-6RZOFNFIN",
+          "d-HE7KAR4FN",
+          "d-89VGTN4FN",
+          "d-MNQ83P4FN",
+          "d-10C3WCGEN",
+          "d-Z0UPU9GEN",
+          "d-R07PELSDN",
+          "d-4H2K0ZSDN",
+          "d-WGNF3WSDN",
+          "d-ZY14GVSDN"
+        ],
+        "canary": [
+          "d-TNNZYOJHN"
+        ],
+        "production": [
+          "d-X3R53LJHN"
+        ]
+      },
+      "mainAfter": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+      "checkedAt": "2026-12-22 22:42:31.429288+07:00"
+    }
+  },
+  "initialFleet": {
+    "i-011eacd0817586d31": "running",
+    "i-0398e84f3cf67d151": "stopped",
+    "i-0a78bb03ea8b5f887": "stopped",
+    "i-08e27b4d0dc7daee2": "stopped",
+    "i-0593ce6472b2a703d": "stopped"
+  },
+  "historyBefore": {
+    "staging": [
+      "d-HE7KAR4FN",
+      "d-89VGTN4FN",
+      "d-MNQ83P4FN",
+      "d-10C3WCGEN",
+      "d-Z0UPU9GEN",
+      "d-R07PELSDN",
+      "d-4H2K0ZSDN",
+      "d-WGNF3WSDN",
+      "d-ZY14GVSDN"
+    ],
+    "canary": [
+      "d-TNNZYOJHN"
+    ],
+    "production": [
+      "d-X3R53LJHN"
+    ]
+  },
+  "isolatedFleet": {
+    "i-011eacd0817586d31": "running",
+    "i-0398e84f3cf67d151": "stopped",
+    "i-0a78bb03ea8b5f887": "stopped",
+    "i-08e27b4d0dc7daee2": "stopped",
+    "i-0593ce6472b2a703d": "stopped"
+  },
+  "alarmsBefore": {
+    "cc-r2-deployment-failures": "OK",
+    "cc-r2-i-011eacd0817586d31-Instance": "OK",
+    "cc-r2-i-011eacd0817586d31-System": "OK"
+  },
+  "alarmsBetween": {
+    "cc-r2-deployment-failures": "OK",
+    "cc-r2-i-011eacd0817586d31-Instance": "OK",
+    "cc-r2-i-011eacd0817586d31-System": "OK"
+  },
+  "errors": [
+    {
+      "phase": "alarm",
+      "reason": "Alarm stop not verified"
+    }
+  ],
+  "shutdown": {
+    "requestedAt": "2026-12-22 22:42:31.438762+07:00",
+    "instanceStates": {
+      "i-011eacd0817586d31": "stopped",
+      "i-0398e84f3cf67d151": "stopped",
+      "i-0a78bb03ea8b5f887": "stopped",
+      "i-08e27b4d0dc7daee2": "stopped",
+      "i-0593ce6472b2a703d": "stopped"
+    },
+    "checkedAt": "2026-12-22 22:43:53.950548+07:00"
+  },
+  "historyAfter": {
+    "staging": [
+      "d-T6F4B0GIN",
+      "d-K29NB0GIN",
+      "d-6RZOFNFIN",
+      "d-HE7KAR4FN",
+      "d-89VGTN4FN",
+      "d-MNQ83P4FN",
+      "d-10C3WCGEN",
+      "d-Z0UPU9GEN",
+      "d-R07PELSDN",
+      "d-4H2K0ZSDN",
+      "d-WGNF3WSDN",
+      "d-ZY14GVSDN"
+    ],
+    "canary": [
+      "d-TNNZYOJHN"
+    ],
+    "production": [
+      "d-X3R53LJHN"
+    ]
+  },
+  "finishedAt": "2026-12-22 22:43:54.217979+07:00"
+}

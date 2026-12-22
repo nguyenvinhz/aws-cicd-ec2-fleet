@@ -126,7 +126,11 @@ SHA-256 cần khớp `07c6f87c821c27f65db1e9669e04197dfa0c63f3a21c9c7b9534509aee
 
 ### Thử lỗi BeforeInstall
 
-Chỉ bật Staging. Lưu lịch sử của ba nhóm trước khi thử. Chạy lại khối này với `PHASE=after` sau khi rollback kết thúc.
+**Chạy cả hai phép thử ngày 22/12.** Tải [verify-staging.py](../learner/verify-staging.py) lên CloudShell rồi chạy `python3 -u verify-staging.py day22`. Bản sao đặt tên `lab22.py` dùng cùng tham số `day22`. Chế độ này yêu cầu lịch sử còn đúng 9 lượt Staging, 1 Canary và 1 Production như [ngày 21/12](../docs/bang-chung/tuan-3/baseline-2026-12-21.json). Script giữ một máy Staging để thử, chờ alarm về `OK` giữa hai lần và dừng 5 EC2 của dự án khi các nhóm không còn triển khai.
+
+Chụp dashboard `cc-r2-week3` khi thấy `Capture`, kiểm tra thư SNS và tải `staging-2026-12-22.json` khi thấy `Download`. Đối chiếu `tests`, `logsInsights`, `shutdown.instanceStates` và mục `errors` nếu có. Nếu dùng chế độ này, bỏ qua các lệnh tạo deployment riêng dưới đây.
+
+**Chạy từng bước.** Chỉ bật Staging. Lưu lịch sử của ba nhóm trước khi thử. Chạy lại khối này với `PHASE=after` sau khi rollback kết thúc.
 
 ```bash
 PHASE=before
@@ -136,6 +140,17 @@ for group in staging canary production; do
 done
 ```
 
+**Thử trên bản sao ZIP, giữ nguyên `main`.** Tải [verify-staging.py](../learner/verify-staging.py) vào CloudShell bằng **Actions → Upload file**. Chờ Staging qua status checks và hai alarm EC2 của Staging về `OK`. Chạy lần lượt hai lệnh sau, chỉ chạy lệnh thứ hai khi thấy `Staging ready`.
+
+```bash
+python3 -B verify-staging.py check
+python3 -B verify-staging.py before-install
+```
+
+Script kiểm tra SHA-256 của ZIP ngày 17/12, chỉ đổi `preinstall_fail` trong bản sao rồi tạo một deployment trên Staging. Tải file `staging-*-before-install.json` về thư mục bằng chứng. Kiểm tra thư SNS riêng. Nếu đã có deployment ID mà script dừng giữa chừng, tra ID đó trong CodeDeploy trước khi chạy lại.
+
+**Nếu thử qua CodeCommit**, làm bước 1 thay cho lệnh `before-install`. Dùng bước 2–4 để đối chiếu kết quả của cả hai cách. Bước 5 chỉ áp dụng khi đã push bản lỗi.
+
 1. Trong `app/config.json` của clone CodeCommit, đặt `preinstall_fail=true` và giữ `healthy=true`. Kiểm tra [mã thoát 42 như Tuần 2](Tuan-2.md#8-tình-huống-b--gate-lỗi-trước-cài-đặt), rồi commit và push theo luồng đã chọn ở mục 1. Bỏ qua lệnh `publish_staging` để tránh triển khai trùng.
 2. Xác nhận Staging `Failed` tại `BeforeInstall` và bỏ qua `Install`. Lấy ID khôi phục ở `rollbackInfo.rollbackDeploymentId` nếu có. Khi rollback hoàn tất, kiểm tra `/health` và phiên bản cũ.
 3. So sánh lịch sử trước và sau. Canary và Production phải giữ nguyên danh sách ID. Nếu dùng CodePipeline, kiểm tra execution dừng trước bước duyệt đầu tiên.
@@ -143,6 +158,8 @@ done
 5. Hoàn tác commit gây lỗi bằng `git revert --no-edit <SHA-bản-lỗi>`, chạy `bash scripts/predeploy-test.sh` và push bản sửa. Nếu tạo deployment mới, lưu ID và dừng tại bước duyệt đầu.
 
 ### Thử dừng deployment bằng alarm
+
+Sau khi rollback thành công và alarm lỗi triển khai về `OK`, dùng `python3 -B verify-staging.py alarm` trên CloudShell hoặc thực hiện thủ công như dưới đây. Chỉ chọn một cách. Lệnh này tạo một deployment riêng với ZIP tốt và mô phỏng alarm EC2 của Staging.
 
 Chọn alarm EC2 của **Staging** đang `OK`, đã gắn với group và chỉ có action gửi SNS. Nếu Lab cho phép mô phỏng, triển khai lại bản tốt lên Staging. Khi deployment ở `InProgress`, chạy lệnh sau với đúng tên alarm.
 
@@ -155,6 +172,10 @@ aws cloudwatch describe-alarm-history --alarm-name "$ALARM" \
 ```
 
 Kiểm tra lý do dừng, ID rollback, `/health` và trạng thái alarm sau khi về `OK`. [SetAlarmState](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_SetAlarmState.html) có thể chỉ có hiệu lực vài giây. Chỉ kết luận CodeDeploy đã dừng khi có trạng thái `Stopped` và lý do tương ứng.
+
+Nếu deployment đã `Succeeded` trước khi CodeDeploy dừng được, giữ nguyên log của lần đó. [Script thử lại ngày 22/12](../learner/retry-staging-alarm.py) chỉ dùng khi lượt gần nhất là `d-T6F4B0GIN`, có log `staging-2026-12-22.json` cùng script gốc và chỉ Staging đang chạy. Chạy `python3 -u retry-staging-alarm.py` trong CloudShell. Bản sao ZIP thêm 90 giây chờ cuối `BeforeInstall`, giữ nguyên ứng dụng. Script mô phỏng alarm tối đa hai lần khi deployment đang chạy rồi lưu `alarm-2026-12-22.json`.
+
+Hai script trả mã thoát khác 0 nếu chưa xác nhận được cả `Stopped` và rollback `Succeeded`. Ngày 22/12, lần đầu chạy xong trước khi bị dừng. Lần hai bị dừng trước khi cài và rollback báo `NO_INSTANCES`. Đọc [kết quả từng lượt](../docs/bang-chung/tuan-3/ket-qua.md#kiểm-tra-staging-ngày-22122026) trước khi quyết định thử lại.
 
 ## 5. Cấu hình Application Load Balancer
 
@@ -269,8 +290,9 @@ Lưu log, ảnh và CSV vào `docs/bang-chung/tuan-3/`. Lập bảng `ket-qua.md
 - [x] Cấu hình EventBridge, CloudWatch Logs và alarm `DeploymentFailures`. Kiểm tra rule và bộ lọc với 5 mẫu sự kiện.
 - [x] Xác nhận đăng ký email SNS `cc-r2-alerts`. [Dashboard ngày 20/12](../docs/bang-chung/tuan-3/monitoring-2026-12-20.jpg) hiển thị 11/11 alarm `OK` trước khi dừng cả 5 EC2. [Log AWS](../docs/bang-chung/tuan-3/monitoring-2026-12-20.json)
 - [x] Triển khai bản nền `week2-good-2` lên Canary (`d-TNNZYOJHN`) và Production (`d-X3R53LJHN`). Cả 5 EC2 trả HTTP 200 đúng phiên bản tại `/health`. [Ảnh và log ngày 21/12](../docs/bang-chung/tuan-3/ket-qua.md)
-- [ ] Có ID Staging lỗi, log rollback và lịch sử xác nhận Canary, Production không chạy bản lỗi.
-- [ ] Đối chiếu deployment ID lỗi với sự kiện `FAILURE`, ảnh dashboard, lịch sử alarm và thư cảnh báo SNS đã che thông tin cá nhân.
+- [x] Staging chặn `d-6RZOFNFIN` tại `BeforeInstall` với mã 42. Rollback `d-K29NB0GIN` thành công, Canary và Production giữ nguyên lịch sử. [Ảnh](../docs/bang-chung/tuan-3/staging-2026-12-22.jpg) · [Log](../docs/bang-chung/tuan-3/staging-2026-12-22.json)
+- [x] Đối chiếu `FAILURE` của `d-6RZOFNFIN` với `DeploymentFailures = 1`, [dashboard](../docs/bang-chung/tuan-3/dashboard-2026-12-22.jpg) và [thư SNS](../docs/bang-chung/tuan-3/sns-2026-12-22.jpg) lúc 22:26:58 ngày 22/12.
+- [x] Mô phỏng alarm EC2. CodeDeploy dừng `d-TK22M3GIN` với `ALARM_ACTIVE`. Rollback `d-8QRVJPFIN` báo `Failed / NO_INSTANCES`, bản tốt vẫn trả HTTP 200. [Ảnh](../docs/bang-chung/tuan-3/alarm-2026-12-22.jpg) · [Thư SNS](../docs/bang-chung/tuan-3/sns-alarm-2026-12-22.jpg) · [Log và trạng thái 5 máy đã dừng](../docs/bang-chung/tuan-3/alarm-2026-12-22.json)
 - [ ] Có hai quyết định duyệt cho bản mới, gồm duyệt sau Staging và duyệt sau khi đo lưu lượng Canary. Cả ba nhóm dùng cùng một ZIP.
 - [ ] Có ảnh ALB 0/100 → 10/90 → 0/100 và số phản hồi theo phiên bản.
 - [ ] Đã lưu log, kiểm tra tài nguyên cuối buổi và ghi commit cho từng ngày làm việc.
