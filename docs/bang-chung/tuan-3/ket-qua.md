@@ -44,3 +44,32 @@ Codex thực hiện qua CloudShell theo yêu cầu của Nguyễn Quang Vinh. Th
 **Dừng bằng alarm EC2.** Sau lần thử trên ZIP gốc `1797518652356050071.zip`, [script thử lại](../../../learner/retry-staging-alarm.py) thêm lệnh chờ 90 giây ở cuối `BeforeInstall` trong bản sao `20261222T224612-alarm.zip`. Lúc 22:47:54, script mô phỏng alarm `Instance` của Staging. CodeDeploy dừng trước khi chạy hook. Bản `week2-good-2` vẫn trả HTTP 200. Alarm EC2 tự về `OK` lúc 22:49:29. [Log lần hai](alarm-2026-12-22.json) ghi riêng lỗi rollback lúc 22:48 và 10 sự kiện Logs Insights của 5 deployment.
 
 **Cuối buổi.** Staging tăng từ 9 lên 14 lượt. Canary và Production vẫn chỉ có `d-TNNZYOJHN` và `d-X3R53LJHN`. Cả 5 EC2 đã `stopped` lúc 22:50:58 theo `shutdown.instanceStates` trong log lần hai.
+
+## Chia lưu lượng ngày 23/12/2026
+
+Cả ba nhóm dùng commit CodeCommit `ab159a5a8c23e4430882e4d69401802f49abb18c` và cùng gói `1797987911332341325.zip`. SHA-256 khớp giữa log của [watcher](../../../learner/watch-staging.py) và bản tải lại từ S3 trước mỗi lần duyệt.
+
+```text
+0a848bd994b34fc701873bd1416af1a2dbcc03898b164a69b72dd305115541ef
+```
+
+| Nhóm | Deployment ID | Kết quả | Rollback | Ảnh ALB · Canary/Production | Log |
+|---|---|---|---|---|---|
+| Staging | `d-CZATGAPIN` | Succeeded · 1/1 | — | [0/100 trước khi chia](alb-before-2026-12-23.jpg) | [JSON](alb-2026-12-23.json) |
+| Canary | `d-FE01T5PIN` | Succeeded · 2/2 | — | [10/90 khi đo](alb-canary-2026-12-23.jpg) | [JSON](alb-2026-12-23.json) |
+| Production | `d-NKY372QIN` | Succeeded · 2/2 | — | [0/100 sau khi cập nhật](alb-after-2026-12-23.jpg) | [JSON](alb-2026-12-23.json) |
+
+### Hai lần duyệt
+
+Codex thực hiện từng lần duyệt qua CloudShell theo yêu cầu của Nguyễn Quang Vinh. Thời gian theo UTC+7. Tại cả hai thời điểm, cả 4 target đều `healthy` và 11/11 alarm đều `OK`.
+
+| Giờ | Quyết định | Căn cứ |
+|---|---|---|
+| 08:06:28 | Staging → Canary | `d-CZATGAPIN` qua các hook, 4/4 bài test đạt. Staging trả HTTP 200 với `week3-good-1`. Canary vẫn nhận 0%. |
+| 08:15:22 | Canary → Production | Cả hai máy của `d-FE01T5PIN` chạy bản mới. Mẫu đo có cả hai phiên bản, không có lỗi. Bản Production trước khi duyệt là `d-X3R53LJHN`. |
+
+**Đo qua ALB.** Lần đầu gọi `/health` gặp lỗi phân giải DNS. Khi thử lại, ALB trả HTTP 200 với `week2-good-2` trước khi chia lưu lượng. Từ 08:09:49 đến 08:15:01, CloudShell gửi [300 yêu cầu](canary-2026-12-23.csv) trong 311,558 giây. Cả 300 đều trả HTTP 200 và `status=ok`. Với trọng số 10/90 và stickiness tắt, Canary trả `week3-good-1` 37 lần (12,33%), Production trả `week2-good-2` 263 lần (87,67%). Trọng số là tỷ lệ phân phối dự kiến nên số phản hồi có thể lệch trong một mẫu hữu hạn.
+
+**Sau khi triển khai.** Cả 5 máy trả HTTP 200 với `week3-good-1`. Rule của ALB xác nhận Canary 0%, Production 100%. [Log AWS](alb-2026-12-23.json) lưu từng hook, 31 lần kiểm tra target và alarm, hai lần duyệt và các sự kiện `START`, `SUCCESS` của cả ba deployment.
+
+**Cuối buổi.** CodeDeploy vẫn lưu tên target group sau khi tắt điều phối nên cần đặt `targetGroupInfoList` về danh sách rỗng. Lần xóa đầu báo `ResourceInUse`, lần thử lại thành công sau khi AWS giải phóng listener. Đã gỡ tích hợp ALB khỏi hai nhóm CodeDeploy, xóa ALB, hai target group và hai security group tạm. Cả 5 EC2 chỉ còn nhóm bảo mật gốc và đều `stopped` lúc 08:21:11 theo `shutdown.time`. EBS (50 GiB), ZIP trên S3 và log CloudWatch vẫn được giữ, có thể phát sinh phí lưu trữ.

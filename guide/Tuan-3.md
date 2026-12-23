@@ -179,6 +179,8 @@ Hai script trả mã thoát khác 0 nếu chưa xác nhận được cả `Stopp
 
 ## 5. Cấu hình Application Load Balancer
 
+Trong buổi 23/12, CloudShell là máy đo. [alb23.py](../learner/alb23.py) kiểm tra bản nền, tạo ALB và dọn tài nguyên. [release23.py](../learner/release23.py) kiểm tra ZIP, thu log và đo 300 yêu cầu thay cho đoạn PowerShell ở mục 6. Hai lệnh `canary` và `production` cần được chạy riêng sau khi duyệt từng bước. Các script này dùng ID và lịch sử của Lab đầu buổi 23/12.
+
 Bật cả 5 máy và kiểm tra bản nền. Dùng VPC `vpc-053560c848e1971c3` của Tuần 1.
 
 | Thành phần | Cấu hình |
@@ -293,6 +295,6 @@ Lưu log, ảnh và CSV vào `docs/bang-chung/tuan-3/`. Lập bảng `ket-qua.md
 - [x] Staging chặn `d-6RZOFNFIN` tại `BeforeInstall` với mã 42. Rollback `d-K29NB0GIN` thành công, Canary và Production giữ nguyên lịch sử. [Ảnh](../docs/bang-chung/tuan-3/staging-2026-12-22.jpg) · [Log](../docs/bang-chung/tuan-3/staging-2026-12-22.json)
 - [x] Đối chiếu `FAILURE` của `d-6RZOFNFIN` với `DeploymentFailures = 1`, [dashboard](../docs/bang-chung/tuan-3/dashboard-2026-12-22.jpg) và [thư SNS](../docs/bang-chung/tuan-3/sns-2026-12-22.jpg) lúc 22:26:58 ngày 22/12.
 - [x] Mô phỏng alarm EC2. CodeDeploy dừng `d-TK22M3GIN` với `ALARM_ACTIVE`. Rollback `d-8QRVJPFIN` báo `Failed / NO_INSTANCES`, bản tốt vẫn trả HTTP 200. [Ảnh](../docs/bang-chung/tuan-3/alarm-2026-12-22.jpg) · [Thư SNS](../docs/bang-chung/tuan-3/sns-alarm-2026-12-22.jpg) · [Log và trạng thái 5 máy đã dừng](../docs/bang-chung/tuan-3/alarm-2026-12-22.json)
-- [ ] Có hai quyết định duyệt cho bản mới, gồm duyệt sau Staging và duyệt sau khi đo lưu lượng Canary. Cả ba nhóm dùng cùng một ZIP.
-- [ ] Có ảnh ALB 0/100 → 10/90 → 0/100 và số phản hồi theo phiên bản.
+- [x] [Hai lần duyệt](../docs/bang-chung/tuan-3/ket-qua.md#hai-lần-duyệt) cho `week3-good-1`. Staging `d-CZATGAPIN`, Canary `d-FE01T5PIN` và Production `d-NKY372QIN` dùng [cùng một ZIP](../docs/bang-chung/tuan-3/alb-2026-12-23.json).
+- [x] ALB [0/100](../docs/bang-chung/tuan-3/alb-before-2026-12-23.jpg) → [10/90](../docs/bang-chung/tuan-3/alb-canary-2026-12-23.jpg) → [0/100](../docs/bang-chung/tuan-3/alb-after-2026-12-23.jpg). [300 phản hồi HTTP 200](../docs/bang-chung/tuan-3/canary-2026-12-23.csv), gồm 37 từ Canary (12,33%) và 263 từ Production.
 - [ ] Đã lưu log, kiểm tra tài nguyên cuối buổi và ghi commit cho từng ngày làm việc.

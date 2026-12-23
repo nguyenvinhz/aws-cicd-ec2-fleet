@@ -1,0 +1,2464 @@
+{
+  "accountId": "471112951492",
+  "region": "us-east-1",
+  "application": "cloudcomputing-r2-demo",
+  "startedAt": "2026-12-23T08:00:41+07:00",
+  "historyBefore": {
+    "staging": [
+      "d-8QRVJPFIN",
+      "d-TK22M3GIN",
+      "d-T6F4B0GIN",
+      "d-K29NB0GIN",
+      "d-6RZOFNFIN",
+      "d-HE7KAR4FN",
+      "d-89VGTN4FN",
+      "d-MNQ83P4FN",
+      "d-10C3WCGEN",
+      "d-Z0UPU9GEN",
+      "d-R07PELSDN",
+      "d-4H2K0ZSDN",
+      "d-WGNF3WSDN",
+      "d-ZY14GVSDN"
+    ],
+    "canary": [
+      "d-TNNZYOJHN"
+    ],
+    "production": [
+      "d-X3R53LJHN"
+    ]
+  },
+  "fleetBefore": {
+    "i-011eacd0817586d31": {
+      "env": "staging",
+      "subnet": "subnet-09b0a7b77062cf95b",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    },
+    "i-0398e84f3cf67d151": {
+      "env": "canary",
+      "subnet": "subnet-0b1e0e412b9480017",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    },
+    "i-0a78bb03ea8b5f887": {
+      "env": "production",
+      "subnet": "subnet-0b1e0e412b9480017",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    },
+    "i-08e27b4d0dc7daee2": {
+      "env": "production",
+      "subnet": "subnet-09b0a7b77062cf95b",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    },
+    "i-0593ce6472b2a703d": {
+      "env": "canary",
+      "subnet": "subnet-09b0a7b77062cf95b",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    }
+  },
+  "baseCommit": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f",
+  "groupsBefore": {
+    "staging": {
+      "deploymentGroupId": "2396d82c-8c34-4da9-89a9-529eb92d03b2",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+      },
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "alarmConfiguration": {
+        "enabled": true,
+        "ignorePollAlarmFailure": false,
+        "alarms": [
+          {
+            "name": "cc-r2-i-011eacd0817586d31-Instance"
+          },
+          {
+            "name": "cc-r2-i-011eacd0817586d31-System"
+          }
+        ]
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_FAILURE",
+          "DEPLOYMENT_STOP_ON_ALARM"
+        ]
+      },
+      "lastSuccessfulDeployment": {
+        "deploymentId": "d-T6F4B0GIN",
+        "status": "Succeeded",
+        "endTime": "2026-12-22 15:42:21.689000+00:00",
+        "createTime": "2026-12-22 15:42:14.330000+00:00"
+      }
+    },
+    "canary": {
+      "deploymentGroupId": "502d1dd1-75f2-4d81-8777-bd1d99a6016c",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+      },
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "alarmConfiguration": {
+        "enabled": true,
+        "ignorePollAlarmFailure": false,
+        "alarms": [
+          {
+            "name": "cc-r2-i-0398e84f3cf67d151-Instance"
+          },
+          {
+            "name": "cc-r2-i-0593ce6472b2a703d-Instance"
+          },
+          {
+            "name": "cc-r2-i-0593ce6472b2a703d-System"
+          },
+          {
+            "name": "cc-r2-i-0398e84f3cf67d151-System"
+          }
+        ]
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_FAILURE",
+          "DEPLOYMENT_STOP_ON_ALARM"
+        ]
+      },
+      "lastSuccessfulDeployment": {
+        "deploymentId": "d-TNNZYOJHN",
+        "status": "Succeeded",
+        "endTime": "2026-12-21 06:57:52.991000+00:00",
+        "createTime": "2026-12-21 06:56:03.530000+00:00"
+      }
+    },
+    "production": {
+      "deploymentGroupId": "953731a8-5180-4806-acde-ccb01ccf0fd6",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+      },
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "alarmConfiguration": {
+        "enabled": true,
+        "ignorePollAlarmFailure": false,
+        "alarms": [
+          {
+            "name": "cc-r2-i-08e27b4d0dc7daee2-Instance"
+          },
+          {
+            "name": "cc-r2-i-0a78bb03ea8b5f887-Instance"
+          },
+          {
+            "name": "cc-r2-i-0a78bb03ea8b5f887-System"
+          },
+          {
+            "name": "cc-r2-i-08e27b4d0dc7daee2-System"
+          }
+        ]
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_FAILURE",
+          "DEPLOYMENT_STOP_ON_ALARM"
+        ]
+      },
+      "lastSuccessfulDeployment": {
+        "deploymentId": "d-X3R53LJHN",
+        "status": "Succeeded",
+        "endTime": "2026-12-21 07:01:38.945000+00:00",
+        "createTime": "2026-12-21 06:58:40.244000+00:00"
+      }
+    }
+  },
+  "routes": {
+    "subnet-09b0a7b77062cf95b": {
+      "zone": "us-east-1a",
+      "routeTable": "rtb-07108a032b3ac4816",
+      "gateway": "igw-071f11c93fba7ccf1"
+    },
+    "subnet-0b1e0e412b9480017": {
+      "zone": "us-east-1b",
+      "routeTable": "rtb-07108a032b3ac4816",
+      "gateway": "igw-071f11c93fba7ccf1"
+    }
+  },
+  "alarmsBefore": {
+    "cc-r2-deployment-failures": "OK",
+    "cc-r2-i-011eacd0817586d31-Instance": "OK",
+    "cc-r2-i-011eacd0817586d31-System": "OK",
+    "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+    "cc-r2-i-0398e84f3cf67d151-System": "OK",
+    "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+    "cc-r2-i-0593ce6472b2a703d-System": "OK",
+    "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+    "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+    "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+    "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+  },
+  "baseline": {
+    "time": "2026-12-23T08:02:15+07:00",
+    "commandId": "a5d480bb-ceff-459b-bb2f-154ccf452dfb",
+    "responses": {
+      "i-0a78bb03ea8b5f887": {
+        "http": 200,
+        "body": {
+          "status": "ok",
+          "version": "week2-good-2"
+        }
+      },
+      "i-08e27b4d0dc7daee2": {
+        "http": 200,
+        "body": {
+          "status": "ok",
+          "version": "week2-good-2"
+        }
+      },
+      "i-0593ce6472b2a703d": {
+        "http": 200,
+        "body": {
+          "status": "ok",
+          "version": "week2-good-2"
+        }
+      },
+      "i-0398e84f3cf67d151": {
+        "http": 200,
+        "body": {
+          "status": "ok",
+          "version": "week2-good-2"
+        }
+      },
+      "i-011eacd0817586d31": {
+        "http": 200,
+        "body": {
+          "status": "ok",
+          "version": "week2-good-2"
+        }
+      }
+    }
+  },
+  "ready": true,
+  "security": {
+    "front": "sg-064dafc658c30c831",
+    "back": "sg-0c71f1fec4620b275"
+  },
+  "targets": {
+    "canary": "arn:aws:elasticloadbalancing:us-east-1:471112951492:targetgroup/cc-r2-canary/dfffb57e7ff2bcd6",
+    "production": "arn:aws:elasticloadbalancing:us-east-1:471112951492:targetgroup/cc-r2-production/50c57b3b1884ea77"
+  },
+  "linked": {
+    "canary": {
+      "deploymentGroupId": "502d1dd1-75f2-4d81-8777-bd1d99a6016c",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITH_TRAFFIC_CONTROL"
+      },
+      "loadBalancerInfo": {
+        "targetGroupInfoList": [
+          {
+            "name": "cc-r2-canary"
+          }
+        ]
+      },
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "alarmConfiguration": {
+        "enabled": true,
+        "ignorePollAlarmFailure": false,
+        "alarms": [
+          {
+            "name": "cc-r2-i-0398e84f3cf67d151-Instance"
+          },
+          {
+            "name": "cc-r2-i-0593ce6472b2a703d-Instance"
+          },
+          {
+            "name": "cc-r2-i-0593ce6472b2a703d-System"
+          },
+          {
+            "name": "cc-r2-i-0398e84f3cf67d151-System"
+          }
+        ]
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_STOP_ON_ALARM",
+          "DEPLOYMENT_FAILURE"
+        ]
+      },
+      "lastSuccessfulDeployment": {
+        "deploymentId": "d-TNNZYOJHN",
+        "status": "Succeeded",
+        "endTime": "2026-12-21 06:57:52.991000+00:00",
+        "createTime": "2026-12-21 06:56:03.530000+00:00"
+      }
+    },
+    "production": {
+      "deploymentGroupId": "953731a8-5180-4806-acde-ccb01ccf0fd6",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITH_TRAFFIC_CONTROL"
+      },
+      "loadBalancerInfo": {
+        "targetGroupInfoList": [
+          {
+            "name": "cc-r2-production"
+          }
+        ]
+      },
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "alarmConfiguration": {
+        "enabled": true,
+        "ignorePollAlarmFailure": false,
+        "alarms": [
+          {
+            "name": "cc-r2-i-08e27b4d0dc7daee2-Instance"
+          },
+          {
+            "name": "cc-r2-i-0a78bb03ea8b5f887-Instance"
+          },
+          {
+            "name": "cc-r2-i-0a78bb03ea8b5f887-System"
+          },
+          {
+            "name": "cc-r2-i-08e27b4d0dc7daee2-System"
+          }
+        ]
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_FAILURE",
+          "DEPLOYMENT_STOP_ON_ALARM"
+        ]
+      },
+      "lastSuccessfulDeployment": {
+        "deploymentId": "d-X3R53LJHN",
+        "status": "Succeeded",
+        "endTime": "2026-12-21 07:01:38.945000+00:00",
+        "createTime": "2026-12-21 06:58:40.244000+00:00"
+      }
+    }
+  },
+  "source": "CloudShell /32",
+  "targetPort": 8080,
+  "fleetOnALB": {
+    "i-011eacd0817586d31": {
+      "env": "staging",
+      "subnet": "subnet-09b0a7b77062cf95b",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    },
+    "i-0398e84f3cf67d151": {
+      "env": "canary",
+      "subnet": "subnet-0b1e0e412b9480017",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88",
+        "sg-0c71f1fec4620b275"
+      ]
+    },
+    "i-0a78bb03ea8b5f887": {
+      "env": "production",
+      "subnet": "subnet-0b1e0e412b9480017",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88",
+        "sg-0c71f1fec4620b275"
+      ]
+    },
+    "i-08e27b4d0dc7daee2": {
+      "env": "production",
+      "subnet": "subnet-09b0a7b77062cf95b",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88",
+        "sg-0c71f1fec4620b275"
+      ]
+    },
+    "i-0593ce6472b2a703d": {
+      "env": "canary",
+      "subnet": "subnet-09b0a7b77062cf95b",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88",
+        "sg-0c71f1fec4620b275"
+      ]
+    }
+  },
+  "alb": "arn:aws:elasticloadbalancing:us-east-1:471112951492:loadbalancer/app/cc-r2-week3/e5efe66762e3e44b",
+  "dns": "cc-r2-week3-256885476.us-east-1.elb.amazonaws.com",
+  "listener": "arn:aws:elasticloadbalancing:us-east-1:471112951492:listener/app/cc-r2-week3/e5efe66762e3e44b/674f057d241687df",
+  "initialTargets": {
+    "canary": {
+      "i-0398e84f3cf67d151": "healthy",
+      "i-0593ce6472b2a703d": "healthy"
+    },
+    "production": {
+      "i-08e27b4d0dc7daee2": "healthy",
+      "i-0a78bb03ea8b5f887": "healthy"
+    }
+  },
+  "initialRule": {
+    "time": "2026-12-23T08:04:18+07:00",
+    "ruleArn": "arn:aws:elasticloadbalancing:us-east-1:471112951492:listener-rule/app/cc-r2-week3/e5efe66762e3e44b/674f057d241687df/065583f2272333a8",
+    "stickiness": false,
+    "weights": {
+      "canary": 0,
+      "production": 100
+    }
+  },
+  "errors": [
+    {
+      "time": "2026-12-23T08:04:19+07:00",
+      "phase": "setup",
+      "Code": "URLError"
+    },
+    {
+      "time": "2026-12-23T08:18:28+07:00",
+      "phase": "cleanup",
+      "Code": "RuntimeError",
+      "reason": "Check target group detachment"
+    },
+    {
+      "time": "2026-12-23T08:19:02+07:00",
+      "phase": "cleanup",
+      "Code": "ResourceInUse",
+      "operation": "DeleteTargetGroup",
+      "requestId": "5c548f53-f6a7-428a-b2bf-2031c9b0e59c"
+    }
+  ],
+  "initialResponse": {
+    "http": 200,
+    "body": {
+      "status": "ok",
+      "version": "week2-good-2"
+    }
+  },
+  "retryCheck": {
+    "time": "2026-12-23T08:04:56+07:00",
+    "rule": {
+      "time": "2026-12-23T08:04:57+07:00",
+      "ruleArn": "arn:aws:elasticloadbalancing:us-east-1:471112951492:listener-rule/app/cc-r2-week3/e5efe66762e3e44b/674f057d241687df/065583f2272333a8",
+      "stickiness": false,
+      "weights": {
+        "canary": 0,
+        "production": 100
+      }
+    },
+    "alarms": {
+      "cc-r2-deployment-failures": "OK",
+      "cc-r2-i-011eacd0817586d31-Instance": "OK",
+      "cc-r2-i-011eacd0817586d31-System": "OK",
+      "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+      "cc-r2-i-0398e84f3cf67d151-System": "OK",
+      "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+      "cc-r2-i-0593ce6472b2a703d-System": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+    },
+    "targets": {
+      "canary": {
+        "i-0398e84f3cf67d151": "healthy",
+        "i-0593ce6472b2a703d": "healthy"
+      },
+      "production": {
+        "i-08e27b4d0dc7daee2": "healthy",
+        "i-0a78bb03ea8b5f887": "healthy"
+      }
+    }
+  },
+  "tests": [
+    "[predeploy] deployment=local group=local",
+    "[predeploy] config valid version=week3-good-1",
+    "test_healthy (test_app.AppTests.test_healthy) ... 127.0.0.1 - - [23/Dec/2026 01:00:58] \"GET /health HTTP/1.1\" 200 -",
+    "test_unhealthy_is_503 (test_app.AppTests.test_unhealthy_is_503) ... 127.0.0.1 - - [23/Dec/2026 01:00:58] \"GET /health HTTP/1.1\" 503 -",
+    "test_unknown_path (test_app.AppTests.test_unknown_path) ... 127.0.0.1 - - [23/Dec/2026 01:00:59] \"GET /missing HTTP/1.1\" 404 -",
+    "test_version (test_app.AppTests.test_version) ... 127.0.0.1 - - [23/Dec/2026 01:00:59] \"GET / HTTP/1.1\" 200 -",
+    "Ran 4 tests in 2.017s",
+    "OK",
+    "[predeploy] PASS"
+  ],
+  "watcher": [
+    {
+      "event": "waiting",
+      "time": "2026-12-23T08:03:42+07:00",
+      "account": "471112951492",
+      "region": "us-east-1",
+      "repository": "cloudcomputing-r2-demo",
+      "branch": "main",
+      "previous": "7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f"
+    },
+    {
+      "event": "detected",
+      "time": "2026-12-23T08:05:08+07:00",
+      "commit": "ab159a5a8c23e4430882e4d69401802f49abb18c"
+    },
+    {
+      "event": "uploaded",
+      "time": "2026-12-23T08:05:11+07:00",
+      "commit": "ab159a5a8c23e4430882e4d69401802f49abb18c",
+      "artifact": {
+        "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+        "key": "revisions/ab159a5a8c23e4430882e4d69401802f49abb18c/1797987911332341325.zip",
+        "bundleType": "zip"
+      },
+      "sha256": "0a848bd994b34fc701873bd1416af1a2dbcc03898b164a69b72dd305115541ef"
+    },
+    {
+      "event": "created",
+      "time": "2026-12-23T08:05:11+07:00",
+      "commit": "ab159a5a8c23e4430882e4d69401802f49abb18c",
+      "deploymentId": "d-CZATGAPIN",
+      "group": "staging"
+    },
+    {
+      "event": "succeeded",
+      "time": "2026-12-23T08:06:00+07:00",
+      "deploymentId": "d-CZATGAPIN"
+    }
+  ],
+  "ids": {
+    "staging": "d-CZATGAPIN",
+    "canary": "d-FE01T5PIN",
+    "production": "d-NKY372QIN"
+  },
+  "deployments": {
+    "staging": {
+      "deploymentId": "d-CZATGAPIN",
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "staging",
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+      },
+      "status": "Succeeded",
+      "createTime": "2026-12-23 01:05:11.570000+00:00",
+      "completeTime": "2026-12-23 01:05:59.735000+00:00",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/ab159a5a8c23e4430882e4d69401802f49abb18c/1797987911332341325.zip",
+          "bundleType": "zip"
+        }
+      },
+      "deploymentOverview": {
+        "Pending": 0,
+        "InProgress": 0,
+        "Succeeded": 1,
+        "Failed": 0,
+        "Skipped": 0,
+        "Ready": 0
+      },
+      "instances": {
+        "i-011eacd0817586d31": {
+          "status": "Succeeded",
+          "events": [
+            {
+              "lifecycleEventName": "ApplicationStop",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:05:24.364000+00:00",
+              "endTime": "2026-12-23 01:05:24.405000+00:00"
+            },
+            {
+              "lifecycleEventName": "DownloadBundle",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:05:54.444000+00:00",
+              "endTime": "2026-12-23 01:05:54.600000+00:00"
+            },
+            {
+              "lifecycleEventName": "BeforeInstall",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:05:54.674000+00:00",
+              "endTime": "2026-12-23 01:05:57.604000+00:00"
+            },
+            {
+              "lifecycleEventName": "Install",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:05:57.674000+00:00",
+              "endTime": "2026-12-23 01:05:57.720000+00:00"
+            },
+            {
+              "lifecycleEventName": "AfterInstall",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:05:57.789000+00:00",
+              "endTime": "2026-12-23 01:05:58.205000+00:00"
+            },
+            {
+              "lifecycleEventName": "ApplicationStart",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:05:58.267000+00:00",
+              "endTime": "2026-12-23 01:05:58.689000+00:00"
+            },
+            {
+              "lifecycleEventName": "ValidateService",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:05:58.763000+00:00",
+              "endTime": "2026-12-23 01:05:58.943000+00:00"
+            }
+          ]
+        }
+      }
+    },
+    "canary": {
+      "deploymentId": "d-FE01T5PIN",
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "canary",
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITH_TRAFFIC_CONTROL"
+      },
+      "status": "Succeeded",
+      "createTime": "2026-12-23 01:06:28.723000+00:00",
+      "completeTime": "2026-12-23 01:09:35.368000+00:00",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/ab159a5a8c23e4430882e4d69401802f49abb18c/1797987911332341325.zip",
+          "bundleType": "zip",
+          "eTag": "2d44703c415891d224cbf4650c898100"
+        }
+      },
+      "deploymentOverview": {
+        "Pending": 0,
+        "InProgress": 0,
+        "Succeeded": 2,
+        "Failed": 0,
+        "Skipped": 0,
+        "Ready": 0
+      },
+      "instances": {
+        "i-0398e84f3cf67d151": {
+          "status": "Succeeded",
+          "events": [
+            {
+              "lifecycleEventName": "BeforeBlockTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:07:59.341000+00:00",
+              "endTime": "2026-12-23 01:07:59.396000+00:00"
+            },
+            {
+              "lifecycleEventName": "BlockTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:07:59.652000+00:00",
+              "endTime": "2026-12-23 01:08:25.457000+00:00"
+            },
+            {
+              "lifecycleEventName": "AfterBlockTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:08:29.427000+00:00",
+              "endTime": "2026-12-23 01:08:29.508000+00:00"
+            },
+            {
+              "lifecycleEventName": "ApplicationStop",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:08:29.589000+00:00",
+              "endTime": "2026-12-23 01:08:29.632000+00:00"
+            },
+            {
+              "lifecycleEventName": "DownloadBundle",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:08:29.687000+00:00",
+              "endTime": "2026-12-23 01:08:29.826000+00:00"
+            },
+            {
+              "lifecycleEventName": "BeforeInstall",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:08:59.772000+00:00",
+              "endTime": "2026-12-23 01:09:02.760000+00:00"
+            },
+            {
+              "lifecycleEventName": "Install",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:09:02.864000+00:00",
+              "endTime": "2026-12-23 01:09:02.904000+00:00"
+            },
+            {
+              "lifecycleEventName": "AfterInstall",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:09:02.976000+00:00",
+              "endTime": "2026-12-23 01:09:03.368000+00:00"
+            },
+            {
+              "lifecycleEventName": "ApplicationStart",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:09:03.430000+00:00",
+              "endTime": "2026-12-23 01:09:03.916000+00:00"
+            },
+            {
+              "lifecycleEventName": "ValidateService",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:09:03.984000+00:00",
+              "endTime": "2026-12-23 01:09:04.166000+00:00"
+            },
+            {
+              "lifecycleEventName": "BeforeAllowTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:09:04.368000+00:00",
+              "endTime": "2026-12-23 01:09:04.415000+00:00"
+            },
+            {
+              "lifecycleEventName": "AllowTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:09:04.676000+00:00",
+              "endTime": "2026-12-23 01:09:30.550000+00:00"
+            },
+            {
+              "lifecycleEventName": "AfterAllowTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:09:34.327000+00:00",
+              "endTime": "2026-12-23 01:09:34.368000+00:00"
+            }
+          ]
+        },
+        "i-0593ce6472b2a703d": {
+          "status": "Succeeded",
+          "events": [
+            {
+              "lifecycleEventName": "BeforeBlockTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:06:40.438000+00:00",
+              "endTime": "2026-12-23 01:06:40.500000+00:00"
+            },
+            {
+              "lifecycleEventName": "BlockTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:06:40.718000+00:00",
+              "endTime": "2026-12-23 01:07:06.559000+00:00"
+            },
+            {
+              "lifecycleEventName": "AfterBlockTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:07:10.507000+00:00",
+              "endTime": "2026-12-23 01:07:10.606000+00:00"
+            },
+            {
+              "lifecycleEventName": "ApplicationStop",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:07:10.752000+00:00",
+              "endTime": "2026-12-23 01:07:10.792000+00:00"
+            },
+            {
+              "lifecycleEventName": "DownloadBundle",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:07:10.875000+00:00",
+              "endTime": "2026-12-23 01:07:11.018000+00:00"
+            },
+            {
+              "lifecycleEventName": "BeforeInstall",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:07:11.101000+00:00",
+              "endTime": "2026-12-23 01:07:14.046000+00:00"
+            },
+            {
+              "lifecycleEventName": "Install",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:07:14.118000+00:00",
+              "endTime": "2026-12-23 01:07:14.118000+00:00"
+            },
+            {
+              "lifecycleEventName": "AfterInstall",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:07:14.176000+00:00",
+              "endTime": "2026-12-23 01:07:14.505000+00:00"
+            },
+            {
+              "lifecycleEventName": "ApplicationStart",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:07:14.587000+00:00",
+              "endTime": "2026-12-23 01:07:14.979000+00:00"
+            },
+            {
+              "lifecycleEventName": "ValidateService",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:07:15.073000+00:00",
+              "endTime": "2026-12-23 01:07:15.224000+00:00"
+            },
+            {
+              "lifecycleEventName": "BeforeAllowTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:07:15.279000+00:00",
+              "endTime": "2026-12-23 01:07:15.322000+00:00"
+            },
+            {
+              "lifecycleEventName": "AllowTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:07:15.588000+00:00",
+              "endTime": "2026-12-23 01:07:41.407000+00:00"
+            },
+            {
+              "lifecycleEventName": "AfterAllowTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:07:41.469000+00:00",
+              "endTime": "2026-12-23 01:07:41.521000+00:00"
+            }
+          ]
+        }
+      }
+    },
+    "production": {
+      "deploymentId": "d-NKY372QIN",
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "production",
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITH_TRAFFIC_CONTROL"
+      },
+      "status": "Succeeded",
+      "createTime": "2026-12-23 01:15:22.978000+00:00",
+      "completeTime": "2026-12-23 01:17:45.455000+00:00",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/ab159a5a8c23e4430882e4d69401802f49abb18c/1797987911332341325.zip",
+          "bundleType": "zip",
+          "eTag": "2d44703c415891d224cbf4650c898100"
+        }
+      },
+      "deploymentOverview": {
+        "Pending": 0,
+        "InProgress": 0,
+        "Succeeded": 2,
+        "Failed": 0,
+        "Skipped": 0,
+        "Ready": 0
+      },
+      "instances": {
+        "i-08e27b4d0dc7daee2": {
+          "status": "Succeeded",
+          "events": [
+            {
+              "lifecycleEventName": "BeforeBlockTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:15:26.591000+00:00",
+              "endTime": "2026-12-23 01:15:26.658000+00:00"
+            },
+            {
+              "lifecycleEventName": "BlockTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:15:26.902000+00:00",
+              "endTime": "2026-12-23 01:15:52.767000+00:00"
+            },
+            {
+              "lifecycleEventName": "AfterBlockTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:15:56.673000+00:00",
+              "endTime": "2026-12-23 01:15:56.709000+00:00"
+            },
+            {
+              "lifecycleEventName": "ApplicationStop",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:15:56.786000+00:00",
+              "endTime": "2026-12-23 01:15:56.847000+00:00"
+            },
+            {
+              "lifecycleEventName": "DownloadBundle",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:15:56.927000+00:00",
+              "endTime": "2026-12-23 01:15:57.056000+00:00"
+            },
+            {
+              "lifecycleEventName": "BeforeInstall",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:15:57.123000+00:00",
+              "endTime": "2026-12-23 01:16:00.057000+00:00"
+            },
+            {
+              "lifecycleEventName": "Install",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:16:00.145000+00:00",
+              "endTime": "2026-12-23 01:16:00.208000+00:00"
+            },
+            {
+              "lifecycleEventName": "AfterInstall",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:16:00.266000+00:00",
+              "endTime": "2026-12-23 01:16:00.669000+00:00"
+            },
+            {
+              "lifecycleEventName": "ApplicationStart",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:16:00.736000+00:00",
+              "endTime": "2026-12-23 01:16:01.253000+00:00"
+            },
+            {
+              "lifecycleEventName": "ValidateService",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:16:01.345000+00:00",
+              "endTime": "2026-12-23 01:16:01.578000+00:00"
+            },
+            {
+              "lifecycleEventName": "BeforeAllowTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:16:01.663000+00:00",
+              "endTime": "2026-12-23 01:16:01.730000+00:00"
+            },
+            {
+              "lifecycleEventName": "AllowTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:16:01.974000+00:00",
+              "endTime": "2026-12-23 01:16:27.885000+00:00"
+            },
+            {
+              "lifecycleEventName": "AfterAllowTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:16:27.975000+00:00",
+              "endTime": "2026-12-23 01:16:28.004000+00:00"
+            }
+          ]
+        },
+        "i-0a78bb03ea8b5f887": {
+          "status": "Succeeded",
+          "events": [
+            {
+              "lifecycleEventName": "BeforeBlockTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:16:43.247000+00:00",
+              "endTime": "2026-12-23 01:16:43.293000+00:00"
+            },
+            {
+              "lifecycleEventName": "BlockTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:16:43.564000+00:00",
+              "endTime": "2026-12-23 01:17:09.406000+00:00"
+            },
+            {
+              "lifecycleEventName": "AfterBlockTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:17:13.367000+00:00",
+              "endTime": "2026-12-23 01:17:13.387000+00:00"
+            },
+            {
+              "lifecycleEventName": "ApplicationStop",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:17:13.449000+00:00",
+              "endTime": "2026-12-23 01:17:13.532000+00:00"
+            },
+            {
+              "lifecycleEventName": "DownloadBundle",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:17:13.570000+00:00",
+              "endTime": "2026-12-23 01:17:13.703000+00:00"
+            },
+            {
+              "lifecycleEventName": "BeforeInstall",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:17:13.767000+00:00",
+              "endTime": "2026-12-23 01:17:16.578000+00:00"
+            },
+            {
+              "lifecycleEventName": "Install",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:17:16.649000+00:00",
+              "endTime": "2026-12-23 01:17:16.695000+00:00"
+            },
+            {
+              "lifecycleEventName": "AfterInstall",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:17:16.765000+00:00",
+              "endTime": "2026-12-23 01:17:17.119000+00:00"
+            },
+            {
+              "lifecycleEventName": "ApplicationStart",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:17:17.214000+00:00",
+              "endTime": "2026-12-23 01:17:17.625000+00:00"
+            },
+            {
+              "lifecycleEventName": "ValidateService",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:17:17.719000+00:00",
+              "endTime": "2026-12-23 01:17:17.887000+00:00"
+            },
+            {
+              "lifecycleEventName": "BeforeAllowTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:17:17.983000+00:00",
+              "endTime": "2026-12-23 01:17:18.209000+00:00"
+            },
+            {
+              "lifecycleEventName": "AllowTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:17:18.463000+00:00",
+              "endTime": "2026-12-23 01:17:44.383000+00:00"
+            },
+            {
+              "lifecycleEventName": "AfterAllowTraffic",
+              "status": "Succeeded",
+              "startTime": "2026-12-23 01:17:44.401000+00:00",
+              "endTime": "2026-12-23 01:17:44.433000+00:00"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "revision": {
+    "revisionType": "S3",
+    "s3Location": {
+      "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+      "key": "revisions/ab159a5a8c23e4430882e4d69401802f49abb18c/1797987911332341325.zip",
+      "bundleType": "zip",
+      "eTag": "2d44703c415891d224cbf4650c898100"
+    }
+  },
+  "zipChecks": [
+    {
+      "time": "2026-12-23T08:06:03+07:00",
+      "sha256": "0a848bd994b34fc701873bd1416af1a2dbcc03898b164a69b72dd305115541ef"
+    },
+    {
+      "time": "2026-12-23T08:06:26+07:00",
+      "sha256": "0a848bd994b34fc701873bd1416af1a2dbcc03898b164a69b72dd305115541ef"
+    },
+    {
+      "time": "2026-12-23T08:09:37+07:00",
+      "sha256": "0a848bd994b34fc701873bd1416af1a2dbcc03898b164a69b72dd305115541ef"
+    },
+    {
+      "time": "2026-12-23T08:09:41+07:00",
+      "sha256": "0a848bd994b34fc701873bd1416af1a2dbcc03898b164a69b72dd305115541ef"
+    },
+    {
+      "time": "2026-12-23T08:15:20+07:00",
+      "sha256": "0a848bd994b34fc701873bd1416af1a2dbcc03898b164a69b72dd305115541ef"
+    },
+    {
+      "time": "2026-12-23T08:17:51+07:00",
+      "sha256": "0a848bd994b34fc701873bd1416af1a2dbcc03898b164a69b72dd305115541ef"
+    }
+  ],
+  "stagingCheck": {
+    "health": {
+      "time": "2026-12-23T08:06:05+07:00",
+      "commandId": "003d0866-e206-40cb-be5a-6c1a4375194f",
+      "responses": {
+        "i-0a78bb03ea8b5f887": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-08e27b4d0dc7daee2": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-0593ce6472b2a703d": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-0398e84f3cf67d151": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-011eacd0817586d31": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        }
+      }
+    },
+    "rule": {
+      "time": "2026-12-23T08:06:05+07:00",
+      "ruleArn": "arn:aws:elasticloadbalancing:us-east-1:471112951492:listener-rule/app/cc-r2-week3/e5efe66762e3e44b/674f057d241687df/065583f2272333a8",
+      "stickiness": false,
+      "weights": {
+        "canary": 0,
+        "production": 100
+      }
+    },
+    "alarms": {
+      "cc-r2-deployment-failures": "OK",
+      "cc-r2-i-011eacd0817586d31-Instance": "OK",
+      "cc-r2-i-011eacd0817586d31-System": "OK",
+      "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+      "cc-r2-i-0398e84f3cf67d151-System": "OK",
+      "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+      "cc-r2-i-0593ce6472b2a703d-System": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+    },
+    "targets": {
+      "canary": {
+        "i-0398e84f3cf67d151": "healthy",
+        "i-0593ce6472b2a703d": "healthy"
+      },
+      "production": {
+        "i-08e27b4d0dc7daee2": "healthy",
+        "i-0a78bb03ea8b5f887": "healthy"
+      }
+    }
+  },
+  "canaryGate": {
+    "health": {
+      "time": "2026-12-23T08:06:28+07:00",
+      "commandId": "303d3b5f-4602-4db9-9dbe-c27de6ec98f5",
+      "responses": {
+        "i-0a78bb03ea8b5f887": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-08e27b4d0dc7daee2": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-0593ce6472b2a703d": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-0398e84f3cf67d151": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-011eacd0817586d31": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        }
+      }
+    },
+    "rule": {
+      "time": "2026-12-23T08:06:28+07:00",
+      "ruleArn": "arn:aws:elasticloadbalancing:us-east-1:471112951492:listener-rule/app/cc-r2-week3/e5efe66762e3e44b/674f057d241687df/065583f2272333a8",
+      "stickiness": false,
+      "weights": {
+        "canary": 0,
+        "production": 100
+      }
+    },
+    "alarms": {
+      "cc-r2-deployment-failures": "OK",
+      "cc-r2-i-011eacd0817586d31-Instance": "OK",
+      "cc-r2-i-011eacd0817586d31-System": "OK",
+      "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+      "cc-r2-i-0398e84f3cf67d151-System": "OK",
+      "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+      "cc-r2-i-0593ce6472b2a703d-System": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+    },
+    "targets": {
+      "canary": {
+        "i-0398e84f3cf67d151": "healthy",
+        "i-0593ce6472b2a703d": "healthy"
+      },
+      "production": {
+        "i-08e27b4d0dc7daee2": "healthy",
+        "i-0a78bb03ea8b5f887": "healthy"
+      }
+    },
+    "operator": "Codex via CloudShell",
+    "decision": "approve",
+    "time": "2026-12-23T08:06:28+07:00",
+    "reason": "Staging hooks passed and canary weight zero",
+    "sourceId": "d-CZATGAPIN",
+    "previousId": "d-TNNZYOJHN"
+  },
+  "canaryCheck": {
+    "health": {
+      "time": "2026-12-23T08:09:39+07:00",
+      "commandId": "44510bdc-d146-40e4-90d7-9c044945aded",
+      "responses": {
+        "i-0a78bb03ea8b5f887": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-08e27b4d0dc7daee2": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-0593ce6472b2a703d": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        },
+        "i-0398e84f3cf67d151": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        },
+        "i-011eacd0817586d31": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        }
+      }
+    },
+    "rule": {
+      "time": "2026-12-23T08:09:40+07:00",
+      "ruleArn": "arn:aws:elasticloadbalancing:us-east-1:471112951492:listener-rule/app/cc-r2-week3/e5efe66762e3e44b/674f057d241687df/065583f2272333a8",
+      "stickiness": false,
+      "weights": {
+        "canary": 0,
+        "production": 100
+      }
+    },
+    "alarms": {
+      "cc-r2-deployment-failures": "OK",
+      "cc-r2-i-011eacd0817586d31-Instance": "OK",
+      "cc-r2-i-011eacd0817586d31-System": "OK",
+      "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+      "cc-r2-i-0398e84f3cf67d151-System": "OK",
+      "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+      "cc-r2-i-0593ce6472b2a703d-System": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+    },
+    "targets": {
+      "canary": {
+        "i-0398e84f3cf67d151": "healthy",
+        "i-0593ce6472b2a703d": "healthy"
+      },
+      "production": {
+        "i-08e27b4d0dc7daee2": "healthy",
+        "i-0a78bb03ea8b5f887": "healthy"
+      }
+    }
+  },
+  "beforeSampling": {
+    "health": {
+      "time": "2026-12-23T08:09:44+07:00",
+      "commandId": "45c4d3fc-e8f3-48fc-930f-2e4484b91f28",
+      "responses": {
+        "i-0a78bb03ea8b5f887": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-08e27b4d0dc7daee2": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-0593ce6472b2a703d": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        },
+        "i-0398e84f3cf67d151": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        },
+        "i-011eacd0817586d31": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        }
+      }
+    },
+    "rule": {
+      "time": "2026-12-23T08:09:44+07:00",
+      "ruleArn": "arn:aws:elasticloadbalancing:us-east-1:471112951492:listener-rule/app/cc-r2-week3/e5efe66762e3e44b/674f057d241687df/065583f2272333a8",
+      "stickiness": false,
+      "weights": {
+        "canary": 0,
+        "production": 100
+      }
+    },
+    "alarms": {
+      "cc-r2-deployment-failures": "OK",
+      "cc-r2-i-011eacd0817586d31-Instance": "OK",
+      "cc-r2-i-011eacd0817586d31-System": "OK",
+      "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+      "cc-r2-i-0398e84f3cf67d151-System": "OK",
+      "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+      "cc-r2-i-0593ce6472b2a703d-System": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+    },
+    "targets": {
+      "canary": {
+        "i-0398e84f3cf67d151": "healthy",
+        "i-0593ce6472b2a703d": "healthy"
+      },
+      "production": {
+        "i-08e27b4d0dc7daee2": "healthy",
+        "i-0a78bb03ea8b5f887": "healthy"
+      }
+    }
+  },
+  "dashboard": "cc-r2-week3",
+  "monitor": [
+    {
+      "time": "2026-12-23T08:09:49+07:00",
+      "request": 1,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:09:59+07:00",
+      "request": 10,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:10:09+07:00",
+      "request": 20,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:10:19+07:00",
+      "request": 30,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:10:30+07:00",
+      "request": 40,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:10:40+07:00",
+      "request": 50,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:10:51+07:00",
+      "request": 60,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:11:01+07:00",
+      "request": 70,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:11:12+07:00",
+      "request": 80,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:11:22+07:00",
+      "request": 90,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:11:32+07:00",
+      "request": 100,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:11:43+07:00",
+      "request": 110,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:11:53+07:00",
+      "request": 120,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:12:04+07:00",
+      "request": 130,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:12:14+07:00",
+      "request": 140,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:12:25+07:00",
+      "request": 150,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:12:35+07:00",
+      "request": 160,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:12:45+07:00",
+      "request": 170,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:12:56+07:00",
+      "request": 180,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:13:06+07:00",
+      "request": 190,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:13:17+07:00",
+      "request": 200,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:13:27+07:00",
+      "request": 210,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:13:37+07:00",
+      "request": 220,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:13:48+07:00",
+      "request": 230,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:13:58+07:00",
+      "request": 240,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:14:09+07:00",
+      "request": 250,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:14:19+07:00",
+      "request": 260,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:14:30+07:00",
+      "request": 270,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:14:40+07:00",
+      "request": 280,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:14:50+07:00",
+      "request": 290,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    },
+    {
+      "time": "2026-12-23T08:15:01+07:00",
+      "request": 300,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      },
+      "alarmsOK": 11,
+      "targets": {
+        "canary": {
+          "i-0398e84f3cf67d151": "healthy",
+          "i-0593ce6472b2a703d": "healthy"
+        },
+        "production": {
+          "i-08e27b4d0dc7daee2": "healthy",
+          "i-0a78bb03ea8b5f887": "healthy"
+        }
+      }
+    }
+  ],
+  "samplingRule": {
+    "time": "2026-12-23T08:09:44+07:00",
+    "ruleArn": "arn:aws:elasticloadbalancing:us-east-1:471112951492:listener-rule/app/cc-r2-week3/e5efe66762e3e44b/674f057d241687df/065583f2272333a8",
+    "stickiness": false,
+    "weights": {
+      "canary": 10,
+      "production": 90
+    }
+  },
+  "sample": {
+    "file": "canary-2026-12-23.csv",
+    "sha256": "c68cb3b2fabb3a35f979f44ca8a594de5ad836a447d6e9023721dd58bf544778",
+    "first": "2026-12-23T08:09:49.599+07:00",
+    "last": "2026-12-23T08:15:01.157+07:00",
+    "seconds": 311.558,
+    "counts": {
+      "week2-good-2": 263,
+      "week3-good-1": 37
+    },
+    "http200": 300,
+    "canaryPercent": 12.33
+  },
+  "productionGate": {
+    "health": {
+      "time": "2026-12-23T08:15:22+07:00",
+      "commandId": "9a0c6601-874b-49f9-abcf-0faf808539f5",
+      "responses": {
+        "i-0a78bb03ea8b5f887": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-08e27b4d0dc7daee2": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week2-good-2"
+          }
+        },
+        "i-0593ce6472b2a703d": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        },
+        "i-0398e84f3cf67d151": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        },
+        "i-011eacd0817586d31": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        }
+      }
+    },
+    "rule": {
+      "time": "2026-12-23T08:15:22+07:00",
+      "ruleArn": "arn:aws:elasticloadbalancing:us-east-1:471112951492:listener-rule/app/cc-r2-week3/e5efe66762e3e44b/674f057d241687df/065583f2272333a8",
+      "stickiness": false,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      }
+    },
+    "alarms": {
+      "cc-r2-deployment-failures": "OK",
+      "cc-r2-i-011eacd0817586d31-Instance": "OK",
+      "cc-r2-i-011eacd0817586d31-System": "OK",
+      "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+      "cc-r2-i-0398e84f3cf67d151-System": "OK",
+      "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+      "cc-r2-i-0593ce6472b2a703d-System": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+    },
+    "targets": {
+      "canary": {
+        "i-0398e84f3cf67d151": "healthy",
+        "i-0593ce6472b2a703d": "healthy"
+      },
+      "production": {
+        "i-08e27b4d0dc7daee2": "healthy",
+        "i-0a78bb03ea8b5f887": "healthy"
+      }
+    },
+    "operator": "Codex via CloudShell",
+    "decision": "approve",
+    "time": "2026-12-23T08:15:22+07:00",
+    "reason": "300 valid responses, both versions, 5+ minutes",
+    "sourceId": "d-FE01T5PIN",
+    "previousId": "d-X3R53LJHN"
+  },
+  "productionCheck": {
+    "health": {
+      "time": "2026-12-23T08:17:53+07:00",
+      "commandId": "a0343063-dab9-467b-a725-4dff2c025cef",
+      "responses": {
+        "i-0a78bb03ea8b5f887": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        },
+        "i-08e27b4d0dc7daee2": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        },
+        "i-0593ce6472b2a703d": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        },
+        "i-0398e84f3cf67d151": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        },
+        "i-011eacd0817586d31": {
+          "http": 200,
+          "body": {
+            "status": "ok",
+            "version": "week3-good-1"
+          }
+        }
+      }
+    },
+    "rule": {
+      "time": "2026-12-23T08:17:53+07:00",
+      "ruleArn": "arn:aws:elasticloadbalancing:us-east-1:471112951492:listener-rule/app/cc-r2-week3/e5efe66762e3e44b/674f057d241687df/065583f2272333a8",
+      "stickiness": false,
+      "weights": {
+        "canary": 10,
+        "production": 90
+      }
+    },
+    "alarms": {
+      "cc-r2-deployment-failures": "OK",
+      "cc-r2-i-011eacd0817586d31-Instance": "OK",
+      "cc-r2-i-011eacd0817586d31-System": "OK",
+      "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+      "cc-r2-i-0398e84f3cf67d151-System": "OK",
+      "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+      "cc-r2-i-0593ce6472b2a703d-System": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+    },
+    "targets": {
+      "canary": {
+        "i-0398e84f3cf67d151": "healthy",
+        "i-0593ce6472b2a703d": "healthy"
+      },
+      "production": {
+        "i-08e27b4d0dc7daee2": "healthy",
+        "i-0a78bb03ea8b5f887": "healthy"
+      }
+    }
+  },
+  "finalRule": {
+    "time": "2026-12-23T08:17:53+07:00",
+    "ruleArn": "arn:aws:elasticloadbalancing:us-east-1:471112951492:listener-rule/app/cc-r2-week3/e5efe66762e3e44b/674f057d241687df/065583f2272333a8",
+    "stickiness": false,
+    "weights": {
+      "canary": 0,
+      "production": 100
+    }
+  },
+  "finalResponse": {
+    "http": 200,
+    "body": {
+      "status": "ok",
+      "version": "week3-good-1"
+    }
+  },
+  "finalCheck": {
+    "rule": {
+      "time": "2026-12-23T08:17:59+07:00",
+      "ruleArn": "arn:aws:elasticloadbalancing:us-east-1:471112951492:listener-rule/app/cc-r2-week3/e5efe66762e3e44b/674f057d241687df/065583f2272333a8",
+      "stickiness": false,
+      "weights": {
+        "canary": 0,
+        "production": 100
+      }
+    },
+    "alarms": {
+      "cc-r2-deployment-failures": "OK",
+      "cc-r2-i-011eacd0817586d31-Instance": "OK",
+      "cc-r2-i-011eacd0817586d31-System": "OK",
+      "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+      "cc-r2-i-0398e84f3cf67d151-System": "OK",
+      "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+      "cc-r2-i-0593ce6472b2a703d-System": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+      "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+      "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+    },
+    "targets": {
+      "canary": {
+        "i-0398e84f3cf67d151": "healthy",
+        "i-0593ce6472b2a703d": "healthy"
+      },
+      "production": {
+        "i-08e27b4d0dc7daee2": "healthy",
+        "i-0a78bb03ea8b5f887": "healthy"
+      }
+    }
+  },
+  "logsInsights": {
+    "queryId": "1175e780-b531-4711-8100-54321c589da4",
+    "logGroup": "/aws/events/cc-r2-deployments",
+    "results": [
+      {
+        "eventTime": "2026-12-23 01:05:11.000",
+        "deploymentId": "d-CZATGAPIN",
+        "state": "START",
+        "groupName": "staging"
+      },
+      {
+        "eventTime": "2026-12-23 01:05:59.000",
+        "deploymentId": "d-CZATGAPIN",
+        "state": "SUCCESS",
+        "groupName": "staging"
+      },
+      {
+        "eventTime": "2026-12-23 01:06:29.000",
+        "deploymentId": "d-FE01T5PIN",
+        "state": "START",
+        "groupName": "canary"
+      },
+      {
+        "eventTime": "2026-12-23 01:09:35.000",
+        "deploymentId": "d-FE01T5PIN",
+        "state": "SUCCESS",
+        "groupName": "canary"
+      },
+      {
+        "eventTime": "2026-12-23 01:15:23.000",
+        "deploymentId": "d-NKY372QIN",
+        "state": "START",
+        "groupName": "production"
+      },
+      {
+        "eventTime": "2026-12-23 01:17:45.000",
+        "deploymentId": "d-NKY372QIN",
+        "state": "SUCCESS",
+        "groupName": "production"
+      }
+    ]
+  },
+  "cleanup": {
+    "started": "2026-12-23T08:18:28+07:00",
+    "before": {
+      "loadBalancers": [
+        "arn:aws:elasticloadbalancing:us-east-1:471112951492:loadbalancer/app/cc-r2-week3/e5efe66762e3e44b"
+      ],
+      "targetGroups": [
+        "arn:aws:elasticloadbalancing:us-east-1:471112951492:targetgroup/cc-r2-canary/dfffb57e7ff2bcd6",
+        "arn:aws:elasticloadbalancing:us-east-1:471112951492:targetgroup/cc-r2-production/50c57b3b1884ea77"
+      ],
+      "securityGroups": [
+        "sg-0c71f1fec4620b275",
+        "sg-064dafc658c30c831"
+      ]
+    },
+    "restored": {
+      "canary": {
+        "deploymentGroupId": "502d1dd1-75f2-4d81-8777-bd1d99a6016c",
+        "deploymentStyle": {
+          "deploymentType": "IN_PLACE",
+          "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+        },
+        "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+        "alarmConfiguration": {
+          "enabled": true,
+          "ignorePollAlarmFailure": false,
+          "alarms": [
+            {
+              "name": "cc-r2-i-0398e84f3cf67d151-Instance"
+            },
+            {
+              "name": "cc-r2-i-0593ce6472b2a703d-Instance"
+            },
+            {
+              "name": "cc-r2-i-0593ce6472b2a703d-System"
+            },
+            {
+              "name": "cc-r2-i-0398e84f3cf67d151-System"
+            }
+          ]
+        },
+        "autoRollbackConfiguration": {
+          "enabled": true,
+          "events": [
+            "DEPLOYMENT_FAILURE",
+            "DEPLOYMENT_STOP_ON_ALARM"
+          ]
+        },
+        "lastSuccessfulDeployment": {
+          "deploymentId": "d-FE01T5PIN",
+          "status": "Succeeded",
+          "endTime": "2026-12-23 01:09:35.368000+00:00",
+          "createTime": "2026-12-23 01:06:28.723000+00:00"
+        }
+      },
+      "production": {
+        "deploymentGroupId": "953731a8-5180-4806-acde-ccb01ccf0fd6",
+        "deploymentStyle": {
+          "deploymentType": "IN_PLACE",
+          "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+        },
+        "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+        "alarmConfiguration": {
+          "enabled": true,
+          "ignorePollAlarmFailure": false,
+          "alarms": [
+            {
+              "name": "cc-r2-i-08e27b4d0dc7daee2-Instance"
+            },
+            {
+              "name": "cc-r2-i-0a78bb03ea8b5f887-Instance"
+            },
+            {
+              "name": "cc-r2-i-0a78bb03ea8b5f887-System"
+            },
+            {
+              "name": "cc-r2-i-08e27b4d0dc7daee2-System"
+            }
+          ]
+        },
+        "autoRollbackConfiguration": {
+          "enabled": true,
+          "events": [
+            "DEPLOYMENT_FAILURE",
+            "DEPLOYMENT_STOP_ON_ALARM"
+          ]
+        },
+        "lastSuccessfulDeployment": {
+          "deploymentId": "d-NKY372QIN",
+          "status": "Succeeded",
+          "endTime": "2026-12-23 01:17:45.455000+00:00",
+          "createTime": "2026-12-23 01:15:22.978000+00:00"
+        }
+      }
+    },
+    "remaining": {
+      "loadBalancers": [],
+      "targetGroups": [],
+      "securityGroups": []
+    },
+    "completed": "2026-12-23T08:19:40+07:00"
+  },
+  "shutdown": {
+    "time": "2026-12-23T08:21:11+07:00",
+    "fleet": {
+      "i-011eacd0817586d31": {
+        "env": "staging",
+        "subnet": "subnet-09b0a7b77062cf95b",
+        "state": "stopped",
+        "groups": [
+          "sg-05d1e943a621b4b88"
+        ],
+        "type": "t3.micro",
+        "zone": "us-east-1a",
+        "tags": {
+          "Env": "staging",
+          "Project": "CloudComputing-R2",
+          "Name": "cc-r2-staging-1",
+          "Owner": "NguyenQuangVinh"
+        }
+      },
+      "i-0398e84f3cf67d151": {
+        "env": "canary",
+        "subnet": "subnet-0b1e0e412b9480017",
+        "state": "stopped",
+        "groups": [
+          "sg-05d1e943a621b4b88"
+        ],
+        "type": "t3.micro",
+        "zone": "us-east-1b",
+        "tags": {
+          "Name": "cc-r2-canary-2",
+          "Env": "canary",
+          "Owner": "NguyenQuangVinh",
+          "Project": "CloudComputing-R2"
+        }
+      },
+      "i-0a78bb03ea8b5f887": {
+        "env": "production",
+        "subnet": "subnet-0b1e0e412b9480017",
+        "state": "stopped",
+        "groups": [
+          "sg-05d1e943a621b4b88"
+        ],
+        "type": "t3.micro",
+        "zone": "us-east-1b",
+        "tags": {
+          "Owner": "NguyenQuangVinh",
+          "Env": "production",
+          "Name": "cc-r2-production-2",
+          "Project": "CloudComputing-R2"
+        }
+      },
+      "i-08e27b4d0dc7daee2": {
+        "env": "production",
+        "subnet": "subnet-09b0a7b77062cf95b",
+        "state": "stopped",
+        "groups": [
+          "sg-05d1e943a621b4b88"
+        ],
+        "type": "t3.micro",
+        "zone": "us-east-1a",
+        "tags": {
+          "Owner": "NguyenQuangVinh",
+          "Env": "production",
+          "Name": "cc-r2-production-1",
+          "Project": "CloudComputing-R2"
+        }
+      },
+      "i-0593ce6472b2a703d": {
+        "env": "canary",
+        "subnet": "subnet-09b0a7b77062cf95b",
+        "state": "stopped",
+        "groups": [
+          "sg-05d1e943a621b4b88"
+        ],
+        "type": "t3.micro",
+        "zone": "us-east-1a",
+        "tags": {
+          "Name": "cc-r2-canary-1",
+          "Owner": "NguyenQuangVinh",
+          "Project": "CloudComputing-R2",
+          "Env": "canary"
+        }
+      }
+    },
+    "history": {
+      "staging": [
+        "d-CZATGAPIN",
+        "d-8QRVJPFIN",
+        "d-TK22M3GIN",
+        "d-T6F4B0GIN",
+        "d-K29NB0GIN",
+        "d-6RZOFNFIN",
+        "d-HE7KAR4FN",
+        "d-89VGTN4FN",
+        "d-MNQ83P4FN",
+        "d-10C3WCGEN",
+        "d-Z0UPU9GEN",
+        "d-R07PELSDN",
+        "d-4H2K0ZSDN",
+        "d-WGNF3WSDN",
+        "d-ZY14GVSDN"
+      ],
+      "canary": [
+        "d-FE01T5PIN",
+        "d-TNNZYOJHN"
+      ],
+      "production": [
+        "d-NKY372QIN",
+        "d-X3R53LJHN"
+      ]
+    },
+    "main": "ab159a5a8c23e4430882e4d69401802f49abb18c",
+    "idle": true,
+    "volumes": [
+      {
+        "VolumeId": "vol-0917e8cd5234e6409",
+        "VolumeType": "gp3",
+        "Size": 10
+      },
+      {
+        "VolumeId": "vol-068a8d9e1a0e5de16",
+        "VolumeType": "gp3",
+        "Size": 10
+      },
+      {
+        "VolumeId": "vol-01ffc088d8e43f7fe",
+        "VolumeType": "gp3",
+        "Size": 10
+      },
+      {
+        "VolumeId": "vol-06ee7a32073331009",
+        "VolumeType": "gp3",
+        "Size": 10
+      },
+      {
+        "VolumeId": "vol-03ad45057b03a9adc",
+        "VolumeType": "gp3",
+        "Size": 10
+      }
+    ]
+  }
+}
