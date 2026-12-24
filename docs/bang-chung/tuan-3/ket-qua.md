@@ -1,5 +1,22 @@
 # Kết quả triển khai Tuần 3
 
+## Đối chiếu ngày 24/12/2026
+
+[Ảnh CodeDeploy](review-2026-12-24.jpg) · [Log đối chiếu AWS](review-2026-12-24.json) · [Dashboard](monitoring-2026-12-20.jpg) · [Cấu hình giám sát](monitoring-2026-12-20.json)
+
+Từ 19 đến 24/12, CodeDeploy ghi nhận **10 lượt triển khai** thuộc dự án, gồm cả hai lượt rollback. Cả 10 ID đều khớp với log từng ngày về nhóm, thời điểm bắt đầu và kết thúc, trạng thái và đường dẫn ZIP. CloudWatch ghi đủ 20 sự kiện, mỗi ID có một `START` và một kết quả cuối. Lượt Staging `d-HE7KAR4FN` ngày 17/12 là mốc đối chiếu của Tuần 2.
+
+| Ngày | Phạm vi | Succeeded | Failed | Stopped | Sự kiện |
+|---|---|---:|---:|---:|---:|
+| [21/12](#bản-nền-ngày-21122026) | Bản nền trên Canary và Production | 2 | 0 | 0 | 4 |
+| [22/12](#kiểm-tra-staging-ngày-22122026) | Thử lỗi và rollback trên Staging | 2 | 2 | 1 | 10 |
+| [23/12](#chia-lưu-lượng-ngày-23122026) | Phát hành `week3-good-1` qua cả ba nhóm | 3 | 0 | 0 | 6 |
+| **Tổng** | **10 lượt** | **7** | **2** | **1** | **20** |
+
+Hai lượt `Failed` đều trên Staging. `d-6RZOFNFIN` bị chặn với mã 42 và rollback `d-K29NB0GIN` thành công. Sau khi alarm dừng `d-TK22M3GIN`, rollback `d-8QRVJPFIN` báo `NO_INSTANCES` vì máy vẫn chạy bản tốt.
+
+Ngày 24/12, CloudShell đọc lại 4 ZIP từ S3. SHA-256 của bản nền, hai bản thử lỗi và bản phát hành đều khớp log gốc. Không có deployment mới trong ngày. Khi kiểm kê, ALB, hai target group và hai security group tạm đều đã được xóa. Cả 5 EC2 đã `stopped` lúc 14:30:56 (UTC+7).
+
 ## Bản nền ngày 21/12/2026
 
 Canary và Production cài lần đầu bản `week2-good-2` đã qua [Staging ngày 17/12](../tuan-2/staging-2026-12-17.json). Cả 5 EC2 tại `us-east-1` trả HTTP 200 với `status=ok` và đúng phiên bản khi kiểm tra lại qua SSM.
@@ -34,10 +51,10 @@ Codex thực hiện qua CloudShell theo yêu cầu của Nguyễn Quang Vinh. Th
 | Giờ UTC+7 | Deployment ID | Kết quả trên Staging | Minh chứng |
 |---|---|---|---|
 | 22:25:13 | `d-6RZOFNFIN` | `Failed` tại `BeforeInstall`. Script trả mã 42, `Install` bị bỏ qua. | [Ảnh](staging-2026-12-22.jpg) · [Log](staging-2026-12-22.json) |
-| 22:25:21 | `d-K29NB0GIN` | CodeDeploy tự rollback thành công. Máy `i-011eacd0817586d31` trả HTTP 200 với `week2-good-2`. | [Log rollback](staging-2026-12-22.json) |
-| 22:42:21 | `d-T6F4B0GIN` | `Succeeded` sau khoảng 7 giây. Alarm EC2 đã gửi SNS nhưng không dừng được deployment. | [Log](staging-2026-12-22.json) |
-| 22:48:11 | `d-TK22M3GIN` | `Stopped` do `ALARM_ACTIVE`. CodeDeploy bỏ qua cả 7 bước trên máy, gồm `Install`. | [Ảnh](alarm-2026-12-22.jpg) · [Thư SNS](sns-alarm-2026-12-22.jpg) |
-| 22:48:13 | `d-8QRVJPFIN` | Rollback tự động `Failed` với mã `NO_INSTANCES`. Máy vẫn chạy bản tốt, không có máy cần cài lại. | [Log rollback](alarm-2026-12-22.json) |
+| 22:25:21 | `d-K29NB0GIN` | CodeDeploy tự rollback thành công. Máy `i-011eacd0817586d31` trả HTTP 200 với `week2-good-2`. | [Ảnh](staging-2026-12-22.jpg) · [Log rollback](staging-2026-12-22.json) |
+| 22:42:21 | `d-T6F4B0GIN` | `Succeeded` sau khoảng 7 giây. Mô phỏng alarm lần đầu chưa dừng được deployment. | [Ảnh đối chiếu](review-2026-12-24.jpg) · [Log](staging-2026-12-22.json) |
+| 22:48:11 | `d-TK22M3GIN` | `Stopped` do `ALARM_ACTIVE`. CodeDeploy bỏ qua cả 7 bước trên máy, gồm `Install`. | [Ảnh](alarm-2026-12-22.jpg) · [Log](alarm-2026-12-22.json) · [Thư SNS](sns-alarm-2026-12-22.jpg) |
+| 22:48:13 | `d-8QRVJPFIN` | Rollback tự động `Failed` với mã `NO_INSTANCES`. Máy vẫn chạy bản tốt, không có máy cần cài lại. | [Ảnh](alarm-2026-12-22.jpg) · [Log rollback](alarm-2026-12-22.json) |
 
 **Cảnh báo sau lỗi triển khai.** CloudWatch Logs ghi `FAILURE` cho `d-6RZOFNFIN` và `SUCCESS` cho `d-K29NB0GIN`. Metric `DeploymentFailures` ghi 1 lỗi lúc 22:25. Lúc 22:26:58, `cc-r2-deployment-failures` chuyển từ `OK` sang `ALARM`. [Thư SNS](sns-2026-12-22.jpg) ghi 15:26:58 UTC, khớp lịch sử alarm. Trên [dashboard](dashboard-2026-12-22.jpg), alarm lỗi triển khai màu đỏ, hai alarm EC2 Staging màu xanh. Bốn máy đã dừng nên tám alarm còn lại thiếu dữ liệu.
 

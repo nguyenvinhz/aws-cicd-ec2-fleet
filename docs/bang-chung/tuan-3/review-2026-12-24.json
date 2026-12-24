@@ -1,0 +1,280 @@
+{
+  "accountId": "471112951492",
+  "region": "us-east-1",
+  "application": "cloudcomputing-r2-demo",
+  "checkedAt": "2026-12-24 14:29:03.165849+07:00",
+  "since": "2026-12-19 00:00:00+07:00",
+  "initialFleet": {
+    "i-011eacd0817586d31": "running",
+    "i-0398e84f3cf67d151": "running",
+    "i-0a78bb03ea8b5f887": "running",
+    "i-08e27b4d0dc7daee2": "running",
+    "i-0593ce6472b2a703d": "running"
+  },
+  "requestId": "a87b7f5b-96d1-4208-8d4e-1a77b164891a",
+  "deployments": [
+    {
+      "deploymentId": "d-TNNZYOJHN",
+      "deploymentGroupName": "canary",
+      "status": "Succeeded",
+      "createTime": "2026-12-21 06:56:03.530000+00:00",
+      "completeTime": "2026-12-21 06:57:52.991000+00:00",
+      "creator": "user",
+      "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+      "error": null
+    },
+    {
+      "deploymentId": "d-X3R53LJHN",
+      "deploymentGroupName": "production",
+      "status": "Succeeded",
+      "createTime": "2026-12-21 06:58:40.244000+00:00",
+      "completeTime": "2026-12-21 07:01:38.945000+00:00",
+      "creator": "user",
+      "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+      "error": null
+    },
+    {
+      "deploymentId": "d-6RZOFNFIN",
+      "deploymentGroupName": "staging",
+      "status": "Failed",
+      "createTime": "2026-12-22 15:24:23.796000+00:00",
+      "completeTime": "2026-12-22 15:25:13.653000+00:00",
+      "creator": "user",
+      "key": "staging-tests/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/20261222T222416-exit42.zip",
+      "error": "HEALTH_CONSTRAINTS",
+      "rollbackDeploymentId": "d-K29NB0GIN"
+    },
+    {
+      "deploymentId": "d-K29NB0GIN",
+      "deploymentGroupName": "staging",
+      "status": "Succeeded",
+      "createTime": "2026-12-22 15:25:14.133000+00:00",
+      "completeTime": "2026-12-22 15:25:21.340000+00:00",
+      "creator": "codeDeployRollback",
+      "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+      "error": null,
+      "rollbackTriggeringDeploymentId": "d-6RZOFNFIN"
+    },
+    {
+      "deploymentId": "d-T6F4B0GIN",
+      "deploymentGroupName": "staging",
+      "status": "Succeeded",
+      "createTime": "2026-12-22 15:42:14.330000+00:00",
+      "completeTime": "2026-12-22 15:42:21.689000+00:00",
+      "creator": "user",
+      "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+      "error": null
+    },
+    {
+      "deploymentId": "d-TK22M3GIN",
+      "deploymentGroupName": "staging",
+      "status": "Stopped",
+      "createTime": "2026-12-22 15:47:50.141000+00:00",
+      "completeTime": "2026-12-22 15:48:11.241000+00:00",
+      "creator": "user",
+      "key": "staging-tests/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/20261222T224612-alarm.zip",
+      "error": "ALARM_ACTIVE",
+      "rollbackDeploymentId": "d-8QRVJPFIN"
+    },
+    {
+      "deploymentId": "d-8QRVJPFIN",
+      "deploymentGroupName": "staging",
+      "status": "Failed",
+      "createTime": "2026-12-22 15:48:11.674000+00:00",
+      "completeTime": "2026-12-22 15:48:13.286000+00:00",
+      "creator": "codeDeployRollback",
+      "key": "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip",
+      "error": "NO_INSTANCES",
+      "rollbackTriggeringDeploymentId": "d-TK22M3GIN"
+    },
+    {
+      "deploymentId": "d-CZATGAPIN",
+      "deploymentGroupName": "staging",
+      "status": "Succeeded",
+      "createTime": "2026-12-23 01:05:11.570000+00:00",
+      "completeTime": "2026-12-23 01:05:59.735000+00:00",
+      "creator": "user",
+      "key": "revisions/ab159a5a8c23e4430882e4d69401802f49abb18c/1797987911332341325.zip",
+      "error": null
+    },
+    {
+      "deploymentId": "d-FE01T5PIN",
+      "deploymentGroupName": "canary",
+      "status": "Succeeded",
+      "createTime": "2026-12-23 01:06:28.723000+00:00",
+      "completeTime": "2026-12-23 01:09:35.368000+00:00",
+      "creator": "user",
+      "key": "revisions/ab159a5a8c23e4430882e4d69401802f49abb18c/1797987911332341325.zip",
+      "error": null
+    },
+    {
+      "deploymentId": "d-NKY372QIN",
+      "deploymentGroupName": "production",
+      "status": "Succeeded",
+      "createTime": "2026-12-23 01:15:22.978000+00:00",
+      "completeTime": "2026-12-23 01:17:45.455000+00:00",
+      "creator": "user",
+      "key": "revisions/ab159a5a8c23e4430882e4d69401802f49abb18c/1797987911332341325.zip",
+      "error": null
+    }
+  ],
+  "objects": {
+    "revisions/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/1797518652356050071.zip": {
+      "sha256": "07c6f87c821c27f65db1e9669e04197dfa0c63f3a21c9c7b9534509aee28fffb",
+      "bytes": 6246
+    },
+    "staging-tests/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/20261222T222416-exit42.zip": {
+      "sha256": "a19144606fa8b4af6d921f7b7dd1b9402f64439940b1954af72c06496a44bdca",
+      "bytes": 6201
+    },
+    "staging-tests/7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f/20261222T224612-alarm.zip": {
+      "sha256": "263c94abc5c69540a309ec60244fe864d14c339073625784ba8ea852c2e158c0",
+      "bytes": 6237
+    },
+    "revisions/ab159a5a8c23e4430882e4d69401802f49abb18c/1797987911332341325.zip": {
+      "sha256": "0a848bd994b34fc701873bd1416af1a2dbcc03898b164a69b72dd305115541ef",
+      "bytes": 6246
+    }
+  },
+  "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+  "main": "ab159a5a8c23e4430882e4d69401802f49abb18c",
+  "logGroup": "/aws/events/cc-r2-deployments",
+  "events": [
+    {
+      "time": "2026-12-21T06:56:03Z",
+      "deploymentId": "d-TNNZYOJHN",
+      "groupName": "canary",
+      "state": "START"
+    },
+    {
+      "time": "2026-12-21T06:57:53Z",
+      "deploymentId": "d-TNNZYOJHN",
+      "groupName": "canary",
+      "state": "SUCCESS"
+    },
+    {
+      "time": "2026-12-21T06:58:40Z",
+      "deploymentId": "d-X3R53LJHN",
+      "groupName": "production",
+      "state": "START"
+    },
+    {
+      "time": "2026-12-21T07:01:39Z",
+      "deploymentId": "d-X3R53LJHN",
+      "groupName": "production",
+      "state": "SUCCESS"
+    },
+    {
+      "time": "2026-12-22T15:24:24Z",
+      "deploymentId": "d-6RZOFNFIN",
+      "groupName": "staging",
+      "state": "START"
+    },
+    {
+      "time": "2026-12-22T15:25:13Z",
+      "deploymentId": "d-6RZOFNFIN",
+      "groupName": "staging",
+      "state": "FAILURE"
+    },
+    {
+      "time": "2026-12-22T15:25:14Z",
+      "deploymentId": "d-K29NB0GIN",
+      "groupName": "staging",
+      "state": "START"
+    },
+    {
+      "time": "2026-12-22T15:25:21Z",
+      "deploymentId": "d-K29NB0GIN",
+      "groupName": "staging",
+      "state": "SUCCESS"
+    },
+    {
+      "time": "2026-12-22T15:42:14Z",
+      "deploymentId": "d-T6F4B0GIN",
+      "groupName": "staging",
+      "state": "START"
+    },
+    {
+      "time": "2026-12-22T15:42:21Z",
+      "deploymentId": "d-T6F4B0GIN",
+      "groupName": "staging",
+      "state": "SUCCESS"
+    },
+    {
+      "time": "2026-12-22T15:47:50Z",
+      "deploymentId": "d-TK22M3GIN",
+      "groupName": "staging",
+      "state": "START"
+    },
+    {
+      "time": "2026-12-22T15:48:11Z",
+      "deploymentId": "d-TK22M3GIN",
+      "groupName": "staging",
+      "state": "STOP"
+    },
+    {
+      "time": "2026-12-22T15:48:11Z",
+      "deploymentId": "d-8QRVJPFIN",
+      "groupName": "staging",
+      "state": "START"
+    },
+    {
+      "time": "2026-12-22T15:48:13Z",
+      "deploymentId": "d-8QRVJPFIN",
+      "groupName": "staging",
+      "state": "FAILURE"
+    },
+    {
+      "time": "2026-12-23T01:05:11Z",
+      "deploymentId": "d-CZATGAPIN",
+      "groupName": "staging",
+      "state": "START"
+    },
+    {
+      "time": "2026-12-23T01:05:59Z",
+      "deploymentId": "d-CZATGAPIN",
+      "groupName": "staging",
+      "state": "SUCCESS"
+    },
+    {
+      "time": "2026-12-23T01:06:29Z",
+      "deploymentId": "d-FE01T5PIN",
+      "groupName": "canary",
+      "state": "START"
+    },
+    {
+      "time": "2026-12-23T01:09:35Z",
+      "deploymentId": "d-FE01T5PIN",
+      "groupName": "canary",
+      "state": "SUCCESS"
+    },
+    {
+      "time": "2026-12-23T01:15:23Z",
+      "deploymentId": "d-NKY372QIN",
+      "groupName": "production",
+      "state": "START"
+    },
+    {
+      "time": "2026-12-23T01:17:45Z",
+      "deploymentId": "d-NKY372QIN",
+      "groupName": "production",
+      "state": "SUCCESS"
+    }
+  ],
+  "temporaryResources": {
+    "alb": [],
+    "targets": [],
+    "groups": []
+  },
+  "stopRequestId": "89b98035-9117-41f8-8bcb-47f559e44ff9",
+  "shutdown": {
+    "instanceStates": {
+      "i-011eacd0817586d31": "stopped",
+      "i-0398e84f3cf67d151": "stopped",
+      "i-0a78bb03ea8b5f887": "stopped",
+      "i-08e27b4d0dc7daee2": "stopped",
+      "i-0593ce6472b2a703d": "stopped"
+    },
+    "checkedAt": "2026-12-24 14:30:56.507246+07:00"
+  }
+}
