@@ -1,5 +1,18 @@
 # Kết quả triển khai Tuần 3
 
+## Rà soát ngày 25/12/2026
+
+Đã kiểm tra 12 ảnh, 7 tệp JSON và CSV của Tuần 3. Cả 10 deployment có ảnh và log tương ứng. CSV ghi đủ 300 phản hồi HTTP 200 trong 311,558 giây, gồm 37 từ Canary và 263 từ Production. Hai lần duyệt đều có thời điểm, điều kiện và deployment ID trong [log triển khai](alb-2026-12-23.json). AWS Academy hiển thị phiên Lab đã kết thúc lúc kiểm tra ngày 25/12.
+
+| Commit nguồn trên CodeCommit | Gói ZIP | Deployment ID trong Tuần 3 |
+|---|---|---|
+| `7a766fe6bb9f` | `1797518652356050071.zip` | `d-TNNZYOJHN`, `d-X3R53LJHN`, `d-K29NB0GIN`, `d-T6F4B0GIN`, `d-8QRVJPFIN` |
+| `7a766fe6bb9f` | Bản sao thử mã 42 · `20261222T222416-exit42.zip` | `d-6RZOFNFIN` |
+| `7a766fe6bb9f` | Bản sao thử alarm · `20261222T224612-alarm.zip` | `d-TK22M3GIN` |
+| `ab159a5a8c23` | `1797987911332341325.zip` | `d-CZATGAPIN`, `d-FE01T5PIN`, `d-NKY372QIN` |
+
+[Bản đối chiếu từ AWS ngày 24/12](review-2026-12-24.json) lưu đường dẫn đầy đủ, SHA-256 của từng ZIP, thời điểm của 20 sự kiện CloudWatch và trạng thái đã dừng của cả 5 EC2.
+
 ## Đối chiếu ngày 24/12/2026
 
 [Ảnh CodeDeploy](review-2026-12-24.jpg) · [Log đối chiếu AWS](review-2026-12-24.json) · [Dashboard](monitoring-2026-12-20.jpg) · [Cấu hình giám sát](monitoring-2026-12-20.json)
