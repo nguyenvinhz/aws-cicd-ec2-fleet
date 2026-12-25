@@ -181,6 +181,8 @@ Hai script trả mã thoát khác 0 nếu chưa xác nhận được cả `Stopp
 
 Trong buổi 23/12, CloudShell là máy đo. [alb23.py](../learner/alb23.py) kiểm tra bản nền, tạo ALB và dọn tài nguyên. [release23.py](../learner/release23.py) kiểm tra ZIP, thu log và đo 300 yêu cầu thay cho đoạn PowerShell ở mục 6. Hai lệnh `canary` và `production` cần được chạy riêng sau khi duyệt từng bước. Các script này dùng ID và lịch sử của Lab đầu buổi 23/12.
 
+Người trực tiếp thao tác có thể đặt `CC_RELEASE_OPERATOR` trước khi chạy lệnh duyệt. Ví dụ, khi Nguyễn Quang Vinh tự chạy bước Canary, dùng `CC_RELEASE_OPERATOR='Nguyễn Quang Vinh' python3 -B release23.py canary`. Nếu bỏ trống, log ghi `Not specified`.
+
 Bật cả 5 máy và kiểm tra bản nền. Dùng VPC `vpc-053560c848e1971c3` của Tuần 1.
 
 | Thành phần | Cấu hình |

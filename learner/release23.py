@@ -3,6 +3,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import time
 import zipfile
 from collections import Counter
@@ -102,6 +103,7 @@ def staging():
 
 def promote(g):
     # Invoke one group at a time after the operator reviews the previous checkpoint.
+    operator = os.environ.get("CC_RELEASE_OPERATOR", "").strip() or "Not specified"
     canary = g == "canary"
     previous = "staging" if canary else "canary"
     check(g not in data["ids"] and data["deployments"][previous]["status"] == "Succeeded", "Check deployment IDs")
@@ -119,7 +121,7 @@ def promote(g):
     snapshot(g+"Gate", list(data["ids"]), 0 if canary else 10)
     prior = data["ids"][previous]
     reason = "Staging hooks passed and canary weight zero" if canary else "300 valid responses, both versions, 5+ minutes"
-    data[g+"Gate"].update(operator="Codex via CloudShell", decision="approve", time=now(), reason=reason,
+    data[g+"Gate"].update(operator=operator, decision="approve", time=now(), reason=reason,
                           sourceId=prior, previousId=cfg["lastSuccessfulDeployment"]["deploymentId"])
     save()
     result = a.cd.create_deployment(applicationName=a.APP, deploymentGroupName=g, revision=data["revision"],

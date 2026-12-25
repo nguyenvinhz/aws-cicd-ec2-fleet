@@ -48,7 +48,7 @@ Ba nhóm dùng chung commit CodeCommit `7a766fe6bb9ffc3e33e9fa5738bbe30785f50f3f
 
 ### Kiểm tra trước khi triển khai
 
-Codex thực hiện qua CloudShell theo yêu cầu của Nguyễn Quang Vinh. Thời gian dưới đây theo UTC+7. Cả 11 alarm đều `OK` trước mỗi lần triển khai.
+Em dùng `week2-good-2` làm bản nền cho Canary và Production. Hai lần duyệt được thực hiện qua CloudShell khi cả 11 alarm đều `OK`. Bảng ghi thời điểm theo UTC+7.
 
 | Thời điểm | Chuyển nhóm | Căn cứ |
 |---|---|---|
@@ -91,7 +91,7 @@ Cả ba nhóm dùng commit CodeCommit `ab159a5a8c23e4430882e4d69401802f49abb18c`
 
 ### Hai lần duyệt
 
-Codex thực hiện từng lần duyệt qua CloudShell theo yêu cầu của Nguyễn Quang Vinh. Thời gian theo UTC+7. Tại cả hai thời điểm, cả 4 target đều `healthy` và 11/11 alarm đều `OK`.
+Em xác nhận phạm vi thử nghiệm ALB và yêu cầu đo lưu lượng Canary trước khi triển khai lên Production. Hai lần duyệt được thực hiện qua CloudShell khi cả 4 target đều `healthy` và 11 alarm đều `OK`. Thời điểm trong bảng dùng UTC+7. [Log hai lần duyệt](alb-2026-12-23.json)
 
 | Giờ | Quyết định | Căn cứ |
 |---|---|---|
