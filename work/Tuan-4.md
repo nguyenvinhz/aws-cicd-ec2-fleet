@@ -53,5 +53,5 @@ Tiếp tục yêu cầu áp dụng từ Tuần 2 theo phản hồi GVHD: mỗi n
 
 | Ngày | Sinh viên | Công việc đã làm | Giờ thực tế | Bằng chứng/commit |
 |---|---|---|---:|---|
-|  | Nguyễn Quang Vinh |  |  |  |
+| 27/12/2026 | Nguyễn Quang Vinh | Rà góp ý Tuần 3 và hướng dẫn demo. Kiểm tra cục bộ AppSpec, 5 hook và 4 bài test ứng dụng. Xác nhận gate trả mã 42 trên Staging và chặn cấu hình lỗi ở Canary/Production. Lập danh sách chuẩn bị demo và cập nhật checklist trong guide. | 1 giờ | [Kết quả kiểm tra cục bộ](../docs/bang-chung/tuan-4/kiem-tra-2026-12-27.md) · [Checklist trong guide](../guide/Tuan-4.md#checklist-sau-khi-tự-chạy) |
 
