@@ -4,7 +4,7 @@
 
 Chạy demo đầu-cuối có thể lặp lại, thu evidence thật, hoàn thành report/video tối đa 10 phút, tính cost và dọn tài nguyên theo yêu cầu Learner Lab.
 
-**Trạng thái:** kế hoạch, chưa thực hiện. Chỉ cập nhật worklog và kết quả khi có công việc thực tế.
+**Trạng thái:** Đã kiểm tra cục bộ ngày 27/12 và hoàn tất kiểm kê Lab ngày 28/12. Buổi demo triển khai dự kiến ngày 29/12.
 
 ## Kịch bản kiểm tra tổng thể
 
@@ -54,4 +54,5 @@ Tiếp tục yêu cầu áp dụng từ Tuần 2 theo phản hồi GVHD: mỗi n
 | Ngày | Sinh viên | Công việc đã làm | Giờ thực tế | Bằng chứng/commit |
 |---|---|---|---:|---|
 | 27/12/2026 | Nguyễn Quang Vinh | Rà góp ý Tuần 3 và hướng dẫn demo. Kiểm tra cục bộ AppSpec, 5 hook và 4 bài test ứng dụng. Xác nhận gate trả mã 42 trên Staging và chặn cấu hình lỗi ở Canary/Production. Lập danh sách chuẩn bị demo và cập nhật checklist trong guide. | 1 giờ | [Kết quả kiểm tra cục bộ](../docs/bang-chung/tuan-4/kiem-tra-2026-12-27.md) · [Checklist trong guide](../guide/Tuan-4.md#checklist-sau-khi-tự-chạy) |
+| 28/12/2026 | Nguyễn Quang Vinh | Kiểm kê qua SSM, cả 5 EC2 trả HTTP 200 với `week3-good-1`. Đối chiếu 3 nhóm CodeDeploy và ZIP trên S3. Xác nhận 11/11 alarm `OK` và 1 đăng ký SNS. Chọn watcher trên CloudShell và duyệt thủ công cho buổi demo. Dừng cả 5 máy và kết thúc Lab. | 1 giờ 15 phút | [Kiểm kê](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md) · [JSON](../docs/bang-chung/tuan-4/inventory-2026-12-28.json) · [Ảnh dừng máy](../docs/bang-chung/tuan-4/shutdown-2026-12-28.jpg) |
 

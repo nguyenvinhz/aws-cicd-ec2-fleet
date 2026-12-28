@@ -401,6 +401,14 @@ Lập bảng kết quả trong `docs/bang-chung/tuan-4/ket-qua.md` khi có minh 
 - [x] Đọc AppSpec, đối chiếu 5 hook và kiểm tra cú pháp các đoạn Bash trong guide.
 - [x] Chạy 4 bài test ứng dụng và thử gate trên bản sao cục bộ, gồm mã 42, cấu hình HTTP 503 và chặn cấu hình lỗi ở Canary/Production.
 
+**Kiểm kê Lab ngày 28/12** · [Kết quả kiểm kê](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md)
+
+- [x] Đối chiếu 5 EC2 theo tag, kiểm tra SSM và xác nhận cả 5 máy trả HTTP 200 với `week3-good-1`.
+- [x] Đối chiếu 3 nhóm CodeDeploy, cấu hình rollback, commit CodeCommit và SHA-256 của ZIP trên S3.
+- [x] Kiểm tra cấu hình 11 alarm, dashboard, EventBridge và đăng ký SNS. Chọn watcher trên CloudShell và hai lần duyệt thủ công cho buổi demo.
+- [x] Xác nhận 11/11 alarm `OK` lúc 21:43:11. Lưu [ảnh kiểm kê](../docs/bang-chung/tuan-4/inventory-2026-12-28.jpg) và [nhật ký JSON](../docs/bang-chung/tuan-4/inventory-2026-12-28.json).
+- [x] Xác nhận [5 EC2 đã dừng](../docs/bang-chung/tuan-4/shutdown-2026-12-28.jpg). Sau khi End Lab, AWS Academy hiển thị `Terminated` và `00:00`.
+
 **Triển khai trên Lab và hoàn thiện bài nộp**
 
 - [ ] CodeCommit, AppSpec, hook và 3 deployment group đã đối chiếu.

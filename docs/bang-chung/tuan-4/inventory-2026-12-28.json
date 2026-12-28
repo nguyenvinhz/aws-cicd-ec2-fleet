@@ -1,0 +1,421 @@
+{
+  "accountId": "471112951492",
+  "region": "us-east-1",
+  "application": "cloudcomputing-r2-demo",
+  "startedAt": "2026-12-28T21:37:38+07:00",
+  "fleetInitial": {
+    "i-011eacd0817586d31": {
+      "state": "running",
+      "env": "staging",
+      "name": "cc-r2-staging-1",
+      "az": "us-east-1a",
+      "securityGroup": "sg-05d1e943a621b4b88",
+      "instanceProfile": "LabInstanceProfile",
+      "Project": "CloudComputing-R2",
+      "Owner": "NguyenQuangVinh"
+    },
+    "i-0398e84f3cf67d151": {
+      "state": "running",
+      "env": "canary",
+      "name": "cc-r2-canary-2",
+      "az": "us-east-1b",
+      "securityGroup": "sg-05d1e943a621b4b88",
+      "instanceProfile": "LabInstanceProfile",
+      "Project": "CloudComputing-R2",
+      "Owner": "NguyenQuangVinh"
+    },
+    "i-0a78bb03ea8b5f887": {
+      "state": "running",
+      "env": "production",
+      "name": "cc-r2-production-2",
+      "az": "us-east-1b",
+      "securityGroup": "sg-05d1e943a621b4b88",
+      "instanceProfile": "LabInstanceProfile",
+      "Project": "CloudComputing-R2",
+      "Owner": "NguyenQuangVinh"
+    },
+    "i-08e27b4d0dc7daee2": {
+      "state": "running",
+      "env": "production",
+      "name": "cc-r2-production-1",
+      "az": "us-east-1a",
+      "securityGroup": "sg-05d1e943a621b4b88",
+      "instanceProfile": "LabInstanceProfile",
+      "Project": "CloudComputing-R2",
+      "Owner": "NguyenQuangVinh"
+    },
+    "i-0593ce6472b2a703d": {
+      "state": "running",
+      "env": "canary",
+      "name": "cc-r2-canary-1",
+      "az": "us-east-1a",
+      "securityGroup": "sg-05d1e943a621b4b88",
+      "instanceProfile": "LabInstanceProfile",
+      "Project": "CloudComputing-R2",
+      "Owner": "NguyenQuangVinh"
+    }
+  },
+  "groups": {
+    "staging": {
+      "deploymentId": "d-CZATGAPIN",
+      "revision": {
+        "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+        "key": "revisions/ab159a5a8c23e4430882e4d69401802f49abb18c/1797987911332341325.zip",
+        "bundleType": "zip"
+      },
+      "deploymentGroupName": "staging",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+      },
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "ec2TagSet": {
+        "ec2TagSetList": [
+          [
+            {
+              "Key": "Project",
+              "Value": "CloudComputing-R2",
+              "Type": "KEY_AND_VALUE"
+            }
+          ],
+          [
+            {
+              "Key": "Env",
+              "Value": "staging",
+              "Type": "KEY_AND_VALUE"
+            }
+          ]
+        ]
+      },
+      "alarmConfiguration": {
+        "enabled": true,
+        "ignorePollAlarmFailure": false,
+        "alarms": [
+          {
+            "name": "cc-r2-i-011eacd0817586d31-Instance"
+          },
+          {
+            "name": "cc-r2-i-011eacd0817586d31-System"
+          }
+        ]
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_FAILURE",
+          "DEPLOYMENT_STOP_ON_ALARM"
+        ]
+      },
+      "serviceRoleArn": "arn:aws:iam::471112951492:role/LabRole"
+    },
+    "canary": {
+      "deploymentId": "d-FE01T5PIN",
+      "revision": {
+        "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+        "key": "revisions/ab159a5a8c23e4430882e4d69401802f49abb18c/1797987911332341325.zip",
+        "bundleType": "zip",
+        "eTag": "2d44703c415891d224cbf4650c898100"
+      },
+      "deploymentGroupName": "canary",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+      },
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "ec2TagSet": {
+        "ec2TagSetList": [
+          [
+            {
+              "Key": "Project",
+              "Value": "CloudComputing-R2",
+              "Type": "KEY_AND_VALUE"
+            }
+          ],
+          [
+            {
+              "Key": "Env",
+              "Value": "canary",
+              "Type": "KEY_AND_VALUE"
+            }
+          ]
+        ]
+      },
+      "alarmConfiguration": {
+        "enabled": true,
+        "ignorePollAlarmFailure": false,
+        "alarms": [
+          {
+            "name": "cc-r2-i-0398e84f3cf67d151-Instance"
+          },
+          {
+            "name": "cc-r2-i-0593ce6472b2a703d-Instance"
+          },
+          {
+            "name": "cc-r2-i-0593ce6472b2a703d-System"
+          },
+          {
+            "name": "cc-r2-i-0398e84f3cf67d151-System"
+          }
+        ]
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_FAILURE",
+          "DEPLOYMENT_STOP_ON_ALARM"
+        ]
+      },
+      "serviceRoleArn": "arn:aws:iam::471112951492:role/LabRole"
+    },
+    "production": {
+      "deploymentId": "d-NKY372QIN",
+      "revision": {
+        "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+        "key": "revisions/ab159a5a8c23e4430882e4d69401802f49abb18c/1797987911332341325.zip",
+        "bundleType": "zip",
+        "eTag": "2d44703c415891d224cbf4650c898100"
+      },
+      "deploymentGroupName": "production",
+      "deploymentStyle": {
+        "deploymentType": "IN_PLACE",
+        "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+      },
+      "deploymentConfigName": "CodeDeployDefault.OneAtATime",
+      "ec2TagSet": {
+        "ec2TagSetList": [
+          [
+            {
+              "Key": "Project",
+              "Value": "CloudComputing-R2",
+              "Type": "KEY_AND_VALUE"
+            }
+          ],
+          [
+            {
+              "Key": "Env",
+              "Value": "production",
+              "Type": "KEY_AND_VALUE"
+            }
+          ]
+        ]
+      },
+      "alarmConfiguration": {
+        "enabled": true,
+        "ignorePollAlarmFailure": false,
+        "alarms": [
+          {
+            "name": "cc-r2-i-08e27b4d0dc7daee2-Instance"
+          },
+          {
+            "name": "cc-r2-i-0a78bb03ea8b5f887-Instance"
+          },
+          {
+            "name": "cc-r2-i-0a78bb03ea8b5f887-System"
+          },
+          {
+            "name": "cc-r2-i-08e27b4d0dc7daee2-System"
+          }
+        ]
+      },
+      "autoRollbackConfiguration": {
+        "enabled": true,
+        "events": [
+          "DEPLOYMENT_FAILURE",
+          "DEPLOYMENT_STOP_ON_ALARM"
+        ]
+      },
+      "serviceRoleArn": "arn:aws:iam::471112951492:role/LabRole"
+    }
+  },
+  "release": {
+    "repository": "cloudcomputing-r2-demo",
+    "branch": "main",
+    "commit": "ab159a5a8c23e4430882e4d69401802f49abb18c",
+    "s3Bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+    "key": "revisions/ab159a5a8c23e4430882e4d69401802f49abb18c/1797987911332341325.zip",
+    "sha256": "0a848bd994b34fc701873bd1416af1a2dbcc03898b164a69b72dd305115541ef",
+    "blockPublicAccess": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": true,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": true
+    }
+  },
+  "deploymentPath": {
+    "selected": "CloudShell watcher and manual promotions",
+    "releaseCreated": false,
+    "codePipelineList": "allowed",
+    "matchingPipelines": [],
+    "labRoleCodePipelineTrust": false
+  },
+  "monitoring": {
+    "dashboard": "cc-r2-week3",
+    "rule": {
+      "Name": "cc-r2-deployments",
+      "State": "ENABLED"
+    },
+    "logGroup": "/aws/events/cc-r2-deployments",
+    "failuresMetric": "CloudComputingR2/CodeDeploy DeploymentFailures",
+    "sns": {
+      "topic": "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts",
+      "emailSubscriptions": {
+        "confirmed": 1
+      }
+    }
+  },
+  "managedInstances": {
+    "i-011eacd0817586d31": {
+      "PingStatus": "Online",
+      "AgentVersion": "3.3.5828.0"
+    },
+    "i-0398e84f3cf67d151": {
+      "PingStatus": "Online",
+      "AgentVersion": "3.3.5828.0"
+    },
+    "i-0593ce6472b2a703d": {
+      "PingStatus": "Online",
+      "AgentVersion": "3.3.5828.0"
+    },
+    "i-0a78bb03ea8b5f887": {
+      "PingStatus": "Online",
+      "AgentVersion": "3.3.5828.0"
+    },
+    "i-08e27b4d0dc7daee2": {
+      "PingStatus": "Online",
+      "AgentVersion": "3.3.5828.0"
+    }
+  },
+  "fleetDuring": {
+    "i-011eacd0817586d31": {
+      "state": "running",
+      "env": "staging",
+      "name": "cc-r2-staging-1",
+      "az": "us-east-1a",
+      "securityGroup": "sg-05d1e943a621b4b88",
+      "instanceProfile": "LabInstanceProfile",
+      "Project": "CloudComputing-R2",
+      "Owner": "NguyenQuangVinh"
+    },
+    "i-0398e84f3cf67d151": {
+      "state": "running",
+      "env": "canary",
+      "name": "cc-r2-canary-2",
+      "az": "us-east-1b",
+      "securityGroup": "sg-05d1e943a621b4b88",
+      "instanceProfile": "LabInstanceProfile",
+      "Project": "CloudComputing-R2",
+      "Owner": "NguyenQuangVinh"
+    },
+    "i-0a78bb03ea8b5f887": {
+      "state": "running",
+      "env": "production",
+      "name": "cc-r2-production-2",
+      "az": "us-east-1b",
+      "securityGroup": "sg-05d1e943a621b4b88",
+      "instanceProfile": "LabInstanceProfile",
+      "Project": "CloudComputing-R2",
+      "Owner": "NguyenQuangVinh"
+    },
+    "i-08e27b4d0dc7daee2": {
+      "state": "running",
+      "env": "production",
+      "name": "cc-r2-production-1",
+      "az": "us-east-1a",
+      "securityGroup": "sg-05d1e943a621b4b88",
+      "instanceProfile": "LabInstanceProfile",
+      "Project": "CloudComputing-R2",
+      "Owner": "NguyenQuangVinh"
+    },
+    "i-0593ce6472b2a703d": {
+      "state": "running",
+      "env": "canary",
+      "name": "cc-r2-canary-1",
+      "az": "us-east-1a",
+      "securityGroup": "sg-05d1e943a621b4b88",
+      "instanceProfile": "LabInstanceProfile",
+      "Project": "CloudComputing-R2",
+      "Owner": "NguyenQuangVinh"
+    }
+  },
+  "ssmCommandId": "3d3eac24-8caf-4ec5-8370-37461cb75608",
+  "health": {
+    "i-0a78bb03ea8b5f887": {
+      "deploymentService": "active",
+      "applicationService": "active",
+      "http": 200,
+      "body": {
+        "status": "ok",
+        "version": "week3-good-1"
+      }
+    },
+    "i-08e27b4d0dc7daee2": {
+      "deploymentService": "active",
+      "applicationService": "active",
+      "http": 200,
+      "body": {
+        "status": "ok",
+        "version": "week3-good-1"
+      }
+    },
+    "i-0593ce6472b2a703d": {
+      "deploymentService": "active",
+      "applicationService": "active",
+      "http": 200,
+      "body": {
+        "status": "ok",
+        "version": "week3-good-1"
+      }
+    },
+    "i-0398e84f3cf67d151": {
+      "deploymentService": "active",
+      "applicationService": "active",
+      "http": 200,
+      "body": {
+        "status": "ok",
+        "version": "week3-good-1"
+      }
+    },
+    "i-011eacd0817586d31": {
+      "deploymentService": "active",
+      "applicationService": "active",
+      "http": 200,
+      "body": {
+        "status": "ok",
+        "version": "week3-good-1"
+      }
+    }
+  },
+  "alarms": {
+    "cc-r2-deployment-failures": "OK",
+    "cc-r2-i-011eacd0817586d31-Instance": "OK",
+    "cc-r2-i-011eacd0817586d31-System": "OK",
+    "cc-r2-i-0398e84f3cf67d151-Instance": "OK",
+    "cc-r2-i-0398e84f3cf67d151-System": "OK",
+    "cc-r2-i-0593ce6472b2a703d-Instance": "OK",
+    "cc-r2-i-0593ce6472b2a703d-System": "OK",
+    "cc-r2-i-08e27b4d0dc7daee2-Instance": "OK",
+    "cc-r2-i-08e27b4d0dc7daee2-System": "OK",
+    "cc-r2-i-0a78bb03ea8b5f887-Instance": "OK",
+    "cc-r2-i-0a78bb03ea8b5f887-System": "OK"
+  },
+  "checkedAt": "2026-12-28T21:43:11+07:00",
+  "shutdown": {
+    "requestedAt": "2026-12-28T21:55:10+07:00",
+    "before": {
+      "i-011eacd0817586d31": "running",
+      "i-0398e84f3cf67d151": "running",
+      "i-0a78bb03ea8b5f887": "running",
+      "i-08e27b4d0dc7daee2": "running",
+      "i-0593ce6472b2a703d": "running"
+    },
+    "stopRequestId": "3341c24d-99fa-404a-b34a-f037c09b3b20",
+    "instanceStates": {
+      "i-011eacd0817586d31": "stopped",
+      "i-0398e84f3cf67d151": "stopped",
+      "i-0a78bb03ea8b5f887": "stopped",
+      "i-08e27b4d0dc7daee2": "stopped",
+      "i-0593ce6472b2a703d": "stopped"
+    },
+    "checkedAt": "2026-12-28T21:55:43+07:00"
+  }
+}
