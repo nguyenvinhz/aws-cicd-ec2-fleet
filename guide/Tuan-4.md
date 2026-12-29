@@ -413,12 +413,16 @@ Lập bảng kết quả trong `docs/bang-chung/tuan-4/ket-qua.md` khi có minh 
 - [x] Ghi [tài nguyên giữ lại và lý do](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md#tài-nguyên-giữ-lại) cho buổi demo.
 - [ ] Xác minh chi phí riêng của phiên 28/12. [Các mốc credit hiện có](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md#theo-dõi-credit) thiếu số đọc ngay lúc kết thúc phiên.
 
-**Triển khai trên Lab và hoàn thiện bài nộp**
+**Demo trên Lab ngày 29/12** · [Kết quả](../docs/bang-chung/tuan-4/ket-qua.md) · [Nhật ký JSON](../docs/bang-chung/tuan-4/demo-2026-12-29.json)
 
-- [ ] CodeCommit, AppSpec, hook và 3 deployment group đã đối chiếu.
-- [ ] Staging thành công, đủ hai lần duyệt và ba nhóm dùng cùng ZIP.
-- [ ] Có rule 0/100 → 10/90 → 0/100, CSV và tỷ lệ theo phiên bản.
-- [ ] Có log ca chặn trước cài đặt, ca 503, rollback và lịch sử Canary/Production để đối chiếu.
-- [ ] Có dashboard, lịch sử alarm, sự kiện CloudWatch và minh chứng SNS.
+- [x] Đối chiếu commit CodeCommit `eeb4eb3`, AppSpec, 5 hook và 3 nhóm triển khai. 4/4 bài kiểm thử đạt.
+- [x] [Hai lần duyệt](../docs/bang-chung/tuan-4/ket-qua.md#quyết-định-duyệt) lúc 11:03:27 và 11:13:17. Staging `d-HUSSHOPMN`, Canary `d-LL5NI0RMN` và Production `d-WLQNJGQMN` dùng cùng ZIP và đều thành công.
+- [x] Kiểm tra rule [0/100](../docs/bang-chung/tuan-4/alb-before-2026-12-29.jpg) → [10/90](../docs/bang-chung/tuan-4/alb-canary-2026-12-29.jpg) → [0/100](../docs/bang-chung/tuan-4/alb-after-2026-12-29.jpg). [CSV](../docs/bang-chung/tuan-4/canary-2026-12-29.csv) có 300/300 HTTP 200 trong 311,931 giây. Canary nhận 33 yêu cầu (11%), Production nhận 267 (89%).
+- [x] Thử [mã 42](../docs/bang-chung/tuan-4/blocked-2026-12-29.jpg) và [HTTP 503](../docs/bang-chung/tuan-4/unhealthy-2026-12-29.jpg) riêng trên Staging. Hai lần tự khôi phục thành công. Lịch sử Canary và Production giữ nguyên.
+- [x] Đối chiếu [dashboard](../docs/bang-chung/tuan-4/dashboard-2026-12-29.jpg), 14 sự kiện CloudWatch của 7 ID và hai thư SNS [lúc 11:17:37](../docs/bang-chung/tuan-4/sns-2026-12-29.jpg) và [lúc 11:35:37](../docs/bang-chung/tuan-4/sns-unhealthy-2026-12-29.jpg).
+- [x] Xác nhận đủ 11 alarm `OK`, gỡ ALB, 2 nhóm đích và 2 security group tạm. [Cả 5 EC2 đã dừng](../docs/bang-chung/tuan-4/cleanup-2026-12-29.jpg) và dùng lại nhóm mạng gốc.
+- [x] Ghi [credit và tài nguyên giữ lại](../docs/bang-chung/tuan-4/ket-qua.md#dọn-tài-nguyên-và-theo-dõi-credit). [End Lab](../docs/bang-chung/tuan-4/budget-after-2026-12-29.jpg) lúc 11:53, trạng thái `Terminated`, đồng hồ `00:00`. Mức lũy kế 4,50/50 USD chưa tách được chi phí của riêng phiên này.
+
+**Hoàn thiện bài nộp**
+
 - [ ] Có commit, báo cáo, sơ đồ, README và video demo tối đa 10 phút.
-- [ ] Đã lưu chi phí, trạng thái 5 EC2 và tài nguyên còn giữ. Learner Lab đã kết thúc.
