@@ -401,13 +401,17 @@ Lập bảng kết quả trong `docs/bang-chung/tuan-4/ket-qua.md` khi có minh 
 - [x] Đọc AppSpec, đối chiếu 5 hook và kiểm tra cú pháp các đoạn Bash trong guide.
 - [x] Chạy 4 bài test ứng dụng và thử gate trên bản sao cục bộ, gồm mã 42, cấu hình HTTP 503 và chặn cấu hình lỗi ở Canary/Production.
 
-**Kiểm kê Lab ngày 28/12** · [Kết quả kiểm kê](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md)
+**Kiểm kê Lab ngày 28/12** · [Kết quả kiểm kê](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md) · [Nhật ký JSON](../docs/bang-chung/tuan-4/inventory-2026-12-28.json)
 
-- [x] Đối chiếu 5 EC2 theo tag, kiểm tra SSM và xác nhận cả 5 máy trả HTTP 200 với `week3-good-1`.
-- [x] Đối chiếu 3 nhóm CodeDeploy, cấu hình rollback, commit CodeCommit và SHA-256 của ZIP trên S3.
-- [x] Kiểm tra cấu hình 11 alarm, dashboard, EventBridge và đăng ký SNS. Chọn watcher trên CloudShell và hai lần duyệt thủ công cho buổi demo.
-- [x] Xác nhận 11/11 alarm `OK` lúc 21:43:11. Lưu [ảnh kiểm kê](../docs/bang-chung/tuan-4/inventory-2026-12-28.jpg) và [nhật ký JSON](../docs/bang-chung/tuan-4/inventory-2026-12-28.json).
-- [x] Xác nhận [5 EC2 đã dừng](../docs/bang-chung/tuan-4/shutdown-2026-12-28.jpg). Sau khi End Lab, AWS Academy hiển thị `Terminated` và `00:00`.
+- [x] Mở Lab tại `us-east-1`. Đối chiếu ID và tag `Project`, `Owner`, `Env` của 1 máy Staging, 2 máy Canary và 2 máy Production.
+- [x] Xác nhận 5/5 máy `Online` qua SSM. Dịch vụ CodeDeploy và ứng dụng đều `active`. Cả 5 lần gọi `/health` trả HTTP 200 với `week3-good-1`.
+- [x] Đối chiếu 3 deployment ID với Tuần 3. Cả ba nhóm dùng cùng ZIP trên S3, khớp SHA-256 và commit trên nhánh `main` của CodeCommit. Bốn mục Block Public Access đều bật.
+- [x] Kiểm tra từng nhóm CodeDeploy triển khai theo `OneAtATime`, gắn lần lượt 2/4/4 alarm và bật rollback khi triển khai lỗi hoặc bị alarm dừng.
+- [x] Kiểm tra dashboard, rule EventBridge và log group. Xác nhận 11/11 alarm `OK` lúc 21:43:11 và 1 đăng ký email SNS đã xác nhận. Lưu [ảnh đầu buổi](../docs/bang-chung/tuan-4/inventory-2026-12-28.jpg).
+- [x] Kiểm tra quyền CodePipeline và `LabRole`. Chọn [watcher trên CloudShell](../learner/watch-staging.py) và hai lần duyệt thủ công cho buổi demo.
+- [x] Lưu [ảnh 5 máy đã dừng](../docs/bang-chung/tuan-4/shutdown-2026-12-28.jpg) và đối chiếu SHA-256 của JSON. Sau khi End Lab, AWS Academy hiển thị `Terminated` và `00:00`.
+- [x] Ghi [tài nguyên giữ lại và lý do](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md#tài-nguyên-giữ-lại) cho buổi demo.
+- [ ] Xác minh chi phí riêng của phiên 28/12. [Các mốc credit hiện có](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md#theo-dõi-credit) thiếu số đọc ngay lúc kết thúc phiên.
 
 **Triển khai trên Lab và hoàn thiện bài nộp**
 
