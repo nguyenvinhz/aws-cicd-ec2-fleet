@@ -423,6 +423,14 @@ Lập bảng kết quả trong `docs/bang-chung/tuan-4/ket-qua.md` khi có minh 
 - [x] Xác nhận đủ 11 alarm `OK`, gỡ ALB, 2 nhóm đích và 2 security group tạm. [Cả 5 EC2 đã dừng](../docs/bang-chung/tuan-4/cleanup-2026-12-29.jpg) và dùng lại nhóm mạng gốc.
 - [x] Ghi [credit và tài nguyên giữ lại](../docs/bang-chung/tuan-4/ket-qua.md#dọn-tài-nguyên-và-theo-dõi-credit). [End Lab](../docs/bang-chung/tuan-4/budget-after-2026-12-29.jpg) lúc 11:53, trạng thái `Terminated`, đồng hồ `00:00`. Mức lũy kế 4,50/50 USD chưa tách được chi phí của riêng phiên này.
 
+**Đối chiếu ngày 30/12** · [Bảng minh chứng](../docs/bang-chung/tuan-4/ket-qua.md#đối-chiếu-ngày-3012) · [JSON kiểm kê](../docs/bang-chung/tuan-4/review-2026-12-30.json)
+
+- [x] Đọc lại 7 deployment trên CodeDeploy. Đối chiếu 14 sự kiện CloudWatch, hai lần duyệt của Nguyễn Quang Vinh và hai cặp ID lỗi → rollback.
+- [x] Tính lại SHA-256 của [3 ZIP trên S3](../docs/bang-chung/tuan-4/s3-review-2026-12-30.jpg) và CSV 300 dòng. Kiểm tra 31 mốc 10/90, 33 yêu cầu Canary và 267 yêu cầu Production.
+- [x] So giờ chuyển alarm với hai thư và chỉ số SNS ngày 29/12. Đã giao 2 thông báo, không có lần giao lỗi.
+- [x] Xuất [chi phí 27–29/12 UTC](../docs/bang-chung/tuan-4/costs-2026-12-27-29.csv) theo ngày và dịch vụ. Đối chiếu [credit và tài nguyên giữ lại](../docs/bang-chung/tuan-4/ket-qua.md#chi-phí-và-tài-nguyên-giữ-lại).
+- [x] Xác nhận 5 EC2 đã dừng, giữ 50 GiB EBS và không còn ALB, nhóm đích hay security group tạm. [End Lab](../docs/bang-chung/tuan-4/budget-after-2026-12-30.jpg) lúc 14:14, trạng thái `Terminated`, đồng hồ `00:00`.
+
 **Hoàn thiện bài nộp**
 
 - [ ] Có commit, báo cáo, sơ đồ, README và video demo tối đa 10 phút.

@@ -1,10 +1,12 @@
-# Kết quả demo Tuần 4 ngày 29/12/2026
+# Kết quả demo Tuần 4 và đối chiếu ngày 30/12/2026
 
 Tài khoản `471112951492` · `us-east-1` · Giờ Việt Nam (UTC+7)
 
-[Nhật ký triển khai, phê duyệt và dọn Lab](demo-2026-12-29.json) · [300 phản hồi qua ALB](canary-2026-12-29.csv)
+[Demo 29/12](demo-2026-12-29.json) · [300 phản hồi qua ALB](canary-2026-12-29.csv) · [Bảng đối chiếu 30/12](#đối-chiếu-ngày-3012) · [Chi phí](#chi-phí-và-tài-nguyên-giữ-lại)
 
-## Kiểm tra trước khi triển khai
+## Demo ngày 29/12
+
+### Kiểm tra trước khi triển khai
 
 Lúc 10:55:23, SSM ghi nhận 5/5 máy `Online`. Mỗi máy trả HTTP 200 tại `/health` với bản `week3-good-1`. Cả 11 alarm đều `OK` và SNS có 1 đăng ký email đã xác nhận. [Ảnh kiểm kê](inventory-2026-12-29.jpg) · [Bản nền ngày 28/12](kiem-ke-2026-12-28.md)
 
@@ -87,6 +89,62 @@ Giữ 5 máy đã dừng cùng 5 ổ EBS gp3, mỗi ổ 10 GiB, để có thể 
 
 Nhật ký AWS từ `startedAt` lúc 10:49:48 đến `shutdown.time` lúc 11:52:25 bao phủ 1 giờ 02 phút 37 giây. [Worklog](../../../work/Tuan-4.md#worklog-tuần-4) ghi 3 giờ 15 phút theo kế hoạch cho cả buổi.
 
+## Đối chiếu ngày 30/12
+
+Đọc lại [7 deployment từ CodeDeploy và 3 ZIP từ S3](review-2026-12-30.json) rồi so với [log gốc ngày 29/12](demo-2026-12-29.json). Cả 7 ID đều khớp nhóm, revision, thời gian tạo, thời gian hoàn tất và trạng thái. Ngày 30/12 không triển khai thêm bản nào.
+
+### Bảng minh chứng
+
+Hai cột giờ lấy từ `logsInsights.results` ngày 29/12, quy đổi từ UTC sang UTC+7. Mỗi ID có một `START` và một sự kiện kết thúc. Bấm vào ID để xem bản ghi CodeDeploy ngày 30/12.
+
+| Deployment ID | Nhóm | START | Kết thúc | Kết quả | Commit / SHA-256 ZIP (rút gọn) | Minh chứng |
+|---|---|---|---|---|---|---|
+| [`d-HUSSHOPMN`](review-2026-12-30.json#L194) | Staging | 10:58:05 | 10:59:43 | SUCCESS | `eeb4eb3` / `35a41a961af7` | [Bản mới trả 200](alb-before-2026-12-29.jpg) |
+| [`d-LL5NI0RMN`](review-2026-12-30.json#L137) | Canary | 11:03:28 | 11:05:34 | SUCCESS | `eeb4eb3` / `35a41a961af7` | [Chia 10/90](alb-canary-2026-12-29.jpg) |
+| [`d-WLQNJGQMN`](review-2026-12-30.json#L231) | Production | 11:13:17 | 11:15:51 | SUCCESS | `eeb4eb3` / `35a41a961af7` | [Trở về 0/100](alb-after-2026-12-29.jpg) |
+| [`d-HUHH8LQMN`](review-2026-12-30.json#L116) | Staging | 11:16:30 | 11:16:36 | FAILURE | `2f00dd9` / `f3824a404b80` | [Mã 42](blocked-2026-12-29.jpg) → `d-P7QAC2RMN` |
+| [`d-P7QAC2RMN`](review-2026-12-30.json#L174) | Staging | 11:16:36 | 11:16:43 | SUCCESS | `eeb4eb3` / `35a41a961af7` | [Khôi phục sau mã 42](blocked-2026-12-29.jpg) |
+| [`d-H95G9NQMN`](review-2026-12-30.json#L210) | Staging | 11:32:47 | 11:34:06 | FAILURE | `64061c4` / `fd4d61645d30` | [HTTP 503](unhealthy-2026-12-29.jpg) → `d-KJS2S2RMN` |
+| [`d-KJS2S2RMN`](review-2026-12-30.json#L154) | Staging | 11:34:06 | 11:34:14 | SUCCESS | `eeb4eb3` / `35a41a961af7` | [Khôi phục sau 503](unhealthy-2026-12-29.jpg) |
+
+CodeDeploy ghi `completeTime` đến mili giây. Với `d-P7QAC2RMN`, thời điểm hoàn tất là 11:16:42,943 và sự kiện `SUCCESS` xuất hiện lúc 11:16:43 trong CloudWatch.
+
+### Kiểm tra bản phát hành và lưu lượng
+
+| ZIP đọc lại từ S3 | Byte | Đối chiếu với log 29/12 |
+|---|---:|---|
+| [`1798516685343280806.zip`](review-2026-12-30.json#L60) | 6.246 | Khớp SHA-256, ETag và commit. Dùng cho ba nhóm và cả hai lượt rollback. |
+| [`1798517789260402729-blocked.zip`](review-2026-12-30.json#L78) | 6.242 | Khớp SHA-256, ETag và commit. Cấu hình `preinstall_fail=true`. |
+| [`1798518766536558373-unhealthy.zip`](review-2026-12-30.json#L96) | 6.240 | Khớp SHA-256, ETag và commit. Cấu hình `healthy=false`. |
+
+- [Hai lần duyệt](#quyết-định-duyệt) đều có `operator` là Nguyễn Quang Vinh. Các mốc 11:03:27 và 11:13:17 nằm sau khi nhóm nguồn thành công và trước khi CodeDeploy tạo lượt kế tiếp. Cả hai dùng đúng SHA-256 của ZIP phát hành.
+- Tính lại từ [CSV gốc](canary-2026-12-29.csv) cho kết quả đủ 300 số thứ tự liên tiếp, 300 HTTP 200 trong 311,931 giây, 33 Canary và 267 Production. SHA-256 khớp `sample.sha256`. Cả 31 mốc kiểm tra đều có 4 target khỏe và 11 alarm `OK`.
+- [Chỉ số SNS](review-2026-12-30.json#L253) ghi nhận mỗi phút 04:17 và 04:35 UTC có 1 thông báo xuất bản, 1 lần giao thành công và 0 lần giao lỗi. Hai mốc khớp với [thư lúc 04:17:37](sns-2026-12-29.jpg) và [thư lúc 04:35:37](sns-unhealthy-2026-12-29.jpg).
+
+### Chi phí và tài nguyên giữ lại
+
+[CSV Cost Explorer](costs-2026-12-27-29.csv) xuất ngày 30/12 theo `Daily`, `Service`, `Unblended costs`. Bảng dùng USD, làm tròn đến 4 chữ số thập phân sau khi cộng. Đây là ước tính cho toàn tài khoản theo **ngày UTC**, gồm cả thời gian ngoài phiên Lab. Ngày 30/12 chưa nằm trong kỳ xuất.
+
+| Ngày UTC | CloudWatch | EC2-Other | EC2-Instances | VPC | Elastic Load Balancing | Dịch vụ khác | Tổng USD |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 27/12 | 0,1323 | 0,1290 | 0 | 0 | 0 | <0,0001 | 0,2613 |
+| 28/12 | 0,1324 | 0,1290 | 0,0174 | 0,0085 | 0 | <0,0001 | 0,2874 |
+| 29/12 | 0,1164 | 0,0806 | 0,0546 | 0,0339 | 0,0226 | 0,0001 | 0,3082 |
+| **Cả kỳ** | **0,3810** | **0,3387** | **0,0720** | **0,0424** | **0,0226** | **0,0001** | **0,8569** |
+
+Tổng theo ngày và tổng theo dịch vụ cùng bằng `0,8568837903 USD`. CloudWatch và EC2-Other chiếm khoảng 84%. AWS Academy hiển thị 4,50/50 USD khi [kết thúc ngày 29/12](budget-after-2026-12-29.jpg), 5,00/50 USD lúc [14:06 ngày 30/12](budget-review-2026-12-30.jpg) và vẫn ở mức đó khi [End Lab lúc 14:14](budget-after-2026-12-30.jpg). Chênh lệch 0,50 USD là biến động của số lũy kế. AWS Budgets thường cập nhật sau 8–12 giờ nên chưa tách được tiền của từng phiên.
+
+| Tài nguyên kiểm tra lại lúc 14:13:38 ngày 30/12 | Trạng thái và lý do |
+|---|---|
+| [5 EC2 và 5 EBS gp3](review-2026-12-30.json#L293) | 5 máy tự bật khi mở Lab. Đã yêu cầu dừng lúc 14:12:06, xác nhận 5/5 `stopped`, chỉ còn nhóm mạng gốc. Giữ 50 GiB EBS để có thể khôi phục môi trường. |
+| [ALB, nhóm đích và security group tạm](review-2026-12-30.json#L330) | Không còn tài nguyên tạm của buổi demo. |
+| [CodeCommit, S3 và CodeDeploy](review-2026-12-30.json#L337) | Giữ mã nguồn, ZIP và lịch sử phục vụ chấm bài. Nhánh `main` vẫn ở `eeb4eb3`. Ba nhóm đều rảnh, không gắn nhóm đích. |
+| CloudWatch, EventBridge và SNS | Giữ dashboard, log, rule và topic để tra cứu. Alarm lỗi triển khai `OK`. Khi máy đã dừng, 10 alarm EC2 ở `INSUFFICIENT_DATA`. Topic có 1 đăng ký email đã xác nhận. |
+
+[Ảnh kiểm kê trên CloudShell](s3-review-2026-12-30.jpg) ghi SHA-256 của [JSON ngày 30/12](review-2026-12-30.json) là `c48b51c2efff78644f19cd5fb3430226d202141b065203e19c82077f9e84ee48`. AWS Academy xác nhận `Terminated` và đồng hồ `00:00` sau khi kết thúc.
+
 ## Script đã dùng
 
 [Quản lý ALB và dừng máy](../../../learner/alb29.py) · [Chuẩn bị và đẩy bản phát hành](../../../learner/publish29.py) · [Duyệt, đo lưu lượng và truy vấn CloudWatch](../../../learner/release29.py) · [Thử lỗi và kiểm tra khôi phục](../../../learner/trials29.py)
+
+Ngày 30/12 dùng [script kiểm kê trên CloudShell](../../../learner/review30.py). Để [kiểm tra lại các tệp đã lưu](../../../learner/check-week4.py) tại thư mục gốc của repo, chạy `python learner/check-week4.py`. Bước này chạy cục bộ, không cần mở Lab.

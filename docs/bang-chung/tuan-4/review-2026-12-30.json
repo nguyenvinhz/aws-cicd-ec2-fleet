@@ -1,0 +1,434 @@
+{
+  "startedAt": "2026-12-30T14:12:05+07:00",
+  "accountId": "471112951492",
+  "region": "us-east-1",
+  "sourceSha256": "7376cf0cf1bec86bd0548def3e4527ebc6e18254fbefa3c801ec4a706b935568",
+  "beforeStop": {
+    "i-011eacd0817586d31": {
+      "env": "staging",
+      "subnet": "subnet-09b0a7b77062cf95b",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    },
+    "i-0398e84f3cf67d151": {
+      "env": "canary",
+      "subnet": "subnet-0b1e0e412b9480017",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    },
+    "i-0a78bb03ea8b5f887": {
+      "env": "production",
+      "subnet": "subnet-0b1e0e412b9480017",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    },
+    "i-08e27b4d0dc7daee2": {
+      "env": "production",
+      "subnet": "subnet-09b0a7b77062cf95b",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    },
+    "i-0593ce6472b2a703d": {
+      "env": "canary",
+      "subnet": "subnet-09b0a7b77062cf95b",
+      "state": "running",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    }
+  },
+  "stop": {
+    "time": "2026-12-30T14:12:06+07:00",
+    "ids": [
+      "i-011eacd0817586d31",
+      "i-0398e84f3cf67d151",
+      "i-0a78bb03ea8b5f887",
+      "i-08e27b4d0dc7daee2",
+      "i-0593ce6472b2a703d"
+    ],
+    "requestId": "05e93310-f22e-4f32-aa56-56d714c1300e"
+  },
+  "archives": {
+    "release": {
+      "time": "2026-12-30T14:12:06+07:00",
+      "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+      "key": "revisions/eeb4eb3c4f4c2fdba4f6beea186ab4810d3efce8/1798516685343280806.zip",
+      "size": 6246,
+      "eTag": "6561d16d6594ec5a662ccc0eb220424b",
+      "sha256": "35a41a961af7e386eb02221f267607c06c8057417100bd5117ee0f795f8f79ef",
+      "commit": "eeb4eb3c4f4c2fdba4f6beea186ab4810d3efce8",
+      "appSpecSha256": "56c6c1c855dd38f722fb3c2140dcc542da3acb6d173527181df5ca7894937201",
+      "config": {
+        "version": "week4-good-1",
+        "healthy": true,
+        "preinstall_fail": false
+      },
+      "encryption": "AES256",
+      "requestId": "56GANZDYJK75J3VC",
+      "matches": true
+    },
+    "blocked": {
+      "time": "2026-12-30T14:12:06+07:00",
+      "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+      "key": "staging-tests/2f00dd9b7312281c1c5ca54f5707264c1a40fdfb/1798517789260402729-blocked.zip",
+      "size": 6242,
+      "eTag": "8df73078d47b7d5cc5fdb682496133dc",
+      "sha256": "f3824a404b80e7de6190940f3920a599cc7b3d6209b3b37b276f5300da4314e2",
+      "commit": "2f00dd9b7312281c1c5ca54f5707264c1a40fdfb",
+      "appSpecSha256": "56c6c1c855dd38f722fb3c2140dcc542da3acb6d173527181df5ca7894937201",
+      "config": {
+        "version": "week4-blocked",
+        "healthy": true,
+        "preinstall_fail": true
+      },
+      "encryption": "AES256",
+      "requestId": "56G9JT39X4NVPGDA",
+      "matches": true
+    },
+    "unhealthy": {
+      "time": "2026-12-30T14:12:06+07:00",
+      "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+      "key": "staging-tests/64061c477e1da3fe4401a04c6512b7f2caa847e0/1798518766536558373-unhealthy.zip",
+      "size": 6240,
+      "eTag": "64d1dfa8dccf2705ebd062c57ee113a6",
+      "sha256": "fd4d61645d3015c97af0f9651146ce18553a18079195f04396e2c1b566244201",
+      "commit": "64061c477e1da3fe4401a04c6512b7f2caa847e0",
+      "appSpecSha256": "56c6c1c855dd38f722fb3c2140dcc542da3acb6d173527181df5ca7894937201",
+      "config": {
+        "version": "week4-unhealthy",
+        "healthy": false,
+        "preinstall_fail": false
+      },
+      "encryption": "AES256",
+      "requestId": "56G15C1ACZHY3K8X",
+      "matches": true
+    }
+  },
+  "deployments": {
+    "d-HUHH8LQMN": {
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "staging",
+      "status": "Failed",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "staging-tests/2f00dd9b7312281c1c5ca54f5707264c1a40fdfb/1798517789260402729-blocked.zip",
+          "bundleType": "zip",
+          "eTag": "8df73078d47b7d5cc5fdb682496133dc"
+        }
+      },
+      "creator": "user",
+      "createTime": "2026-12-29 04:16:29.903000+00:00",
+      "completeTime": "2026-12-29 04:16:35.876000+00:00",
+      "rollbackInfo": {
+        "rollbackDeploymentId": "d-P7QAC2RMN",
+        "rollbackMessage": "Deployment d-HUHH8LQMN terminated. Automatic rollback is triggered with a DeploymentId d-P7QAC2RMN."
+      }
+    },
+    "d-LL5NI0RMN": {
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "canary",
+      "status": "Succeeded",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/eeb4eb3c4f4c2fdba4f6beea186ab4810d3efce8/1798516685343280806.zip",
+          "bundleType": "zip",
+          "eTag": "6561d16d6594ec5a662ccc0eb220424b"
+        }
+      },
+      "creator": "user",
+      "createTime": "2026-12-29 04:03:27.737000+00:00",
+      "completeTime": "2026-12-29 04:05:34.799000+00:00"
+    },
+    "d-KJS2S2RMN": {
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "staging",
+      "status": "Succeeded",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/eeb4eb3c4f4c2fdba4f6beea186ab4810d3efce8/1798516685343280806.zip",
+          "bundleType": "zip"
+        }
+      },
+      "creator": "codeDeployRollback",
+      "createTime": "2026-12-29 04:34:06.349000+00:00",
+      "completeTime": "2026-12-29 04:34:14.101000+00:00",
+      "rollbackInfo": {
+        "rollbackTriggeringDeploymentId": "d-H95G9NQMN",
+        "rollbackMessage": "Deployment d-KJS2S2RMN is triggered to roll back deployment d-H95G9NQMN."
+      }
+    },
+    "d-P7QAC2RMN": {
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "staging",
+      "status": "Succeeded",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/eeb4eb3c4f4c2fdba4f6beea186ab4810d3efce8/1798516685343280806.zip",
+          "bundleType": "zip"
+        }
+      },
+      "creator": "codeDeployRollback",
+      "createTime": "2026-12-29 04:16:36.361000+00:00",
+      "completeTime": "2026-12-29 04:16:42.943000+00:00",
+      "rollbackInfo": {
+        "rollbackTriggeringDeploymentId": "d-HUHH8LQMN",
+        "rollbackMessage": "Deployment d-P7QAC2RMN is triggered to roll back deployment d-HUHH8LQMN."
+      }
+    },
+    "d-HUSSHOPMN": {
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "staging",
+      "status": "Succeeded",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/eeb4eb3c4f4c2fdba4f6beea186ab4810d3efce8/1798516685343280806.zip",
+          "bundleType": "zip"
+        }
+      },
+      "creator": "user",
+      "createTime": "2026-12-29 03:58:05.572000+00:00",
+      "completeTime": "2026-12-29 03:59:43.075000+00:00"
+    },
+    "d-H95G9NQMN": {
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "staging",
+      "status": "Failed",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "staging-tests/64061c477e1da3fe4401a04c6512b7f2caa847e0/1798518766536558373-unhealthy.zip",
+          "bundleType": "zip",
+          "eTag": "64d1dfa8dccf2705ebd062c57ee113a6"
+        }
+      },
+      "creator": "user",
+      "createTime": "2026-12-29 04:32:47.282000+00:00",
+      "completeTime": "2026-12-29 04:34:05.855000+00:00",
+      "rollbackInfo": {
+        "rollbackDeploymentId": "d-KJS2S2RMN",
+        "rollbackMessage": "Deployment d-H95G9NQMN terminated. Automatic rollback is triggered with a DeploymentId d-KJS2S2RMN."
+      }
+    },
+    "d-WLQNJGQMN": {
+      "applicationName": "cloudcomputing-r2-demo",
+      "deploymentGroupName": "production",
+      "status": "Succeeded",
+      "revision": {
+        "revisionType": "S3",
+        "s3Location": {
+          "bucket": "cloudcomputing-r2-vinh-20261209-48b359",
+          "key": "revisions/eeb4eb3c4f4c2fdba4f6beea186ab4810d3efce8/1798516685343280806.zip",
+          "bundleType": "zip",
+          "eTag": "6561d16d6594ec5a662ccc0eb220424b"
+        }
+      },
+      "creator": "user",
+      "createTime": "2026-12-29 04:13:17.497000+00:00",
+      "completeTime": "2026-12-29 04:15:51.542000+00:00"
+    }
+  },
+  "snsDelivery": {
+    "topic": "cc-r2-alerts",
+    "start": "2026-12-29 11:16:27+07:00",
+    "end": "2026-12-29 11:50:38+07:00",
+    "metrics": {
+      "NumberOfMessagesPublished": [
+        {
+          "Timestamp": "2026-12-29 04:17:00+00:00",
+          "Sum": 1.0,
+          "Unit": "Count"
+        },
+        {
+          "Timestamp": "2026-12-29 04:35:00+00:00",
+          "Sum": 1.0,
+          "Unit": "Count"
+        }
+      ],
+      "NumberOfNotificationsDelivered": [
+        {
+          "Timestamp": "2026-12-29 04:17:00+00:00",
+          "Sum": 1.0,
+          "Unit": "Count"
+        },
+        {
+          "Timestamp": "2026-12-29 04:35:00+00:00",
+          "Sum": 1.0,
+          "Unit": "Count"
+        }
+      ],
+      "NumberOfNotificationsFailed": [
+        {
+          "Timestamp": "2026-12-29 04:17:00+00:00",
+          "Sum": 0.0,
+          "Unit": "Count"
+        },
+        {
+          "Timestamp": "2026-12-29 04:35:00+00:00",
+          "Sum": 0.0,
+          "Unit": "Count"
+        }
+      ]
+    }
+  },
+  "retained": {
+    "volumes": {
+      "vol-0917e8cd5234e6409": {
+        "sizeGiB": 10,
+        "type": "gp3",
+        "instances": [
+          "i-0398e84f3cf67d151"
+        ]
+      },
+      "vol-068a8d9e1a0e5de16": {
+        "sizeGiB": 10,
+        "type": "gp3",
+        "instances": [
+          "i-0a78bb03ea8b5f887"
+        ]
+      },
+      "vol-01ffc088d8e43f7fe": {
+        "sizeGiB": 10,
+        "type": "gp3",
+        "instances": [
+          "i-011eacd0817586d31"
+        ]
+      },
+      "vol-06ee7a32073331009": {
+        "sizeGiB": 10,
+        "type": "gp3",
+        "instances": [
+          "i-08e27b4d0dc7daee2"
+        ]
+      },
+      "vol-03ad45057b03a9adc": {
+        "sizeGiB": 10,
+        "type": "gp3",
+        "instances": [
+          "i-0593ce6472b2a703d"
+        ]
+      }
+    },
+    "temporary": {
+      "loadBalancers": [],
+      "targetGroups": [],
+      "securityGroups": []
+    },
+    "main": "eeb4eb3c4f4c2fdba4f6beea186ab4810d3efce8",
+    "idle": true,
+    "groups": {
+      "staging": {
+        "id": "2396d82c-8c34-4da9-89a9-529eb92d03b2",
+        "style": {
+          "deploymentType": "IN_PLACE",
+          "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+        },
+        "targets": [],
+        "latest": "d-KJS2S2RMN"
+      },
+      "canary": {
+        "id": "502d1dd1-75f2-4d81-8777-bd1d99a6016c",
+        "style": {
+          "deploymentType": "IN_PLACE",
+          "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+        },
+        "targets": [],
+        "latest": "d-LL5NI0RMN"
+      },
+      "production": {
+        "id": "953731a8-5180-4806-acde-ccb01ccf0fd6",
+        "style": {
+          "deploymentType": "IN_PLACE",
+          "deploymentOption": "WITHOUT_TRAFFIC_CONTROL"
+        },
+        "targets": [],
+        "latest": "d-WLQNJGQMN"
+      }
+    },
+    "alarms": {
+      "cc-r2-deployment-failures": "OK",
+      "cc-r2-i-011eacd0817586d31-Instance": "INSUFFICIENT_DATA",
+      "cc-r2-i-011eacd0817586d31-System": "INSUFFICIENT_DATA",
+      "cc-r2-i-0398e84f3cf67d151-Instance": "INSUFFICIENT_DATA",
+      "cc-r2-i-0398e84f3cf67d151-System": "INSUFFICIENT_DATA",
+      "cc-r2-i-0593ce6472b2a703d-Instance": "INSUFFICIENT_DATA",
+      "cc-r2-i-0593ce6472b2a703d-System": "INSUFFICIENT_DATA",
+      "cc-r2-i-08e27b4d0dc7daee2-Instance": "INSUFFICIENT_DATA",
+      "cc-r2-i-08e27b4d0dc7daee2-System": "INSUFFICIENT_DATA",
+      "cc-r2-i-0a78bb03ea8b5f887-Instance": "INSUFFICIENT_DATA",
+      "cc-r2-i-0a78bb03ea8b5f887-System": "INSUFFICIENT_DATA"
+    },
+    "dashboard": "cc-r2-week3",
+    "rule": {
+      "Name": "cc-r2-deployments",
+      "State": "ENABLED"
+    },
+    "logGroup": "/aws/events/cc-r2-deployments",
+    "metricFilters": [
+      "DeploymentFailures"
+    ],
+    "sns": "arn:aws:sns:us-east-1:471112951492:cc-r2-alerts",
+    "confirmed": 1
+  },
+  "fleet": {
+    "i-011eacd0817586d31": {
+      "env": "staging",
+      "subnet": "subnet-09b0a7b77062cf95b",
+      "state": "stopped",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    },
+    "i-0398e84f3cf67d151": {
+      "env": "canary",
+      "subnet": "subnet-0b1e0e412b9480017",
+      "state": "stopped",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    },
+    "i-0a78bb03ea8b5f887": {
+      "env": "production",
+      "subnet": "subnet-0b1e0e412b9480017",
+      "state": "stopped",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    },
+    "i-08e27b4d0dc7daee2": {
+      "env": "production",
+      "subnet": "subnet-09b0a7b77062cf95b",
+      "state": "stopped",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    },
+    "i-0593ce6472b2a703d": {
+      "env": "canary",
+      "subnet": "subnet-09b0a7b77062cf95b",
+      "state": "stopped",
+      "groups": [
+        "sg-05d1e943a621b4b88"
+      ]
+    }
+  },
+  "finishedAt": "2026-12-30T14:13:38+07:00"
+}
