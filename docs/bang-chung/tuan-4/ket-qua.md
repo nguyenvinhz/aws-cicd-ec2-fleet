@@ -1,8 +1,8 @@
-# Kết quả demo Tuần 4 và đối chiếu ngày 30/12/2026
+# Kết quả kiểm thử và video demo Tuần 4
 
 Tài khoản `471112951492` · `us-east-1` · Giờ Việt Nam (UTC+7)
 
-[Demo 29/12](demo-2026-12-29.json) · [300 phản hồi qua ALB](canary-2026-12-29.csv) · [Bảng đối chiếu 30/12](#đối-chiếu-ngày-3012) · [Chi phí](#chi-phí-và-tài-nguyên-giữ-lại)
+[Demo 29/12](demo-2026-12-29.json) · [300 phản hồi qua ALB](canary-2026-12-29.csv) · [Bảng đối chiếu 30/12](#đối-chiếu-ngày-3012) · [Chi phí](#chi-phí-và-tài-nguyên-giữ-lại) · [Video 31/12](#video-demo-ngày-3112)
 
 ## Demo ngày 29/12
 
@@ -142,6 +142,25 @@ Tổng theo ngày và tổng theo dịch vụ cùng bằng `0,8568837903 USD`. C
 | CloudWatch, EventBridge và SNS | Giữ dashboard, log, rule và topic để tra cứu. Alarm lỗi triển khai `OK`. Khi máy đã dừng, 10 alarm EC2 ở `INSUFFICIENT_DATA`. Topic có 1 đăng ký email đã xác nhận. |
 
 [Ảnh kiểm kê trên CloudShell](s3-review-2026-12-30.jpg) ghi SHA-256 của [JSON ngày 30/12](review-2026-12-30.json) là `c48b51c2efff78644f19cd5fb3430226d202141b065203e19c82077f9e84ee48`. AWS Academy xác nhận `Terminated` và đồng hồ `00:00` sau khi kết thúc.
+
+## Video demo ngày 31/12
+
+Mở `demo_cloud_cicd.mp4` từ liên kết trong báo cáo Tuần 4. Video dài **8 phút 58 giây** và ghi lại một lần chạy riêng trên Staging. [Bảng 7 deployment](#bảng-minh-chứng), [hai lần duyệt](#quyết-định-duyệt) và [phép đo Canary](#đo-lưu-lượng-qua-alb) thuộc buổi 29/12.
+
+| Phút:giây | Màn hình | Kết quả trong video |
+|---|---|---|
+| 03:21 | CloudShell | 4/4 bài kiểm thử đạt. Sau `git push origin main`, [watcher](../../../learner/watch-staging.py) phát hiện commit CodeCommit `2e8d05b`, tải ZIP lên S3 và tạo lượt Staging. |
+| 04:18 | CodeDeploy | `d-E1P7DOCON` thành công trên 1/1 máy với gói `1798732137303867665.zip`. |
+| 05:21 | Session Manager | `/health` trả HTTP 200, `status=ok` và `version=demo-1798732096`. |
+| 05:44 | CloudShell | Lệnh `create-deployment` dùng `loi.json` để thử lại gói HTTP 503 riêng trên Staging. Lượt mới có ID `d-QTY2MKCON`. |
+| 07:19 | CodeDeploy | Gói lỗi đã đăng ký từ [`d-H95G9NQMN` ngày 29/12](#thử-lỗi-riêng-trên-staging). Lượt `d-QTY2MKCON` qua `Install` nhưng lỗi `ScriptFailed` tại `ValidateService`. |
+| 07:35 | CodeDeploy | `d-R3WZ18DON` thành công. Trường `Initiated by` ghi `CodeDeploy rollback`, mô tả trỏ tới `d-QTY2MKCON` và gói khôi phục trùng gói của `d-E1P7DOCON`. |
+| 08:00 | Session Manager | Gọi lại `/health` nhận HTTP 200 và phiên bản `demo-1798732096` như trước khi thử lỗi. |
+| 08:51 | CloudWatch | Dashboard `cc-r2-week3` hiển thị cảnh báo `cc-r2-deployment-failures` màu đỏ và 10 alarm EC2 màu xanh. |
+
+Sau khi quay, Nguyễn Quang Vinh xác nhận đã dừng 5 EC2 và End Lab. Video kết thúc ở màn hình CloudWatch.
+
+SHA-256 của tệp MP4 trên máy (189.679.806 byte) là `e54a7e810296793224a8db7f94b94ec5635490d59cf231c7b90c3ff9c58e700a`.
 
 ## Script đã dùng
 

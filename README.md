@@ -4,7 +4,9 @@
 
 Dự án triển khai một gói ZIP qua Staging, Canary và Production bằng CodeDeploy. Ngày 29/12/2026, cả **300 yêu cầu** qua Application Load Balancer (ALB) đều trả HTTP 200. Hai ca thử lỗi trên Staging đều tự khôi phục. Ngày 30/12, kết quả được đối chiếu lại với 7 lượt triển khai, 14 sự kiện CloudWatch và 3 ZIP đọc từ S3.
 
-[Bảng kết quả](docs/bang-chung/tuan-4/ket-qua.md) · [Hướng dẫn thực hành](guide/Tuan-4.md) · [Sơ đồ Draw.io](docs/bang-chung/tuan-4/kien-truc-tuan-4.drawio)
+[Video ngày 31/12 · Bảng mốc thời gian](docs/bang-chung/tuan-4/ket-qua.md#video-demo-ngày-3112) · [Bảng kết quả](docs/bang-chung/tuan-4/ket-qua.md) · [Hướng dẫn thực hành](guide/Tuan-4.md) · [Sơ đồ Draw.io](docs/bang-chung/tuan-4/kien-truc-tuan-4.drawio)
+
+Video đính kèm báo cáo dài **8 phút 58 giây**. Ngày 31/12, Staging nhận commit `2e8d05b` từ CodeCommit. Sau khi thử gói lỗi HTTP 503, CodeDeploy tự khôi phục bản `demo-1798732096`. Ở phút 08:00, `/health` trả HTTP 200 với đúng phiên bản trước khi thử lỗi.
 
 ![Triển khai qua ba môi trường và chia lưu lượng Canary/Production theo trọng số 10/90](docs/bang-chung/tuan-4/kien-truc-tuan-4.png)
 

@@ -390,7 +390,18 @@ Lập bảng kết quả trong `docs/bang-chung/tuan-4/ket-qua.md` khi có minh 
 
 - **README và sơ đồ.** Rà lại hướng dẫn chạy app, lệnh test, các hook, luồng từ commit đến ZIP và cách đọc bảng minh chứng. Cập nhật sơ đồ nếu cách chạy thực tế khác thiết kế dự kiến.
 - **Báo cáo và nhật ký.** Khi có kết quả, ghi ngày UTC+7, thời lượng thực tế và cùng một SHA minh chứng cho mỗi ngày ở báo cáo và worklog. Mỗi ngày làm việc có ít nhất một commit gồm nội dung thực tế. Kiểm tra link commit, deployment ID, ZIP, người thao tác, ảnh và số liệu trước khi nộp.
-- **Vấn đáp.** Tự giải thích vai trò của `LabRole`, `BeforeInstall`, `ValidateService`, hai lần duyệt, trọng số listener, lý do rollback có ID riêng và tài nguyên nào còn tính phí sau khi dừng EC2.
+- **Video.** Dùng [các mốc ngày 31/12](../docs/bang-chung/tuan-4/ket-qua.md#video-demo-ngày-3112) để tìm phần push, lỗi và rollback trên Staging. Dùng [bảng ngày 29/12](../docs/bang-chung/tuan-4/ket-qua.md#bảng-minh-chứng) cho hai lần duyệt, Canary và SNS.
+
+### Chuẩn bị vấn đáp
+
+| Câu hỏi | Ý chính cần giải thích |
+|---|---|
+| Sau khi push, ai tạo deployment? | [Watcher](../learner/watch-staging.py) trên CloudShell phát hiện commit mới, đóng ZIP, tải lên S3 và gọi CodeDeploy cho Staging. CodeDeploy dùng `LabRole` để tìm máy theo tag. EC2 dùng `LabInstanceProfile` để lấy bản phát hành. |
+| Vì sao 4 bài test đạt mà vẫn có lượt lỗi? | Bốn bài test chạy trên bản tốt. Để thử HTTP 503, Staging nhận một ZIP lỗi riêng. `ValidateService` phát hiện lỗi sau cài đặt. Ca mã 42 ngày 29/12 bị `BeforeInstall` chặn trước khi cài. |
+| Làm sao biết rollback tự động? | Ở 07:35, `Initiated by` ghi `CodeDeploy rollback`. Lượt này có ID mới, trỏ đến lượt lỗi và dùng lại ZIP tốt. Ở 08:00, `/health` trả 200 và đúng phiên bản ban đầu. |
+| Hai lần duyệt kiểm tra gì? | Lần đầu kiểm tra Staging, mã băm ZIP, target và alarm. Lần sau kiểm tra thêm [300 phản hồi](../docs/bang-chung/tuan-4/canary-2026-12-29.csv) trước khi đưa cùng ZIP lên Production. |
+| Vì sao Canary nhận 33 thay vì 30 yêu cầu? | Trọng số 10/90 quy định xác suất chọn nhóm cho mỗi yêu cầu. Mẫu ngày 29/12 có 33/300 lượt Canary, tức 11%. |
+| Sau khi dừng máy còn chi phí nào? | 50 GiB EBS, các ZIP trên S3 và log CloudWatch vẫn được lưu. Đọc [chi phí theo kỳ](../docs/bang-chung/tuan-4/ket-qua.md#chi-phí-và-tài-nguyên-giữ-lại) riêng với credit lũy kế của Lab. |
 
 ### Checklist sau khi tự chạy
 
@@ -430,14 +441,17 @@ Lập bảng kết quả trong `docs/bang-chung/tuan-4/ket-qua.md` khi có minh 
 - [x] Xuất [chi phí 27–29/12 UTC](../docs/bang-chung/tuan-4/costs-2026-12-27-29.csv) theo ngày và dịch vụ. Đối chiếu [credit và tài nguyên giữ lại](../docs/bang-chung/tuan-4/ket-qua.md#chi-phí-và-tài-nguyên-giữ-lại).
 - [x] Xác nhận 5 EC2 đã dừng, giữ 50 GiB EBS và không còn ALB, nhóm đích hay security group tạm. [End Lab](../docs/bang-chung/tuan-4/budget-after-2026-12-30.jpg) lúc 14:14, trạng thái `Terminated`, đồng hồ `00:00`.
 
-**Chuẩn bị bài nộp ngày 31/12**
+**Hoàn thiện báo cáo và video ngày 31/12** · [Sơ đồ và README](https://github.com/nguyenvinhz/aws-cicd-ec2-fleet/commit/52a3902cb081b6f037ca4406f0ab088975148c9b) · [Mốc video](../docs/bang-chung/tuan-4/ket-qua.md#video-demo-ngày-3112)
 
 - [x] Vẽ lại [sơ đồ Draw.io](../docs/bang-chung/tuan-4/kien-truc-tuan-4.drawio) theo luồng đã chạy và xuất [PNG](../docs/bang-chung/tuan-4/kien-truc-tuan-4.png).
 - [x] Cập nhật [README](../README.md) với cách chạy ứng dụng, kiểm tra hook, triển khai theo nhóm và khôi phục bản tốt.
-- [x] Chạy lại 4 bài kiểm thử và [kiểm tra minh chứng cục bộ](../learner/check-week4.py). So sánh các ID, số liệu và đường dẫn với bản nháp báo cáo.
-- [ ] Hoàn thành video demo tối đa 10 phút và kiểm tra quyền xem.
+- [x] Chạy lại 4 bài kiểm thử và [kiểm tra minh chứng cục bộ](../learner/check-week4.py). Rà số liệu, liên kết và [câu hỏi vấn đáp](#chuẩn-bị-vấn-đáp).
+- [x] Quay push lên CodeCommit, triển khai thành công, thử HTTP 503 và rollback trên Staging. Kiểm tra `/health` trước và sau khi thử lỗi.
+- [x] Hoàn thành `demo_cloud_cicd.mp4` dài 8 phút 58 giây. Đã mở được trang video trên Drive khi chưa đăng nhập. Gắn liên kết vào báo cáo.
+- [x] Ghi cùng commit GitHub `52a3902` và thời lượng 1 giờ 30 phút theo kế hoạch trong báo cáo và nhật ký.
+- [x] Nguyễn Quang Vinh xác nhận đã dừng cả 5 EC2 và End Lab sau khi quay.
 
 **Chốt bài nộp ngày 01/01**
 
-- [ ] Bổ sung đường dẫn video và commit thực tế ngày 31/12. Đối chiếu SHA, ngày UTC+7 và tổng giờ giữa nhật ký và báo cáo.
+- [ ] Đối chiếu lần cuối SHA, ngày UTC+7 và tổng giờ giữa nhật ký và báo cáo. Kiểm tra quyền xem bản video nộp.
 - [ ] Kiểm tra lại bản đã push, liên kết minh chứng, tình trạng tài nguyên, chi phí cuối đợt và bài nộp.
