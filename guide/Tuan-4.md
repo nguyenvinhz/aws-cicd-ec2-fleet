@@ -421,7 +421,7 @@ Lập bảng kết quả trong `docs/bang-chung/tuan-4/ket-qua.md` khi có minh 
 - [x] Kiểm tra quyền CodePipeline và `LabRole`. Chọn [watcher trên CloudShell](../learner/watch-staging.py) và hai lần duyệt thủ công cho buổi demo.
 - [x] Lưu [ảnh 5 máy đã dừng](../docs/bang-chung/tuan-4/shutdown-2026-12-28.jpg) và đối chiếu SHA-256 của JSON. Sau khi End Lab, AWS Academy hiển thị `Terminated` và `00:00`.
 - [x] Ghi [tài nguyên giữ lại và lý do](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md#tài-nguyên-giữ-lại) cho buổi demo.
-- [ ] Xác minh chi phí riêng của phiên 28/12. [Các mốc credit hiện có](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md#theo-dõi-credit) thiếu số đọc ngay lúc kết thúc phiên.
+- [x] Kiểm tra [các mốc credit](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md#theo-dõi-credit). Không đủ số đọc để tách riêng phiên 28/12. [Cost Explorer](../docs/bang-chung/tuan-4/costs-2026-12-27-29.csv) ghi chi phí theo ngày UTC của toàn tài khoản.
 
 **Demo trên Lab ngày 29/12** · [Kết quả](../docs/bang-chung/tuan-4/ket-qua.md) · [Nhật ký JSON](../docs/bang-chung/tuan-4/demo-2026-12-29.json)
 
@@ -451,7 +451,9 @@ Lập bảng kết quả trong `docs/bang-chung/tuan-4/ket-qua.md` khi có minh 
 - [x] Ghi cùng commit GitHub `52a3902` và thời lượng 1 giờ 30 phút theo kế hoạch trong báo cáo và nhật ký.
 - [x] Nguyễn Quang Vinh xác nhận đã dừng cả 5 EC2 và End Lab sau khi quay.
 
-**Chốt bài nộp ngày 01/01**
+**Chốt bài nộp dự kiến 01/01/2027 · Đã rà soát sớm vào ngày 31/12/2026**
 
-- [ ] Đối chiếu lần cuối SHA, ngày UTC+7 và tổng giờ giữa nhật ký và báo cáo. Kiểm tra quyền xem bản video nộp.
-- [ ] Kiểm tra lại bản đã push, liên kết minh chứng, tình trạng tài nguyên, chi phí cuối đợt và bài nộp.
+- [x] Đối chiếu [bốn nhật ký](../docs/bang-chung/tuan-4/ket-qua.md#tổng-kết-bốn-tuần) với báo cáo. Tuần 4 có 5 ngày, mỗi ngày dùng cùng một SHA GitHub trong hai bảng. Tổng 8 giờ 15 phút, không cộng thêm 45 phút dự kiến của ngày 01/01.
+- [x] Kiểm tra các tệp trên nhánh `main`, đường dẫn trong báo cáo, quyền xem video và các mốc triển khai. Đối chiếu 7 lượt ngày 29/12 riêng với 3 lượt Staging trong video.
+- [x] Rà lại [việc dọn Lab](../docs/bang-chung/tuan-4/ket-qua.md#chi-phí-và-tài-nguyên-giữ-lại). Ghi mức lũy kế [5,40/50 USD](../docs/bang-chung/tuan-4/budget-video-2026-12-31.png) tại 00:00 của video ngày 31/12 và tách riêng ước tính Cost Explorer.
+- [x] Hoàn thiện báo cáo theo mẫu các tuần trước, kèm liên kết mã nguồn, sơ đồ, video, minh chứng và khai báo công cụ.

@@ -64,7 +64,9 @@ bash scripts/predeploy-test.sh
 
 EventBridge chuyển sự kiện CodeDeploy vào CloudWatch Logs. Alarm lỗi triển khai gửi [hai thông báo SNS](docs/bang-chung/tuan-4/ket-qua.md#cảnh-báo-và-thông-báo). Mười alarm EC2 được gắn riêng vào ba nhóm theo thứ tự 2/4/4.
 
-**Lần kiểm tra cuối ngày 30/12** ghi nhận 5 EC2 đã dừng, ALB, hai nhóm đích và hai nhóm bảo mật tạm đã gỡ. Vẫn giữ 50 GiB EBS cùng mã nguồn, ZIP và log để đối chiếu. [Chi phí ước tính 0,8569 USD](docs/bang-chung/tuan-4/ket-qua.md#chi-phí-và-tài-nguyên-giữ-lại) tính cho toàn tài khoản trong ba ngày 27–29/12 UTC.
+**[Chi phí cuối đợt](docs/bang-chung/tuan-4/ket-qua.md#chi-phí-cuối-đợt).** Khi bắt đầu quay ngày 31/12, [AWS Academy](docs/bang-chung/tuan-4/budget-video-2026-12-31.png) ghi nhận đã dùng **5,40/50 USD**, còn 44,60 USD. Đây là mốc có minh chứng gần nhất. Sau khi quay, sinh viên xác nhận đã dừng 5 EC2 và End Lab. ALB và các nhóm tạm đã được gỡ từ 29/12. Dự án giữ 50 GiB EBS, mã nguồn, ZIP và log để đối chiếu.
+
+[Tổng kết và minh chứng bốn tuần](docs/bang-chung/tuan-4/ket-qua.md#tổng-kết-bốn-tuần)
 
 ## Tài liệu theo tuần
 

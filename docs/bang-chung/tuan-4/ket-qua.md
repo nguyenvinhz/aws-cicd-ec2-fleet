@@ -2,7 +2,7 @@
 
 Tài khoản `471112951492` · `us-east-1` · Giờ Việt Nam (UTC+7)
 
-[Demo 29/12](demo-2026-12-29.json) · [300 phản hồi qua ALB](canary-2026-12-29.csv) · [Bảng đối chiếu 30/12](#đối-chiếu-ngày-3012) · [Chi phí](#chi-phí-và-tài-nguyên-giữ-lại) · [Video 31/12](#video-demo-ngày-3112)
+[Demo 29/12](demo-2026-12-29.json) · [300 phản hồi qua ALB](canary-2026-12-29.csv) · [Bảng đối chiếu 30/12](#đối-chiếu-ngày-3012) · [Video 31/12](#video-demo-ngày-3112) · [Chi phí cuối đợt](#chi-phí-cuối-đợt) · [Tổng kết bốn tuần](#tổng-kết-bốn-tuần)
 
 ## Demo ngày 29/12
 
@@ -149,6 +149,7 @@ Mở `demo_cloud_cicd.mp4` từ liên kết trong báo cáo Tuần 4. Video dài
 
 | Phút:giây | Màn hình | Kết quả trong video |
 |---|---|---|
+| 00:00 | AWS Academy | [Đã dùng 5,40 trong 50 USD](budget-video-2026-12-31.png) khi bắt đầu quay. |
 | 03:21 | CloudShell | 4/4 bài kiểm thử đạt. Sau `git push origin main`, [watcher](../../../learner/watch-staging.py) phát hiện commit CodeCommit `2e8d05b`, tải ZIP lên S3 và tạo lượt Staging. |
 | 04:18 | CodeDeploy | `d-E1P7DOCON` thành công trên 1/1 máy với gói `1798732137303867665.zip`. |
 | 05:21 | Session Manager | `/health` trả HTTP 200, `status=ok` và `version=demo-1798732096`. |
@@ -161,6 +162,31 @@ Mở `demo_cloud_cicd.mp4` từ liên kết trong báo cáo Tuần 4. Video dài
 Sau khi quay, Nguyễn Quang Vinh xác nhận đã dừng 5 EC2 và End Lab. Video kết thúc ở màn hình CloudWatch.
 
 SHA-256 của tệp MP4 trên máy (189.679.806 byte) là `e54a7e810296793224a8db7f94b94ec5635490d59cf231c7b90c3ff9c58e700a`.
+
+## Chi phí cuối đợt
+
+**AWS Academy ghi nhận đã dùng 5,40 USD trên 50 USD (10,8%), còn 44,60 USD.** Đây là số lũy kế mới nhất có minh chứng, tại [00:00 trong video ngày 31/12/2026](budget-video-2026-12-31.png), khi Lab còn chạy. Chưa có số đọc sau khi kết thúc phiên này.
+
+| Mốc ghi nhận | Lũy kế đã dùng | Minh chứng |
+|---|---:|---|
+| 29/12 sau End Lab | 4,50 USD | [AWS Academy](budget-after-2026-12-29.jpg) |
+| 30/12 sau End Lab | 5,00 USD | [AWS Academy](budget-after-2026-12-30.jpg) |
+| 31/12 lúc bắt đầu video | 5,40 USD | [Khung hình đầu video](budget-video-2026-12-31.png) |
+
+[Cost Explorer](costs-2026-12-27-29.csv) ước tính 0,8569 USD cho toàn tài khoản từ ngày 27 đến hết ngày 29/12 UTC. Khoản này nằm trong kỳ theo dõi của Lab nên không cộng thêm vào 5,40 USD.
+
+Ngày 29/12 đã [gỡ ALB, hai nhóm đích và hai nhóm bảo mật tạm](cleanup-2026-12-29.jpg). [Kiểm kê ngày 30/12](review-2026-12-30.json#L293) xác nhận 5 EC2 đã dừng và còn 50 GiB EBS. Sau buổi quay 31/12, Nguyễn Quang Vinh xác nhận đã dừng lại cả 5 máy và End Lab. Dữ liệu lưu trên EBS, S3 và CloudWatch vẫn có thể phát sinh chi phí.
+
+## Tổng kết bốn tuần
+
+Phần rà soát dự kiến ngày 01/01/2027 được thực hiện trước vào 31/12/2026. Nhật ký có 26 dòng công việc, tổng **33 giờ 35 phút**. Không cộng thêm 45 phút dự kiến cho 01/01.
+
+| Nhật ký | Thời lượng đã ghi | Minh chứng chính |
+|---|---:|---|
+| [Tuần 1](../../../work/Tuan-1.md) | 8 giờ 30 phút | [Kiến trúc](../tuan-1/kien-truc.md), [CodeCommit và S3](../tuan-1/codecommit-s3.jpg), [EC2 và EBS](../tuan-1/ec2-ebs.jpg), [trạng thái 5 máy](../tuan-1/agent-ec2-stopped.jpg) và [baseline](../tuan-1/baseline-tuan-1.md). |
+| [Tuần 2](../../../work/Tuan-2.md) | 8 giờ 30 phút | [9 lượt Staging](../tuan-2/ket-qua.md) gồm 6 thành công và 3 thất bại. Trong 6 lượt thành công có 3 lượt tự khôi phục. |
+| [Tuần 3](../../../work/Tuan-3.md) | 8 giờ 20 phút | [10 deployment và 20 sự kiện](../tuan-3/review-2026-12-24.json). [300 phản hồi HTTP 200](../tuan-3/canary-2026-12-23.csv) gồm 37 Canary và 263 Production. |
+| [Tuần 4](../../../work/Tuan-4.md) | 8 giờ 15 phút | [7 deployment và 14 sự kiện ngày 29/12](#bảng-minh-chứng). [300 phản hồi HTTP 200](canary-2026-12-29.csv) gồm 33 Canary và 267 Production. [Video 31/12](#video-demo-ngày-3112) ghi riêng ba lượt Staging. |
 
 ## Script đã dùng
 
