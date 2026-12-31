@@ -4,11 +4,11 @@
 
 Chạy demo đầu-cuối có thể lặp lại, thu evidence thật, hoàn thành report/video tối đa 10 phút, tính cost và dọn tài nguyên theo yêu cầu Learner Lab.
 
-**Trạng thái:** Đã kiểm tra cục bộ ngày 27/12, kiểm kê Lab ngày 28/12, [chạy demo ngày 29/12](../docs/bang-chung/tuan-4/ket-qua.md) và [đối chiếu minh chứng ngày 30/12](../docs/bang-chung/tuan-4/ket-qua.md#đối-chiếu-ngày-3012). Cả ba nhóm đã nhận bản `week4-good-1`. Hai ca thử lỗi riêng trên Staging đều tự khôi phục thành công.
+**Trạng thái:** Đã kiểm tra cục bộ ngày 27/12, kiểm kê Lab ngày 28/12, [chạy demo ngày 29/12](../docs/bang-chung/tuan-4/ket-qua.md) và [đối chiếu minh chứng ngày 30/12](../docs/bang-chung/tuan-4/ket-qua.md#đối-chiếu-ngày-3012). Cả ba nhóm đã nhận bản `week4-good-1`. Hai ca thử lỗi riêng trên Staging đều tự khôi phục thành công. Ngày 31/12 đã cập nhật [sơ đồ](../docs/bang-chung/tuan-4/kien-truc-tuan-4.png) và [README](../README.md). Video chưa quay.
 
 ## Kịch bản kiểm tra tổng thể
 
-Thực hiện trong một buổi có ghi thời gian, region và Account ID. Giữ lại deployment IDs, pipeline execution IDs, commit IDs và ảnh thật.
+Kế hoạch dưới đây mô tả các bước cần kiểm tra. Buổi demo 29/12 dùng [watcher trên CloudShell và hai lần duyệt thủ công](../docs/bang-chung/tuan-4/ket-qua.md#quyết-định-duyệt). Mỗi lượt có deployment ID, commit và ZIP tương ứng. Luồng này không có execution ID của CodePipeline.
 
 1. **Happy path:** push commit tốt → pipeline chạy → pre-deploy tests pass → Staging deploy/health thành công.
 2. **Staging gate:** duyệt Staging; kiểm tra pipeline ghi nhận ai duyệt và chỉ cùng artifact được tiếp tục.
@@ -43,7 +43,8 @@ Nếu một bước chưa chạy được vì quyền hoặc giới hạn Learne
 - [x] Lưu [300 phản hồi](../docs/bang-chung/tuan-4/canary-2026-12-29.csv) và [tỷ lệ lưu lượng đo được](../docs/bang-chung/tuan-4/ket-qua.md#đo-lưu-lượng-qua-alb).
 - [x] Đối chiếu [dashboard, lịch sử cảnh báo và hai thư SNS](../docs/bang-chung/tuan-4/ket-qua.md#cảnh-báo-và-thông-báo) với các lượt triển khai.
 - [x] Kiểm tra 7 deployment, 3 ZIP trên S3, CSV, [chi phí ước tính 27–29/12 UTC và tài nguyên giữ lại](../docs/bang-chung/tuan-4/ket-qua.md#chi-phí-và-tài-nguyên-giữ-lại).
-- [ ] Sơ đồ kiến trúc, report, bảng AI-assisted, bốn worklog tuần (tối thiểu 8 giờ/tuần).
+- [x] Cập nhật [README](../README.md), [sơ đồ Draw.io](../docs/bang-chung/tuan-4/kien-truc-tuan-4.drawio) và bản nháp báo cáo có khai báo công cụ.
+- [ ] Chốt báo cáo, đối chiếu bốn worklog với commit và xác nhận thời gian thực tế từng tuần.
 - [ ] Video demo không quá 10 phút.
 - [ ] Region/account/time có trên evidence; không lộ secrets.
 - [ ] Cost cuối round và xác nhận cleanup.
@@ -52,12 +53,14 @@ Nếu một bước chưa chạy được vì quyền hoặc giới hạn Learne
 
 Tiếp tục yêu cầu áp dụng từ Tuần 2 theo phản hồi GVHD: mỗi ngày làm việc có ít nhất một commit chứa thay đổi thực tế và thông điệp nêu việc đã làm. Ghi SHA/link commit cùng ngày UTC+7 và giờ thực tế trong worklog; không sửa ngày commit để khớp nhật ký.
 
-| Ngày | Sinh viên | Công việc đã làm | Giờ thực tế | Bằng chứng/commit |
+| Ngày | Sinh viên | Công việc đã làm | Thời lượng | Bằng chứng/commit |
 |---|---|---|---:|---|
-| 27/12/2026 | Nguyễn Quang Vinh | Rà góp ý Tuần 3 và hướng dẫn demo. Kiểm tra cục bộ AppSpec, 5 hook và 4 bài test ứng dụng. Xác nhận gate trả mã 42 trên Staging và chặn cấu hình lỗi ở Canary/Production. Lập danh sách chuẩn bị demo và cập nhật checklist trong guide. | 1 giờ | [Kết quả kiểm tra cục bộ](../docs/bang-chung/tuan-4/kiem-tra-2026-12-27.md) · [Checklist trong guide](../guide/Tuan-4.md#checklist-sau-khi-tự-chạy) |
-| 28/12/2026 | Nguyễn Quang Vinh | Kiểm kê 1 EC2 Staging, 2 Canary và 2 Production. Cả 5 máy đều `Online` qua SSM và trả HTTP 200 tại `/health` với `week3-good-1`. Đối chiếu 3 deployment ID, commit CodeCommit, SHA-256 của ZIP trên S3 và cấu hình rollback. Kiểm tra dashboard, EventBridge, 11/11 alarm `OK` và 1 đăng ký SNS đã xác nhận. Chọn watcher trên CloudShell và duyệt thủ công cho buổi demo. Lưu minh chứng, dừng 5 máy và End Lab. | 1 giờ 15 phút | `7a393e3` · [Kiểm kê](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md) · [JSON](../docs/bang-chung/tuan-4/inventory-2026-12-28.json) · [Ảnh đầu buổi](../docs/bang-chung/tuan-4/inventory-2026-12-28.jpg) · [Ảnh dừng máy](../docs/bang-chung/tuan-4/shutdown-2026-12-28.jpg) |
+| 27/12/2026 | Nguyễn Quang Vinh | Rà góp ý Tuần 3 và hướng dẫn demo. Kiểm tra cục bộ AppSpec, 5 hook và 4 bài test ứng dụng. Xác nhận gate trả mã 42 trên Staging và chặn cấu hình lỗi ở Canary/Production. Lập danh sách chuẩn bị demo và cập nhật checklist trong guide. | 1 giờ | [`d8aaad8`](https://github.com/nguyenvinhz/aws-cicd-ec2-fleet/commit/d8aaad80a467f6ca6f700f9f4a75cf2aeba8a2fc) · [Kết quả kiểm tra cục bộ](../docs/bang-chung/tuan-4/kiem-tra-2026-12-27.md) · [Checklist trong guide](../guide/Tuan-4.md#checklist-sau-khi-tự-chạy) |
+| 28/12/2026 | Nguyễn Quang Vinh | Kiểm kê 1 EC2 Staging, 2 Canary và 2 Production. Cả 5 máy đều `Online` qua SSM và trả HTTP 200 tại `/health` với `week3-good-1`. Đối chiếu 3 deployment ID, commit CodeCommit, SHA-256 của ZIP trên S3 và cấu hình rollback. Kiểm tra dashboard, EventBridge, 11/11 alarm `OK` và 1 đăng ký SNS đã xác nhận. Chọn watcher trên CloudShell và duyệt thủ công cho buổi demo. Lưu minh chứng, dừng 5 máy và End Lab. | 1 giờ 15 phút | [`7a393e3`](https://github.com/nguyenvinhz/aws-cicd-ec2-fleet/commit/7a393e34fadf4717bf6cb87ff550cd5f5c38595d) · [Kiểm kê](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md) · [JSON](../docs/bang-chung/tuan-4/inventory-2026-12-28.json) · [Ảnh đầu buổi](../docs/bang-chung/tuan-4/inventory-2026-12-28.jpg) · [Ảnh dừng máy](../docs/bang-chung/tuan-4/shutdown-2026-12-28.jpg) |
 | 29/12/2026 | Nguyễn Quang Vinh | Duyệt hai lần để chuyển cùng ZIP từ Staging qua Canary lên Production. Đo 300/300 HTTP 200 ở trọng số 10/90, gồm 33 Canary và 267 Production, rồi đưa lưu lượng về 0/100. Thử mã 42 và HTTP 503 trên Staging, xác nhận hai lần tự khôi phục. Đối chiếu 7 deployment ID với 14 sự kiện CloudWatch và 2 thư SNS. Gỡ tài nguyên tạm, dừng 5 EC2 và End Lab. | 3 giờ 15 phút | [`df7fbc5`](https://github.com/nguyenvinhz/aws-cicd-ec2-fleet/commit/df7fbc59e132fc11bcc16e76ea5bfc785c7b3b7f) · [Kết quả](../docs/bang-chung/tuan-4/ket-qua.md) · [JSON](../docs/bang-chung/tuan-4/demo-2026-12-29.json) · [CSV](../docs/bang-chung/tuan-4/canary-2026-12-29.csv) · [End Lab](../docs/bang-chung/tuan-4/budget-after-2026-12-29.jpg) |
-| 30/12/2026 | Nguyễn Quang Vinh | Đối chiếu 7 deployment ID, hai lần duyệt, 14 sự kiện CloudWatch và 2 thông báo SNS. Đọc lại 3 ZIP trên S3, kiểm tra SHA-256 và đếm lại 300 dòng CSV. Lập bảng minh chứng, rà chi phí theo dịch vụ và tài nguyên giữ lại. Dừng 5 EC2 và End Lab. | 1 giờ 15 phút | [Bảng đối chiếu](../docs/bang-chung/tuan-4/ket-qua.md#đối-chiếu-ngày-3012) · [JSON](../docs/bang-chung/tuan-4/review-2026-12-30.json) · [Cost Explorer](../docs/bang-chung/tuan-4/costs-2026-12-27-29.csv) · [End Lab](../docs/bang-chung/tuan-4/budget-after-2026-12-30.jpg) |
+| 30/12/2026 | Nguyễn Quang Vinh | Đối chiếu 7 deployment ID, hai lần duyệt, 14 sự kiện CloudWatch và 2 thông báo SNS. Đọc lại 3 ZIP trên S3, kiểm tra SHA-256 và đếm lại 300 dòng CSV. Lập bảng minh chứng, rà chi phí theo dịch vụ và tài nguyên giữ lại. Dừng 5 EC2 và End Lab. | 1 giờ 15 phút | [`7f390a0`](https://github.com/nguyenvinhz/aws-cicd-ec2-fleet/commit/7f390a07f165913b2875ae2bf46c6c3c49fc44e0) · [Bảng đối chiếu](../docs/bang-chung/tuan-4/ket-qua.md#đối-chiếu-ngày-3012) · [JSON](../docs/bang-chung/tuan-4/review-2026-12-30.json) · [Cost Explorer](../docs/bang-chung/tuan-4/costs-2026-12-27-29.csv) · [End Lab](../docs/bang-chung/tuan-4/budget-after-2026-12-30.jpg) |
+| 31/12/2026 | Nguyễn Quang Vinh | Rà lại 4 bài kiểm thử và minh chứng ngày 29–30/12 trên máy. Cập nhật sơ đồ Draw.io, README và bản nháp báo cáo. Chuẩn bị phần vấn đáp. | 1 giờ 30 phút (theo kế hoạch) | [Sơ đồ](../docs/bang-chung/tuan-4/kien-truc-tuan-4.png) · [README](../README.md) · [Bảng đối chiếu](../docs/bang-chung/tuan-4/ket-qua.md#đối-chiếu-ngày-3012) |
+
+**Tổng đến ngày 30/12 là 6 giờ 45 phút.** Tính thêm 1 giờ 30 phút theo kế hoạch ngày 31/12 là **8 giờ 15 phút**. Thời gian ngày 31/12 bao gồm cả phần tự quay video, sẽ đối chiếu lại sau khi quay.
 
 Thời lượng ngày 29 và 30/12 ghi theo kế hoạch đã xác nhận cho cả buổi. Xem mốc thời gian trên AWS trong [nhật ký demo](../docs/bang-chung/tuan-4/ket-qua.md#dọn-tài-nguyên-và-theo-dõi-credit) và [nhật ký kiểm kê](../docs/bang-chung/tuan-4/review-2026-12-30.json).
-

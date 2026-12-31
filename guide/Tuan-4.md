@@ -1,6 +1,6 @@
 # Hướng dẫn Tuần 4 — Kiểm thử tổng thể và hoàn thiện bài nộp
 
-Dùng [kế hoạch Tuần 4](../work/Tuan-4.md) và [kết quả Tuần 3](../docs/bang-chung/tuan-3/ket-qua.md) để chuẩn bị một buổi demo. Nguyễn Quang Vinh trực tiếp thao tác trên Lab, kiểm tra điều kiện duyệt và lưu minh chứng. Các tên phiên bản trong guide dùng cho buổi thử, còn deployment ID và kết quả phải lấy từ lần chạy thực tế.
+Dùng [kế hoạch Tuần 4](../work/Tuan-4.md) và [kết quả Tuần 3](../docs/bang-chung/tuan-3/ket-qua.md) để chuẩn bị một buổi demo. Ghi riêng người duyệt và cách thực thi từng lệnh trong log. Các tên phiên bản trong guide dùng cho buổi thử, còn deployment ID và kết quả phải lấy từ lần chạy thực tế.
 
 Luồng demo đi từ Staging thành công đến hai lần duyệt và đo Canary. Sau khi đưa lưu lượng về Production, chạy hai ca lỗi riêng trên Staging, đối chiếu cảnh báo rồi dọn Lab.
 
@@ -78,7 +78,7 @@ Trong **EC2**, tạo tài nguyên theo bảng. Nếu đã có tài nguyên Tuầ
 
 ## 3. Đưa một bản tốt lên Staging
 
-**Cách chính trong Lab hiện tại** là dùng CloudShell theo dõi một lần push lên CodeCommit rồi duyệt từng nhóm. Quyền CodePipeline chưa được xác nhận ở các buổi trước. [Kết quả kiểm tra quyền Lab](../docs/bang-chung/tuan-1/baseline-tuan-1.md#kiểm-tra-quyền-lab)
+**Buổi 29/12 dùng CloudShell** để theo dõi một lần push lên CodeCommit rồi duyệt từng nhóm. [Kiểm kê ngày 28/12](../docs/bang-chung/tuan-4/kiem-ke-2026-12-28.md#giám-sát-và-đường-triển-khai) cho thấy có thể liệt kê pipeline nhưng dự án chưa có pipeline và `LabRole` chưa tin cậy CodePipeline. Giữ nguyên IAM.
 
 Nếu Lab đã có pipeline được phép sử dụng, đối chiếu luồng **CodeCommit → Staging → Duyệt Canary → Canary → Duyệt Production → Production**. Cả ba bước CodeDeploy phải nhận cùng `SourceArtifact`. Giữ execution ở bước duyệt Production trong lúc đo `10/90`. Ghi execution ID, commit, artifact và từng deployment ID của cùng execution. Dùng các điều kiện ở mục 4 và 6 để bấm **Review → Approve/Reject**. Với luồng này, bỏ qua các lệnh watcher và các lượt tạo deployment thành công thủ công. [Manual approval trong CodePipeline](https://docs.aws.amazon.com/codepipeline/latest/userguide/approvals-action-add.html)
 
@@ -389,7 +389,6 @@ Lập bảng kết quả trong `docs/bang-chung/tuan-4/ket-qua.md` khi có minh 
 ## 10. Chốt bài nộp
 
 - **README và sơ đồ.** Rà lại hướng dẫn chạy app, lệnh test, các hook, luồng từ commit đến ZIP và cách đọc bảng minh chứng. Cập nhật sơ đồ nếu cách chạy thực tế khác thiết kế dự kiến.
-- **Video tối đa 10 phút.** Gợi ý 1 phút giới thiệu kiến trúc, 2 phút trình bày lượt tốt và hai lần duyệt, 2 phút cho phép đo Canary, 2 phút cho ca bị chặn và rollback, 1 phút cho CloudWatch/SNS và 1 phút cho chi phí, dọn Lab. Dùng ảnh và log đúng buổi đã thực hiện.
 - **Báo cáo và nhật ký.** Khi có kết quả, ghi ngày UTC+7, thời lượng thực tế và cùng một SHA minh chứng cho mỗi ngày ở báo cáo và worklog. Mỗi ngày làm việc có ít nhất một commit gồm nội dung thực tế. Kiểm tra link commit, deployment ID, ZIP, người thao tác, ảnh và số liệu trước khi nộp.
 - **Vấn đáp.** Tự giải thích vai trò của `LabRole`, `BeforeInstall`, `ValidateService`, hai lần duyệt, trọng số listener, lý do rollback có ID riêng và tài nguyên nào còn tính phí sau khi dừng EC2.
 
@@ -431,6 +430,14 @@ Lập bảng kết quả trong `docs/bang-chung/tuan-4/ket-qua.md` khi có minh 
 - [x] Xuất [chi phí 27–29/12 UTC](../docs/bang-chung/tuan-4/costs-2026-12-27-29.csv) theo ngày và dịch vụ. Đối chiếu [credit và tài nguyên giữ lại](../docs/bang-chung/tuan-4/ket-qua.md#chi-phí-và-tài-nguyên-giữ-lại).
 - [x] Xác nhận 5 EC2 đã dừng, giữ 50 GiB EBS và không còn ALB, nhóm đích hay security group tạm. [End Lab](../docs/bang-chung/tuan-4/budget-after-2026-12-30.jpg) lúc 14:14, trạng thái `Terminated`, đồng hồ `00:00`.
 
-**Hoàn thiện bài nộp**
+**Chuẩn bị bài nộp ngày 31/12**
 
-- [ ] Có commit, báo cáo, sơ đồ, README và video demo tối đa 10 phút.
+- [x] Vẽ lại [sơ đồ Draw.io](../docs/bang-chung/tuan-4/kien-truc-tuan-4.drawio) theo luồng đã chạy và xuất [PNG](../docs/bang-chung/tuan-4/kien-truc-tuan-4.png).
+- [x] Cập nhật [README](../README.md) với cách chạy ứng dụng, kiểm tra hook, triển khai theo nhóm và khôi phục bản tốt.
+- [x] Chạy lại 4 bài kiểm thử và [kiểm tra minh chứng cục bộ](../learner/check-week4.py). So sánh các ID, số liệu và đường dẫn với bản nháp báo cáo.
+- [ ] Hoàn thành video demo tối đa 10 phút và kiểm tra quyền xem.
+
+**Chốt bài nộp ngày 01/01**
+
+- [ ] Bổ sung đường dẫn video và commit thực tế ngày 31/12. Đối chiếu SHA, ngày UTC+7 và tổng giờ giữa nhật ký và báo cáo.
+- [ ] Kiểm tra lại bản đã push, liên kết minh chứng, tình trạng tài nguyên, chi phí cuối đợt và bài nộp.
